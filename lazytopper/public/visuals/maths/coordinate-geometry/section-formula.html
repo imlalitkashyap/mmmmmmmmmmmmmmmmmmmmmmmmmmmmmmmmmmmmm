@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section Formula - Coordinate Geometry</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; color: #1e293b; }
+  
+  .title-bar { background: linear-gradient(90deg, #3b82f6, #6366f1); padding: 14px 20px; text-align: center; box-shadow: 0 4px 20px rgba(59,130,246,0.4); }
+  .title-bar h1 { color: white; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+  .title-bar p { color: rgba(255,255,255,0.8); font-size: 0.78rem; margin-top: 2px; }
+  
+  .container { max-width: 700px; margin: 0 auto; padding: 16px; }
+  
+  .card { background: white; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+  
+  .formula-box { background: linear-gradient(135deg, #1e293b, #334155); border-radius: 14px; padding: 16px; color: white; text-align: center; margin-bottom: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .formula-box h2 { color: #f59e0b; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .formula-main { font-size: 1.05rem; background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.4); border-radius: 10px; padding: 12px; margin: 8px 0; line-height: 1.8; }
+  .formula-main span.var { color: #f59e0b; font-weight: 700; }
+  .formula-main span.val { color: #22c55e; font-weight: 700; }
+  .hindi { color: #a78bfa; font-size: 0.82rem; margin-top: 6px; }
+  
+  .canvas-card { background: white; border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+  .canvas-card h3 { color: #3b82f6; font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
+  
+  canvas { border-radius: 10px; background: #f8fafc; display: block; margin: 0 auto; cursor: pointer; border: 2px solid #e2e8f0; }
+  
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; justify-content: center; }
+  .ctrl-group { background: #f1f5f9; border-radius: 10px; padding: 10px 14px; flex: 1; min-width: 140px; }
+  .ctrl-group label { font-size: 0.75rem; color: #64748b; font-weight: 600; display: block; margin-bottom: 4px; }
+  .ctrl-group input[type=range] { width: 100%; accent-color: #3b82f6; }
+  .ctrl-group .val-display { text-align: center; font-size: 0.8rem; font-weight: 700; color: #3b82f6; }
+  
+  .ratio-display { text-align: center; background: linear-gradient(90deg, #3b82f6, #6366f1); color: white; border-radius: 10px; padding: 8px 16px; font-size: 0.9rem; font-weight: 700; margin: 8px auto; display: inline-block; }
+  
+  .steps-card { background: white; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+  .steps-card h3 { color: #1e293b; font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+  
+  .step { border-left: 3px solid #e2e8f0; padding: 10px 14px; margin-bottom: 8px; border-radius: 0 10px 10px 0; background: #f8fafc; transition: all 0.4s ease; opacity: 0; transform: translateX(-20px); display: none; }
+  .step.visible { opacity: 1; transform: translateX(0); display: block; }
+  .step.active { border-left-color: #3b82f6; background: #eff6ff; }
+  .step-num { font-size: 0.7rem; color: #3b82f6; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .step-title { font-size: 0.88rem; font-weight: 700; color: #1e293b; margin: 3px 0; }
+  .step-content { font-size: 0.82rem; color: #475569; line-height: 1.5; }
+  .step-math { background: #dbeafe; border-radius: 6px; padding: 6px 10px; margin-top: 6px; font-size: 0.85rem; color: #1e40af; font-weight: 600; }
+  
+  .btn { background: linear-gradient(90deg, #3b82f6, #6366f1); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(59,130,246,0.3); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59,130,246,0.4); }
+  .btn:active { transform: translateY(0); }
+  .btn-green { background: linear-gradient(90deg, #22c55e, #16a34a); box-shadow: 0 4px 14px rgba(34,197,94,0.3); }
+  .btn-amber { background: linear-gradient(90deg, #f59e0b, #d97706); box-shadow: 0 4px 14px rgba(245,158,11,0.3); }
+  
+  .result-box { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border: 2px solid #22c55e; border-radius: 12px; padding: 12px 16px; margin-top: 10px; display: none; }
+  .result-box.show { display: block; animation: popIn 0.4s ease; }
+  .result-box h4 { color: #15803d; font-size: 0.85rem; margin-bottom: 6px; }
+  .result-box p { color: #166534; font-size: 0.9rem; font-weight: 700; }
+  
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  
+  .midpoint-toggle { display: flex; align-items: center; gap: 10px; background: #f1f5f9; border-radius: 10px; padding: 8px 14px; cursor: pointer; transition: all 0.2s; }
+  .midpoint-toggle:hover { background: #e2e8f0; }
+  .toggle-switch { width: 40px; height: 22px; background: #cbd5e1; border-radius: 11px; position: relative; transition: all 0.3s; }
+  .toggle-switch::after { content: ''; width: 18px; height: 18px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: all 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .toggle-switch.on { background: #22c55e; }
+  .toggle-switch.on::after { left: 20px; }
+  .toggle-label { font-size: 0.82rem; font-weight: 600; color: #475569; }
+  
+  .info-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { background: #eff6ff; color: #3b82f6; border: 1px solid #bfdbfe; border-radius: 20px; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; }
+  .chip.green { background: #f0fdf4; color: #22c55e; border-color: #bbf7d0; }
+  .chip.amber { background: #fffbeb; color: #f59e0b; border-color: #fde68a; }
+  
+  .drag-hint { text-align: center; font-size: 0.75rem; color: #94a3b8; margin-top: 6px; animation: pulse 2s infinite; }
+  
+  .section-label { font-size: 0.72rem; color: #64748b; text-align: center; margin-top: 4px; }
+  
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tab { flex: 1; padding: 8px; text-align: center; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; background: #f1f5f9; color: #64748b; }
+  .tab.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>📐 Section Formula — खंड सूत्र</h1>
+  <p>Coordinate Geometry | CBSE Class 10 Mathematics</p>
+</div>
+
+<div class="container">
+
+  <!-- Formula Box -->
+  <div class="formula-box">
+    <h2>⚡ Section Formula (खंड सूत्र)</h2>
+    <div class="formula-main">
+      Point P divides A(x₁,y₁) and B(x₂,y₂) in ratio <span class="var">m : n</span><br><br>
+      <span class="val">P(x, y)</span> = &nbsp;
+      <span class="var">(mx₂ + nx₁) / (m+n)</span> &nbsp;,&nbsp; <span class="var">(my₂ + ny₁) / (m+n)</span>
+    </div>
+    <div class="formula-main" style="margin-top:8px; background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.4);">
+      🔵 Midpoint Formula: &nbsp;<span class="val">M = ((x₁+x₂)/2 , (y₁+y₂)/2)</span>
+    </div>
+    <div class="hindi">∵ आंतरिक विभाजन (Internal Division) | विभाजन बिंदु (Division Point)</div>
+  </div>
+
+  <!-- Interactive Canvas -->
+  <div class="canvas-card">
+    <h3>🎮 Interactive — Drag the Points!</h3>
+    <div style="text-align:center; margin-bottom:8px;">
+      <div class="ratio-display" id="ratioDisplay">Ratio m : n = 1 : 1</div>
+    </div>
+    <canvas id="mainCanvas" width="500" height="300"></canvas>
+    <div class="drag-hint">👆 Drag Point A, B, or P to explore!</div>
+    
+    <div class="controls">
+      <div class="ctrl-group">
+        <label>m (left part) = <span id="mVal">1</span></label>
+        <input type="range" id="mSlider" min="1" max="5" value="1" oninput="updateRatio()">
+      </div>
+      <div class="ctrl-group">
+        <label>n (right part) = <span id="nVal">1</span></label>
+        <input type="range" id="nSlider" min="1" max="5" value="1" oninput="updateRatio()">
+      </div>
+    </div>
+    
+    <div style="display:flex; justify-content:center; gap:10px; margin-top:10px; flex-wrap:wrap;">
+      <div class="midpoint-toggle" onclick="toggleMidpoint()" id="midToggle">
+        <div class="toggle-switch" id="toggleSw"></div>
+        <span class="toggle-label">Show Midpoint Only (m=n)</span>
+      </div>
+    </div>
+    
+    <div id="coordDisplay" style="text-align:center; margin-top:10px; font-size:0.82rem; color:#475569; background:#f8fafc; border-radius:8px; padding:8px;"></div>
+  </div>
+
+  <!-- Worked Example -->
+  <div class="steps-card">
+    <div class="tabs">
+      <div class="tab active" onclick="setTab(0)">📝 Worked Example</div>
+      <div class="tab" onclick="setTab(1)">🔵 Midpoint Example</div>
+    </div>
+    
+    <div id="tab0">
+      <h3>Example: Find point P dividing A(1,3) and B(7,9) in ratio 2:1</h3>
+      <div class="info-chips">
+        <div class="chip">A = (1, 3)</div>
+        <div class="chip">B = (7, 9)</div>
+        <div class="chip amber">m:n = 2:1</div>
+      </div>
+      <div id="steps0" style="margin-top:12px;"></div>
+      <div style="text-align:center; margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn" onclick="nextStep()" id="stepBtn">▶ Start Walkthrough</button>
+        <button class="btn btn-amber" onclick="resetSteps()">↺ Reset</button>
+      </div>
+      <div class="result-box" id="resultBox">
+        <h4>✅ Final Answer (∴ उत्तर)</h4>
+        <p>P = (5, 7) divides A(1,3) and B(7,9) in ratio 2:1 internally</p>
+      </div>
+    </div>
+    
+    <div id="tab1" style="display:none;">
+      <h3>Example: Midpoint of A(−2, 4) and B(6, −2)</h3>
+      <div class="info-chips">
+        <div class="chip">A = (−2, 4)</div>
+        <div class="chip">B = (6, −2)</div>
+        <div class="chip green">Midpoint → m = n</div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="step visible active">
+          <div class="step-num">Formula</div>
+          <div class="step-title">Apply Midpoint Formula</div>
+          <div class="step-content">Midpoint M = ((x₁+x₂)/2 , (y₁+y₂)/2)</div>
+          <div class="step-math">M = ((−2+6)/2 , (4+(−2))/2) = (4/2 , 2/2) = (2, 1)</div>
+        </div>
+        <div class="result-box show">
+          <h4>✅ Midpoint (मध्यबिंदु)</h4>
+          <p>M = (2, 1) is the midpoint of A(−2,4) and B(6,−2)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Points -->
+  <div class="card">
+    <h3 style="color:#1e293b; font-size:0.95rem; margin-bottom:10px;">💡 Key Points to Remember</h3>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div style="background:#eff6ff; border-radius:8px; padding:10px; border-left:3px solid #3b82f6;">
+        <div style="font-size:0.82rem; font-weight:700; color:#1e40af;">📌 Internal Division (आंतरिक विभाजन)</div>
+        <div style="font-size:0.78rem; color:#475569; margin-top:3px;">P lies BETWEEN A and B. Both m and n are positive.</div>
+      </div>
+      <div style="background:#fffbeb; border-radius:8px; padding:10px; border-left:3px solid #f59e0b;">
+        <div style="font-size:0.82rem; font-weight:700; color:#92400e;">📌 Midpoint Special Case</div>
+        <div style="font-size:0.78rem; color:#475569; margin-top:3px;">When m = n = 1, Section Formula becomes Midpoint Formula. ∴ Midpoint is a special case!</div>
+      </div>
+      <div style="background:#f0fdf4; border-radius:8px; padding:10px; border-left:3px solid #22c55e;">
+        <div style="font-size:0.82rem; font-weight:700; color:#166534;">📌 Memory Trick (याद करें)</div>
+        <div style="font-size:0.78rem; color:#475569; margin-top:3px;">x = (m×x₂ + n×x₁)/(m+n) → m goes with the FAR point x₂, n goes with the NEAR point x₁</div>
+      </div>
+      <div style="background:#fdf2f8; border-radius:8px; padding:10px; border-left:3px solid #a855f7;">
+        <div style="font-size:0.82rem; font-weight:700; color:#6b21a8;">📌 CBSE Exam Tip</div>
+        <div style="font-size:0.78rem; color:#475569; margin-top:3px;">Always write: "Let P(x,y) divide AB internally in ratio m:n" before applying formula. ∵ full marks require proper steps!</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('mainCanvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width, H = canvas.height;
+
+let ptA = {x: 80, y: 220, label: 'A', color: '#ef4444'};
+let ptB = {x: 420, y: 80, label: 'B', color: '#3b82f6'};
+let m = 1, n = 1;
+let dragging = null;
+let isMidMode = false;
+
+// Responsive canvas
+function resizeCanvas() {
+  const container = canvas.parentElement;
+  const maxW = Math.min(container.clientWidth - 28, 500);
+  const scale = maxW / 500;
+  canvas.style.width = maxW + 'px';
+  canvas.style.height = (300 * scale) + 'px';
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function getPt(e) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+}
+
+function getDivPoint() {
+  return {
+    x: (m * ptB.x + n * ptA.x) / (m + n),
+    y: (m * ptB.y + n * ptA.y) / (m + n)
+  };
+}
+
+function toCoord(px, py) {
+  const ox = W / 2, oy = H / 2;
+  return { cx: Math.round((px - ox) / 30), cy: Math.round((oy - py) / 30) };
+}
+
+function drawGrid() {
+  const ox = W / 2, oy = H / 2;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 0, W, H);
+  
+  // Grid
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let x = ox % 30; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = oy % 30; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  
+  // Axes
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+  
+  // Axis labels
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '11px Segoe UI';
+  ctx.fillText('X', W - 14, oy - 6);
+  ctx.fillText('Y', ox + 6, 12);
+  ctx.fillText('O', ox + 4, oy + 14);
+  
+  // Tick marks
+  for (let i = -8; i <= 8; i++) {
+    if (i === 0) continue;
+    const tx = ox + i * 30, ty = oy + i * 30;
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '9px Segoe UI';
+    if (tx > 10 && tx < W - 10) ctx.fillText(i, tx - 3, oy + 14);
+    if (ty > 10 && ty < H - 10) ctx.fillText(-i, ox + 4, ty + 4);
+  }
+}
+
+function drawArrow(x1, y1, x2, y2, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.setLineDash([]);
+  
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 10 * Math.cos(angle - 0.4), y2 - 10 * Math.sin(angle - 0.4));
+  ctx.lineTo(x2 - 10 * Math.cos(angle + 0.4), y2 - 10 * Math.sin(angle + 0.4));
+  ctx.closePath(); ctx.fill();
+}
+
+function drawPoint(px, py, color, label, sub) {
+  // Shadow
+  ctx.shadowColor = color + '60';
+  ctx.shadowBlur = 12;
+  ctx.beginPath();
+  ctx.arc(px, py, 10, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  
+  ctx.fillStyle = 'white';
+  ctx.font = 'bold 9px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label[0], px, py);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  
+  // Label box
+  const lx = px + 14, ly = py - 16;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(lx, ly - 14, sub.length * 7 + 8, 18, 4);
+  ctx.fill();
+  ctx.fillStyle = 'white';
+  ctx.font = 'bold 10px Segoe UI';
+  ctx.fillText(sub, lx + 4, ly - 2);
+}
+
+function drawRatioSegments(px, py, ppx, ppy) {
+  // m segment
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ppx, ppy); ctx.stroke();
+  
+  // n segment
+  ctx.strokeStyle = '#22c55e';
+  ctx.beginPath(); ctx.moveTo(ppx, ppy); ctx.lineTo(ptB.x, ptB.y); ctx.stroke();
+  
+  // Ratio labels
+  const mx = (px + ppx) / 2 - 14, my = (py + ppy) / 2 - 8;
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath(); ctx.roundRect(mx, my - 10, 22, 16, 4); ctx.fill();
+  ctx.fillStyle = 'white'; ctx.font = 'bold 10px Segoe UI';
+  ctx.fillText('m='+m, mx + 2, my + 3);
+  
+  const nx = (ppx + ptB.x) / 2 - 14, ny = (ppy + ptB.y) / 2 - 8;
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath(); ctx.roundRect(nx, ny - 10, 22, 16, 4); ctx.fill();
+  ctx.fillStyle = 'white';
+  ctx.fillText('n='+n, nx + 2, ny + 3);
+}
+
+function draw() {
+  drawGrid();
+  
+  const p = getDivPoint();
+  const aCoord = toCoord(ptA.x, ptA.y);
+  const bCoord = toCoord(ptB.x, ptB.y);
+  const pCoord = toCoord(p.x, p.y);
+  
+  // Dashed projections for P
+  const ox = W / 2, oy = H / 2;
+  ctx.strokeStyle = '#c7d2fe';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x, oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(ox, p.y); ctx.stroke();
+  ctx.setLineDash([]);
+  
+  // Main line AB with ratio visualization
+  drawRatioSegments(ptA.x, ptA.y, p.x, p.y);
+  
+  // Points
+  const aLabel = `A(${aCoord.cx},${aCoord.cy})`;
+  const bLabel = `B(${bCoord.cx},${bCoord.cy})`;
+  const pLabel = isMidMode ? `M(${pCoord.cx},${pCoord.cy})` : `P(${pCoord.cx},${pCoord.cy})`;
+  
+  drawPoint(ptA.x, ptA.y, '#ef4444', 'A', aLabel);
+  drawPoint(ptB.x, ptB.y, '#3b82f6', 'B', bLabel);
+  drawPoint(p.x, p.y, isMidMode ? '#22c55e' : '#a855f7', isMidMode ? 'M' : 'P', pLabel);
+  
+  // Update coord display
+  const px_val = ((m * bCoord.cx + n * aCoord.cx) / (m + n)).toFixed(2);
+  const py_val = ((m * bCoord.cy + n * aCoord.cy) / (m + n)).toFixed(2);
+  document.getElementById('coordDisplay').innerHTML =
+    `<b style="color:#ef4444">A(${aCoord.cx}, ${aCoord.cy})</b> &nbsp;→&nbsp; ` +
+    `<b style="color:#a855f7">${isMidMode?'M':'P'}(${pCoord.cx}, ${pCoord.cy})</b> &nbsp;→&nbsp; ` +
+    `<b style="color:#3b82f6">B(${bCoord.cx}, ${bCoord.cy})</b><br>` +
+    `<span style="font-size:0.75rem;">Formula: x = (${m}×${bCoord.cx} + ${n}×${aCoord.cx})/(${m}+${n}) = ${px_val}</span>`;
+  
+  document.getElementById('ratioDisplay').textContent = `Ratio m : n = ${m} : ${n}`;
+}
+
+function hitTest(pt, target) {
+  return Math.hypot(pt.x - target.x, pt.y - target.y) < 18;
+}
+
+canvas.addEventListener('mousedown', e => {
+  const pt = getPt(e);
+  if (hitTest(pt, ptA)) dragging = ptA;
+  else if (hitTest(pt, ptB)) dragging = ptB;
+  else {
+    const p = getDivPoint();
+    if (!isMidMode && Math.hypot(pt.x - p.x, pt.y - p.y) < 18) {
+      dragging = 'P';
+    }
+  }
+});
+canvas.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const pt = getPt(e);
+  if (hitTest(pt, ptA)) dragging = ptA;
+  else if (hitTest(pt, ptB)) dragging = ptB;
+}, {passive: false});
+
+canvas.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const pt = getPt(e);
+  if (dragging === ptA) { ptA.x = Math.max(20, Math.min(W-20, pt.x)); ptA.y = Math.max(20, Math.min(H-20, pt.y)); }
+  else if (dragging === ptB) { ptB.x = Math.max(20, Math.min(W-20, pt.x)); ptB.y = Math.max(20, Math.min(H-20, pt.y)); }
+  draw();
+});
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (!dragging) return;
+  const pt = getPt(e);
+  if (dragging === ptA) { ptA.x = Math.max(20, Math.min(W-20, pt.x)); ptA.y = Math.max(20, Math.min(H-20, pt.y)); }
+  else if (dragging === ptB) { ptB.x = Math.max(20, Math.min(W-20, pt.x)); ptB.y = Math.max(20, Math.min(H-20, pt.y)); }
+  draw();
+}, {passive: false});
+
+canvas.addEventListener('mouseup', () => dragging = null);
+canvas.addEventListener('touchend', () => dragging = null);
+
+function updateRatio() {
+  m = parseInt(document.getElementById('mSlider').value);
+  n = parseInt(document.getElementById('nSlider').value);
+  document.getElementById('mVal').textContent = m;
+  document.getElementById('nVal').textContent = n;
+  draw();
+}
+
+function toggleMidpoint() {
+  isMidMode = !isMidMode;
+  const sw = document.getElementById('toggleSw');
+  if (isMidMode) {
+    sw.classList.add('on');
+    document.getElementById('mSlider').value = 1;
+    document.getElementById('nSlider').value = 1;
+    m = 1; n = 1;
+    document.getElementById('mVal').textContent = 1;
+    document.getElementById('nVal').textContent = 1;
+    document.getElementById('mSlider').disabled = true;
+    document.getElementById('nSlider').disabled = true;
+  } else {
+    sw.classList.remove('on');
+    document.getElementById('mSlider').disabled = false;
+    document.getElementById('nSlider').disabled = false;
+  }
+  draw();
+}
+
+// Steps
+const stepsData = [
+  { num: 'Step 1', title: 'Identify the given data', content: 'Write down what is given: Points A(1,3) and B(7,9), ratio m:n = 2:1', math: 'x₁=1, y₁=3, x₂=7, y₂=9, m=2, n=1' },
+  { num: 'Step 2', title: 'Write Section Formula', content: 'Apply the Section Formula for internal division:', math: 'P(x,y) = ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n))' },
+  { num: 'Step 3', title: 'Calculate x-coordinate', content: 'Substitute values in x formula:', math: 'x = (2×7 + 1×1)/(2+1) = (14+1)/3 = 15/3 = 5' },
+  { num: 'Step 4', title: 'Calculate y-coordinate', content: 'Substitute values in y formula:', math: 'y = (2×9 + 1×3)/(2+1) = (18+3)/3 = 21/3 = 7' },
+  { num: 'Step 5', title: '∴ Final Answer', content: 'The required point P is:', math: '∴ P = (5, 7)  ✅' }
+];
+
+let currentStep = -1;
+const stepsContainer = document.getElementById('steps0');
+
+function renderStep(i) {
+  const d = stepsData[i];
+  const div = document.createElement('div');
+  div.className = 'step';
+  div.innerHTML = `<div class="step-num">${d.num}</div><div class="step-title">${d.title}</div><div class="step-content">${d.content}</div><div class="step-math">${d.math}</div>`;
+  stepsContainer.appendChild(div);
+  setTimeout(() => { div.classList.add('visible', 'active'); }, 50);
+  const prev = stepsContainer.querySelectorAll('.step');
+  prev.forEach((s, idx) => { if (idx < prev.length - 1) s.classList.remove('active'); });
+}
+
+function nextStep() {
+  currentStep++;
+  if (currentStep < stepsData.length) {
+    renderStep(currentStep);
+    if (currentStep === stepsData.length - 1) {
+      document.getElementById('stepBtn').textContent = '✅ Done!';
+      document.getElementById('stepBtn').disabled = true;
+      document.getElementById('resultBox').classList.add('show');
+    } else {
+      document.getElementById('stepBtn').textContent = `▶ Step ${currentStep + 2} of ${stepsData.length}`;
+    }
+  }
+}
+
+function resetSteps() {
+  currentStep = -1;
+  stepsContainer.innerHTML = '';
+  document.getElementById('stepBtn').textContent = '▶ Start Walkthrough';
+  document.getElementById('stepBtn').disabled = false;
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+function setTab(t) {
+  document.querySelectorAll('.tab').forEach((el, i) => el.classList.toggle('active', i === t));
+  document.getElementById('tab0').style.display = t === 0 ? 'block' : 'none';
+  document.getElementById('tab1').style.display = t === 1 ? 'block' : 'none';
+}
+
+draw();
+</script>
+</body>
+</html>

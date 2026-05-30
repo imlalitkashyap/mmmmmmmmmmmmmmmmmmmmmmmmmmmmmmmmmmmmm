@@ -1,0 +1,1266 @@
+# LazyTopper Implementation Roadmap
+
+This roadmap preserves the staged implementation plan after PR #82 merge.
+
+## 2026-05-25 — Post-PR #147 + #148 roadmap update
+
+### Completed this session
+- P4 PYQ 2024 COMPLETE:
+  · PR #147 — 96 Maths PYQs (pyqYear: "2024"), 13 files, 17 OR pairs
+  · PR #148 — 76 Science PYQs (pyqYear: "2024"), 13 files
+  · Combined: 172 board PYQs from 2023-24 exam
+
+- P4 PYQ PHASE FULLY COMPLETE:
+  All 4 main exam years extracted:
+  · 2022-23: 214 Qs (PR #135+#137)
+  · 2023-24: 172 Qs (PR #147+#148)
+  · 2024-25: 182 Qs (PR #144+#145)
+  · 2025-26: 193 Qs (PR #141+#142)
+  Total board PYQs: 761 across 4 exam years
+
+### Active track — Product fixes
+  [ ] fix/practice-filters-complete — filter bugs + step marks (instruction ready)
+  [ ] fix/mojibake-ncert-exemplar — NCERT/Exemplar symbol corruption
+  [ ] Handoff post-fixes
+
+### Expected bank state after fixes
+  These are code/quality fixes — no new questions added
+  Authentic: ~3,245 (unchanged)
+  Retirement threshold: ~72.1% (unchanged)
+
+### Next content track — P5 Sample Papers
+  After fixes complete and ~3,245 authentic confirmed:
+  Remaining to threshold: ~1,255 questions
+  Source: P5 Sample + Preboard papers (~200 Qs)
+  Then: pack retirement decision at 4,500
+
+### Parked track — Product PRs
+Blocked until authentic >= 4,500.
+  [ ] P2 — strategyHint Hint button
+  [ ] P3 — Show visual wiring
+  [ ] P4 — Formula sheet tab
+  [ ] P1 — API gateway (production blocker)
+
+## 2026-05-25 — Post-PR #144 + #145 roadmap update
+
+### Completed this session
+- P4 PYQ 2025 COMPLETE:
+  · PR #144 — 57 Maths PYQs (pyqYear: "2025"), 12 files
+  · PR #145 — 125 Science PYQs (pyqYear: "2025"), 13 files
+  · Combined: 182 board PYQs from 2024-25 exam
+  · Total board PYQs in bank: 589 across 3 exam years
+
+### Active track — P4 PYQ 2024 (final year)
+  [ ] PR — P4 2024 Maths (~80 Qs) — content/p4-pyq-2024-maths
+  [ ] PR — P4 2024 Science (~80 Qs) — content/p4-pyq-2024-science
+  [ ] PR — Handoff post-2024
+
+### Expected bank state after 2024
+  Authentic: ~3,233 (~71.8% of 4,500 threshold)
+  Board PYQs: ~749 across 4 exam years (2022-23, 2024, 2025, 2026)
+  Spreads: ~279
+
+### After P4 2024 complete — retirement path
+  Remaining to threshold: ~1,267 questions
+  Sources available:
+    · P5 Sample papers (~200 Qs)
+    · 2022 Term II papers (pipeline adaptation needed, low priority)
+    · P3 Maths chapterwise cbjemaco (MCQ-only, deferred)
+
+### Parked track — Product PRs
+Blocked until authentic >= 4,500. See LazyTopper_Tutor_Content_Audit_Findings.md.
+  [ ] P2 — strategyHint Hint button (Small — highest value/effort)
+  [ ] P3 — Show visual wiring (~20 lines)
+  [ ] P4 — Formula sheet tab (Medium)
+  [ ] P1 — API gateway (High — production blocker)
+
+### Low priority
+  [ ] K2H-8f-c — isPYQ backfill in predictionTypes.ts
+  [ ] 2022 Term II papers (pipeline adaptation needed)
+  [ ] AR density pass (2-3 AR per topic)
+
+## 2026-05-25 — Post-PR #141 + #142 roadmap update
+
+### Completed this session
+- P4 PYQ 2026 COMPLETE:
+  · PR #141 — 42 Maths PYQs (pyqYear: "2026"), 13 files
+  · PR #142 — 151 Science PYQs (pyqYear: "2026"), 13 files
+  · Combined: 193 board PYQs from 2025-26 exam
+  · Total board PYQs in bank: 407
+
+### Active track — P4 PYQ 2025
+Priority order: 2025 → 2024 (2026 done, 2023 done)
+
+  [ ] PR — P4 2025 Maths (~80 Qs) — content/p4-pyq-2025-maths
+  [ ] PR — P4 2025 Science (~80 Qs) — content/p4-pyq-2025-science
+  [ ] PR — Handoff post-2025
+  [ ] PR — P4 2024 Maths (~80 Qs) — content/p4-pyq-2024-maths
+  [ ] PR — P4 2024 Science (~80 Qs) — content/p4-pyq-2024-science
+  [ ] PR — Handoff post-2024
+
+### Expected bank state after 2025 + 2024
+  Authentic: ~3,051 (~67.8% of 4,500 threshold)
+  Board PYQs: ~567 across 4 exam years (2022-23, 2024, 2025, 2026)
+
+### Parked track — Product PRs
+Blocked until authentic >= 4,500. See LazyTopper_Tutor_Content_Audit_Findings.md.
+  [ ] P2 — strategyHint Hint button (Small)
+  [ ] P3 — Show visual wiring (~20 lines)
+  [ ] P4 — Formula sheet tab (Medium)
+  [ ] P1 — API gateway (High — production blocker)
+
+### Low priority
+  [ ] K2H-8f-c — isPYQ backfill in predictionTypes.ts
+  [ ] 2022 Term II papers (pipeline adaptation needed)
+  [ ] AR density pass (2-3 AR per topic)
+
+---
+
+Latest verified live base:
+```
+base/approved-thru-437
+b7add944a713430679de8c5e6d07dca49f4db272
+```
+
+Current stage:
+PR #82 / PR-K2H-5 is merged. K2H product work paused since PR #87. Recent activity has been
+in the content + tooling track (PRs #112, #114, #116, #117, #119, #121, #123, #124, #126,
+#128, #130, #132, #133, #135, #137, #139). **K2H-8f thread is now COMPLETE** (PR #139
+wired the UI bridge — PYQ chip end-to-end functional). **P4 PYQ 2022-23 phase complete**:
+214 verbatim board PYQs across all 26 retained Class 10 topicKeys, all engine-recognised
+via `pyqYear` path. Authentic-question total 2,698 / 4,500 = **60.0%** of retirement
+threshold.
+
+**NEW PYQ SOURCE CONFIRMED**: `cbse-papers\gdrive\PYQs\MS\final MS` contains MS files for
+2022-2026 (all years). Unblocks P4 continuation for 2024, 2025, 2026 (~300-400 more board
+PYQs potentially extractable).
+
+Next parallel tracks open:
+  1. **P4 continuation 2026** — High (most recent exam, highest value)
+  2. **P4 continuation 2025** — High (after 2026 merges)
+  3. **P4 continuation 2024** — High (after 2025 merges)
+  4. **K2H-8f-c** — Low (add `isPYQ?: boolean` to `CanonicalQuestion` + backfill on 214)
+  5. **Pre-launch product quick wins** — Parked until authentic count ≥ 4,500
+
+Current implementation branch:
+```
+None. Create the next implementation branch fresh from the live verified base after this docs-only handoff update merges.
+```
+
+## 2026-05-25 — Post-PR #139 roadmap update
+
+### Completed this session
+- K2H-8f FULLY COMPLETE (3-PR thread):
+  · PR #133 — engine hard filter + isPYQQuestion() helper
+  · PR #135+#137 — 214 board PYQs added (2022-23)
+  · PR #139 — UI bridge wired, soft-fallback removed
+  PYQ chip is now end-to-end functional.
+
+### Active track — P4 PYQ continuation
+Priority order: 2026 → 2025 → 2024 (most recent exam first)
+Expected: ~520 additional PYQs across 3 years
+Post-extraction authentic count: ~3,218 (~71% of 4,500 retirement threshold)
+
+  [ ] PR #140 — P4 2026 Maths (~100 Qs) — content/p4-pyq-2026-maths
+  [ ] PR #141 — P4 2026 Science (~100 Qs) — content/p4-pyq-2026-science
+  [ ] PR — Handoff post-2026
+  [ ] PR — P4 2025 Maths (~80 Qs) — content/p4-pyq-2025-maths
+  [ ] PR — P4 2025 Science (~80 Qs) — content/p4-pyq-2025-science
+  [ ] PR — Handoff post-2025
+  [ ] PR — P4 2024 Maths (~80 Qs) — content/p4-pyq-2024-maths
+  [ ] PR — P4 2024 Science (~80 Qs) — content/p4-pyq-2024-science
+  [ ] PR — Handoff post-2024
+
+### Parked track — Product PRs
+Blocked until authentic ≥ 4,500. See LazyTopper_Tutor_Content_Audit_Findings.md.
+  [ ] P2 — strategyHint Hint button (Small)
+  [ ] P3 — Show visual wiring (~20 lines)
+  [ ] P4 — Formula sheet tab (Medium)
+  [ ] P1 — API gateway (High — production blocker)
+
+### Low priority
+  [ ] K2H-8f-c — isPYQ backfill in predictionTypes.ts
+  [ ] 2022 Term II papers (pipeline adaptation needed)
+  [ ] AR density pass (2-3 AR per topic)
+
+## Content + Tooling track — recent stages
+
+Latest in the content/tooling track:
+
+- PR #137 (2026-05-25) — **P4-S PYQ Science**: 111 verbatim CBSE 2022-23 board questions
+  across 13 science/*.pyq.ts files. ID prefix `PYQ-S-{TOPIC}-{NNN}`. Section A=37 / B=23 /
+  C=29 / D=15 / E=7; competency 85.8% avg. Sources: 9 text-extractable QPs (31/2/x,
+  31/4/x, 31/5/x) + 4 matching MS files ("ALL SETS" bundles split by Paper Code marker).
+  Deferred: 6 scanned QPs (31/1/x, 31/6/x); ~60 Hindi-only bodies; ~50 truncated bodies;
+  3 broken-option MCQs. Doctrine continued from P4-M (PR #135): `pyqYear: "2023"`
+  populated; `isPYQ` field omitted until K2H-8f-c lands. Spreads 189 → 202; authentic
+  2,587 → 2,698; bank 5,415 → 5,526. **P4 PHASE COMPLETE — 214 board PYQs total.**
+
+- PR #135 (2026-05-25) — **P4-M PYQ Maths**: 103 verbatim CBSE 2022-23 board questions
+  across 13 maths/*.pyq.ts files. ID prefix `PYQ-M-{TOPIC}-{NNN}`. Section A=48 / B=15 /
+  C=22 / D=15 / E=3; competency 100%. Sources: 9 text-extractable QPs (30/2/x, 30/4/x,
+  30/5/x) + matching MS 041_30-x-x marking schemes. Deferred: 6 scanned QPs (require OCR);
+  48 Hindi-only bodies; 41 truncated bodies; 18 broken-option MCQs. NEW doctrine locked:
+  `pyqYear: "2023"` populated; `isPYQ` field OMITTED until K2H-8f-c lands (engine
+  isPYQQuestion() helper recognises 103/103 via pyqYear path). Spreads 176 → 189;
+  authentic 2,484 → 2,587; bank 5,281 → 5,415.
+
+- PR #119 (2026-05-24) — P2 CBSE SQP 2023-24: 69 questions across 25 topic files (Maths 38 +
+  Science 31). Adopted pymupdf as the official PDF extraction tool (replaces pdfplumber).
+- PR #121 (2026-05-24) — Reproduction bank cleanup + syllabusGuard variant extension:
+  18 questions removed across 3 reproduction banks (later restored in PR #124); 5 new
+  banned variants added (later removed in PR #124); 35-test regression suite created.
+- PR #123 (2026-05-24) — ops acceptance regression suite: 37 new tests in
+  `scripts/src/opsAcceptanceGuard.test.ts` locking the deletion doctrine across registry,
+  archetypes, topics, and syllabusGuard. Purely additive.
+- PR #124 (2026-05-24) — syllabusGuard 2026-27 doctrine fix: 26 banned strings removed
+  (12 reproductive-health + 14 Our Environment ecology); Sources of Energy promoted to
+  deletedTopics; new formativeOnlyTopics array for Motor/EMI/Generator; 18 questions
+  restored. Authentic count 1,699 → 1,717. Test matrix now 125/125 across 4 files.
+- PR #126 (2026-05-25) — P2 APQ Maths PQ1 + PQ2: 76 questions across 13 new
+  `.additionalPQ.ts` files (one per Maths topic, PQ1+PQ2 combined). 88% competency,
+  ~22 REQUIRES-FIGURE tags. Authentic 1,717 → 1,793; spreads 137 → 150. Pack retirement
+  threshold REVISED from 6,000 to 4,500.
+- PR #128 (2026-05-25) — P2 APQ continuation (PQ_2022 + Science-PQ): 90 questions across
+  26 topic files. PQ_2022 appended to 13 Maths files (+44 Qs); Science-PQ created 13 new
+  Science files (+46 Qs) — all 13 retained Science topicKeys now have APQ content.
+  **First ever Our Environment questions in the bank** (4 Qs). OR-pair doctrine validated
+  (non-MCQ density 36 → 46 between PR #126 and #128). Authentic 1,793 → 1,883; spreads
+  150 → 163. Progress to 4,500 retirement: 41.8%.
+- PR #130 (2026-05-25) — P2 APQ Science-PQ2 (finale): 49 questions appended across the
+  13 existing Science topic files. No new files; canonicalQuestionBank.ts untouched.
+  10 OR-pairs as separate rows, 13 REQUIRES-FIGURE tags. Section breakdown A=20 B=8 C=9
+  D=6 E=6; competency 81.6%. Authentic 1,883 → 1,932; spreads unchanged at 163. Bank
+  total (engine-confirmed) 4,729. Progress to 4,500 retirement: 42.9%. **P2 APQ phase
+  COMPLETE** — 284 authentic Qs across 5 papers (PRs #119, #126, #128, #130). Branch
+  `content/additional-pq-sqp-2024` DELETED post-merge (remote + local); future extraction
+  phases use fresh branch names per phase to eliminate the force-push requirement.
+- PR #132 (2026-05-25) — P3 Science chapter-wise: **552 questions** across 13 new
+  `science/{topic}.chapterwise.ts` files (one per retained Science topic). Sources:
+  cbjescco01-15 (MCQ, 252 Qs) + cbjesccq01-15 (PYQ-style, 300 Qs) from www.cbse.online.
+  Section breakdown A=330 B=78 C=72 D=72 E=0; competency 74.6% (MCQ defaults to
+  competency=true per locked CBSE 2026-27 doctrine); ~70 REQUIRES-FIGURE tagged.
+  ID prefixes SCO-S-* and SCQ-S-*. Authentic 1,932 → 2,484; spreads 163 → 176; bank
+  total 4,729 → 5,281. Progress to 4,500 retirement: 55.2% (+12.3 pp). Permanent source
+  decisions recorded: Meridian/NODIA/cbjemacq/Maths-Basic-430/Aakash-chapterwise/Old\
+  all permanently SKIPPED with rationale. Caveat: pymupdf renders `→` as `$` in this
+  source (verbatim from PDF; future cleanup pass could substitute where safe). Branch
+  `content/p3-science-chapterwise` DELETED post-merge.
+- PR #133 (2026-05-25) — K2H-8f PYQ filter (engine layer): adds `pyqOnly?: boolean`
+  field to `PracticeSetConfig` and exported `isPYQQuestion(q)` helper that honours both
+  explicit `isPYQ: true` and populated `pyqYear` (covers current bank tagging convention
+  "2022"/"2023"/"30/1/1"). Engine now applies a HARD pyqOnly filter — no silent
+  soft-fallback. 435 `pyqYear`-tagged questions now correctly returned. New test file
+  `scripts/src/practiceSetGeneratorGuard.test.ts` with 9 regression tests; full matrix
+  grew from 125 to **134/134 PASS** (5 test files). Three UI-side follow-ups remain
+  (separate PRs): wire `pyqOnly` through practiceQuestionBuilder.ts; fix engine-to-UI
+  field stripping; add `isPYQ?: boolean` to CanonicalQuestion. P4 PYQ extraction is now
+  unblocked at the engine layer. Branch `fix/k2h-8f-pyq-filter` DELETED post-merge.
+
+Doctrine snapshot (2026-27):
+- RETAINED in board scope: Our Environment (ecology, Unit V 5 marks), Reproduction
+  including reproductive health (Ch 8), Heredity Mendelian section.
+- DELETED in board scope: Periodic Classification (Ch 5), Sources of Energy (Ch 14),
+  Management of Natural Resources (Ch 16), Evolution section of Heredity.
+- FORMATIVE ONLY (taught but not assessed): Motor / Electromagnetic Induction / Generator.
+
+Extraction doctrine additions (PR #126 cycle):
+- Pack retirement threshold: **4,500 authentic** (revised from 6,000).
+- REQUIRES-FIGURE strategyHint: standard tag for questions referencing PDF figures
+  that don't render in text extraction.
+- B/C/D/E OR variants: future extractions must extract BOTH alternatives as separate
+  questions to increase non-MCQ density.
+- AR density: dedicated `.assertionReasoning.ts` pass scheduled post-P2-APQ
+  (2-3 AR per topic, both Maths and Science).
+
+See `CURRENT_STATE.md` for the full PR history table and `NEXT_ACTION.md` for the queued
+content tasks. Next: **P4-M PYQ Maths** (fresh branch `content/p4-pyq-maths`; 16 QPs
+30-x-x + 16 MS on disk; ~400 Qs; `isPYQ: true` + `pyqYear` populated) AND/OR **P4-S PYQ
+Science** (fresh branch `content/p4-pyq-science`; 15 QPs 31_x_x + MS on disk; ~400 Qs;
+can run in parallel). UI follow-ups for K2H-8f and the pre-launch quick wins continue on
+the product track. Owner decides sequence next session.
+
+## PR-K2H-5 / PR #82 - Login visual parity + auth gate polish
+
+Status:
+Merged.
+
+PR:
+```
+https://github.com/chetan-anand-hub/Lazytopper-Production/pull/82
+```
+
+Merged at:
+`2026-05-17T12:15:42Z`
+
+Previous checkpoint before merge:
+`283355dec5ced04bbe72976f5f068593e0900799`
+
+Final head:
+`06ba3cd74c93cf0c47fd44a4957e72b97a782765`
+
+Merge commit / new base:
+`11aac1bc8bce67e6b2d67e540b4295491c0b78e0`
+
+Changed files:
+2
+
+Changed files list:
+- `lazytopper/src/pages/Login.tsx`
+- `lazytopper/src/lib/desktop/loginPrompts.ts`
+
+Completed:
+- Polished the production Login gate into a calmer LazyTopper auth composition aligned with the frozen landing and Lovable/topic-focus-lite LoginGate visual/composition direction.
+- Refined the left brand/value panel, right reason-aware gate, Clerk frame, helper copy, desktop rhythm, and mobile/narrow layout.
+- Kept Login production-real-auth, not prototype fake auth.
+- Preserved real Clerk SignIn and BASE_PATH / Clerk path behavior.
+- Preserved reason-aware prompting, unknown reason fallback, signed-in redirect, `location.state.from`, and profile/onboarding fallback.
+- Preserved and strengthened safe redirect handling by rejecting empty redirect query values and backslash-containing paths.
+- Kept no guest CTA and no app shell/sidebar/bottom nav on Login.
+- Removed visible Clerk Development mode warning using supported Clerk appearance option `unsafe_disableDevelopmentModeWarnings`, not a DOM/CSS hack.
+- Did not hide required provider, legal, or security UI.
+
+Validation:
+- TypeScript passed.
+- Production build passed with `NODE_ENV=production BASE_PATH=/app/`.
+- Production verifier passed: 8 passed, 0 failed.
+- `git diff --check` passed.
+- Allowed-file check passed.
+- Forbidden-file guard produced no output.
+
+QA result:
+PASS.
+
+Visual QA:
+- Local screenshots existed for 1440x900, 1366x768, and 390x844.
+- Owner Vercel preview QA passed key items: Development mode not visible, Clerk visible/usable, no guest CTA, no app chrome/nav, reason copy variants correct, and Back link safe.
+- Owner did not manually verify every viewport on Vercel; local screenshot evidence covered viewport confidence.
+
+Follow-ups:
+- Production launch still requires Clerk production instance / `pk_live` env configuration.
+- Do not treat `unsafe_disableDevelopmentModeWarnings` as a substitute for production Clerk configuration.
+- Before public launch, capture Vercel/production Login screenshot with production Clerk config.
+- External Google/Clerk continuation screens remain outside app UI control.
+
+## PR-K2H-6 - Home/cockpit learning order + Continue repair
+
+Status:
+Recommended next implementation PR after this docs-only update.
+
+Goals:
+- Make Home/browse cockpit order match the learning loop: Exam Trends -> Practice -> Worksheets -> Check & Improve.
+- Repair "Continue where you left off" so it never routes to TopicHub "Topic not found."
+- If the saved topic is not curated, hide the continue card or route safely to Practice Hub / Exam Trends with honest state.
+- Do not touch landing, Login, pricing, Practice internals, HPQ, or TopicHub content unless a future K2H-6 prompt explicitly scopes it.
+- Do not start until this docs-only handoff update is merged.
+
+Required starting point for future product prompts:
+`base/approved-thru-437 @ 11aac1bc8bce67e6b2d67e540b4295491c0b78e0`.
+
+## PR-K2H-4 / PR #80 - Frozen landing page and explore-first entry
+
+Status:
+Merged.
+
+PR:
+```
+https://github.com/chetan-anand-hub/Lazytopper-Production/pull/80
+```
+
+Merged at:
+`2026-05-16T18:43:48Z`
+
+Base before merge:
+`18e6e111884b05795882da75ba4c65f034d9d4e9`
+
+Head branch:
+`feat/desktop-pr-k2h-4-frozen-landing-explore-entry`
+
+Final head:
+`045ffa00a3894405f67a5ceda778f313c693fa0f`
+
+Merge commit / new base:
+`018c95b11f5168d27fb93bb3a2cae3859b682627`
+
+Changed files:
+3
+
+Changed files list:
+- `lazytopper/src/App.tsx`
+- `lazytopper/src/components/desktop/DesktopShell.tsx`
+- `lazytopper/src/pages/Welcome.tsx`
+
+Completed:
+- Implemented the frozen public landing page in production.
+- Replaced the old dark/text-heavy landing page with the final visual storyboard landing.
+- Final landing has one primary CTA: Explore.
+- CTA is placed centrally below the four product cards and above the Mistake Intelligence section.
+- Top-right Sign in remains for existing users.
+- Removed Start free trial as the landing CTA.
+- No Explore as Guest on landing.
+- No landing sidebar/app chrome.
+- Four-card story preserved: Exam Trends -> Practice -> Check & Improve -> Me / Progress.
+- Step captions, Attempts pill, and Insights pill removed.
+- Card internals simplified so cards read as landing previews.
+- Blue arrows aligned with card bodies.
+- Mistake Intelligence title/tagline and bottom benefit strip preserved and visible.
+- Added signed-out Explore-first browse entry through `/browse`.
+- Explore opens `/app/browse` and does not open Login.
+- `/browse` shows product cockpit/shell without creating a guest user/session.
+- Existing real action gates/login behavior remain intact.
+- Preserved PR #77 route-context behavior and PR #78 auth/session/account/logout/profile/pricing behavior.
+- Login visual polish intentionally not included.
+
+Validation:
+- TypeScript passed.
+- Production build passed with `NODE_ENV=production BASE_PATH=/app/`.
+- Build verifier passed: 8 passed, 0 failed.
+- `git diff --check` passed.
+- Vercel QA passed.
+- No Login, Pricing, DesktopHome, Practice, HPQ, Mock, TopicHub, docs/handoff, package, server, env, or data files changed in PR #80.
+
+QA result:
+PASS.
+
+Doctrine:
+- Public landing is frozen from PR #80.
+- Do not redesign `Welcome.tsx` unless owner explicitly reopens landing design.
+- Landing has one primary CTA only: Explore.
+- Browse mode is for product inspection only and must not create a fake guest learner.
+
+## Historical PR-K2H-5 - Login visual parity + auth gate polish planning note
+
+Status:
+Completed by PR #82.
+
+Allowed likely scope:
+- `lazytopper/src/pages/Login.tsx`
+- `lazytopper/src/lib/desktop/loginPrompts.ts`
+- Optional only if proven necessary: small Login-only style/helper file if already existing and safe.
+
+Forbidden unless owner explicitly changes scope:
+- `Welcome.tsx`, `App.tsx`, `DesktopShell.tsx`, `DesktopHome.tsx`, `PricingPage.tsx`
+- Practice, HPQ, Mock, TopicHub
+- docs/handoff
+- package/server/env/data
+
+Goals:
+- Visually align Login with final landing and Lovable prototype login gate.
+- Maintain real Clerk SignIn.
+- Remove/avoid any guest CTA.
+- Preserve reason/redirect handling and safe redirects.
+- Keep explanation of why login matters: saving attempts, progress, mistakes, and powering Mistake Intelligence.
+- Do not change auth provider architecture in this PR.
+- Record Clerk friction / development-mode branding as a launch-readiness follow-up if not solvable only in UI.
+
+## PR-K2H-3 / PR #78 - Auth/session shell hardening
+
+Status:
+Merged.
+
+PR:
+```
+https://github.com/chetan-anand-hub/Lazytopper-Production/pull/78
+```
+
+Merged at:
+`2026-05-16T02:26:54Z`
+
+Base before merge:
+`0ed0871f3166e647fb5b3e36fb0c1e543df0c145`
+
+Final head:
+`2067fa5079161c8a888398683d35c3bac59429b0`
+
+Merge commit / new base:
+`0addba3f0208c7610d02ab1b1753923fdf0790db`
+
+Changed files:
+11
+
+Completed:
+- Removed visible real-app guest mode from Login.
+- Preserved real Clerk authentication and prototype-style split Login gate functionally.
+- Strengthened Login copy around saved attempts, Mistake Intelligence, progress, and 7-day trial.
+- Added DesktopShell account menu with identity, trial/premium state, Me / Progress, Manage subscription, and Log out.
+- Logout returns the student to public landing.
+- Redirected `/profile` to `/me`.
+- Removed desktop full-width trial ribbon in favor of compact shell/account status.
+- Routed Upgrade / Manage subscription to `/pricing` with source and returnTo.
+- Removed normal client-side fake premium activation from upgrade UI.
+- Added safe learner account metadata sync without storing credentials.
+- Reordered desktop sidebar to Home -> Exam Trends -> Practice -> Check & Improve -> Me / Progress.
+- Payment gateway integration is intentionally deferred.
+- Pricing page is honest about manual activation / no automated checkout.
+- PR #77 HPQ/Practice/Mock route-context files were not touched.
+
+Validation:
+- TypeScript passed.
+- Production build passed with `NODE_ENV=production BASE_PATH=/app/`.
+- Build verifier passed: 8 passed, 0 failed.
+- `git diff --check` passed.
+- No package/server/data/env/docs/handoff files changed in product PR.
+- PR #77 route-context files were not touched.
+
+QA result:
+PASS WITH FOLLOW-UP.
+
+Follow-ups:
+- Login visual parity polish.
+- Pricing visual redesign.
+- Home "Continue where you left off" route/content repair.
+- Remaining direct `/profile` reference cleanup.
+- Payment gateway deferred until verified payment/admin activation work.
+
+## Historical owner-choice implementation options after PR #78
+
+Option A - Login visual parity polish:
+- Make Login visually match Lovable prototype more closely.
+- Keep real Clerk auth, split layout, reason/redirect, no guest CTA, and K2H-3 auth/session behavior.
+- Clean the right Clerk/auth panel so it feels calm and integrated.
+
+Option B - Frozen landing page redesign:
+- Historical option completed by PR #80. Final public landing now uses one primary CTA: Explore.
+- Keep top-right Sign in for existing students.
+- Explain the product visually without a wall of text.
+- Preserve browse-first/action-gated doctrine.
+
+Option C - Home continue-card route repair:
+- Fix "Continue where you left off" leading to TopicHub Topic not found.
+- Use a safe topic slug or fallback to Practice Hub/Exam Trends.
+- Do not disturb PR #77 navigation chain.
+
+Preferred sequence:
+1. Login visual parity polish.
+2. Frozen landing page redesign.
+3. Home continue-card route repair as a small PR if it becomes annoying during QA.
+4. Pricing visual redesign before paid launch.
+5. Payment gateway/manual UPI/payment activation near launch.
+
+## Roadmap rule
+
+Do not treat this roadmap as permission to skip audits.
+
+Before each implementation stage:
+- verify GitHub base
+- inspect relevant files
+- preserve allowed-file scope
+- validate
+- QA visible work
+- audit GitHub diff before merge
+- update handoff folder
+
+## PR-K2F / PR #72 - Practice and HPQ Level-3 visual grammar alignment
+
+Status:
+Completed and merged.
+
+PR:
+```
+https://github.com/chetan-anand-hub/Lazytopper-Production/pull/72
+```
+
+Purpose:
+Align Practice and HPQ with the desktop Level-3 product grammar. HPQ is a prediction-first execution surface, not a generic practice-mode page.
+
+Completed in local repair:
+- Practice visual grammar pass from earlier PR #72 commit preserved.
+- HPQ moved into desktop shell.
+- Old HPQ desktop chrome hidden.
+- Prediction-first HPQ hero.
+- Stronger Maths / Science toggle.
+- Lightweight Refine predictions filters.
+- Competency questions integrated into predicted stacks.
+- State-aware mock basket with planning-only copy.
+- HPQ self-check removed.
+- Check my answer primary path for non-MCQ.
+- MCQ / Assertion-Reason option click feedback where structured data exists.
+- Check panel and steps panel mutually exclusive.
+- Objective Solution logic avoids inflated marks.
+- Duplicate answer-only objective logic row hidden.
+- Student-safe step-solution fallback copy.
+- Topic Hub returns to Predicted Questions.
+- SolutionChecker restyled to desktop grammar.
+
+Exit gate:
+- TypeScript passes.
+- Production build passes.
+- Build verifier passes.
+- GitHub diff scope is clean.
+- Vercel preview works at `/app/`.
+- Browser Agent QA or documented manual QA covers visible flows.
+- GPT owner audits before merge.
+
+QA note:
+- Browser Agent verified Practice visual grammar.
+- HPQ and Exam Trends Browser QA was inconclusive because the guest Browser Agent hit the Premium Feature interstitial and cannot complete magic-link authenticated QA.
+- Product owner manually verified HPQ while signed in / trial-unlocked on the Vercel preview.
+- Remaining issues are question-bank / solution-quality / structured-option completeness, not PR #72 visual grammar.
+
+## PR-K2G / PR #73 - Practice visual/shell/routing/CTA closeout
+
+Status:
+Merged.
+
+Final head:
+`54638b25c6cf2ca88c1f336a91712e2d1d0108ad`
+
+Merge commit / base:
+`39861a455dd9728dea70924e8e9dea6575bf1208`
+
+Scope:
+- Practice Hub improved as a Level-3 entry surface.
+- Start quick practice now routes directly to full Practice.
+- Inline generated quick-practice detour removed from normal flow.
+- Full Practice now renders in DesktopShell at desktop width.
+- Practice visual grammar moved closer to HPQ/upgraded desktop pages.
+- Back/returnTo from Practice Hub to full Practice fixed.
+- Mobile/narrow Practice Hub no longer falls back to old legacy PracticeHome.
+- CTA labels/panels polished:
+  - Check my answer
+  - Show steps
+  - Hide check
+  - Hide steps
+  - Check and Steps are mutually exclusive.
+- Session notes are local-only and explicitly not saved to Me / Progress.
+- No fake progress/mastery/score/Mistake Intelligence was added.
+
+Not full graded evidence completion:
+- PR-K2G is a visual and UX closeout only.
+- It does not implement the Practice graded evidence path.
+- It does not connect Practice to Mistake Intelligence or Me / Progress from local Practice interactions.
+
+Exit gate:
+- Manual Browser/owner visual QA accepted.
+- Documentation and handoff updated.
+- No product-code work is included in this docs-only stage.
+
+## PR-K2H-1 / PR #75 - Harden Practice checked-evidence states
+
+Status:
+Merged.
+
+PR:
+```
+https://github.com/chetan-anand-hub/Lazytopper-Production/pull/75
+```
+
+Final head:
+`1745ca6f93a73b245f8024a3663318fe9aa0d5f6`
+
+Merge commit / base:
+`38f5a56a9a02964b1c6cf49fbd72013da11179ca`
+
+Changed files:
+3
+
+Commits:
+5
+
+Completed:
+- Preserved PR #73 Practice Level-3 visuals.
+- Hardened checked-answer evidence states.
+- Improved SolutionChecker status labels across shared checker usage.
+- Removed student-hostile MCQ copy such as "local practice feedback" and "stored key."
+- Removed the small MCQ "S" session badge.
+- Treated MCQ option click as a real answer attempt where a trusted key exists.
+- Logged wrong trusted MCQ attempts through the existing mistake-history path for signed-in non-local-session learners.
+- Preserved typed/uploaded Check my answer as the richer checked-answer path.
+- Updated Practice footer/session copy so it no longer says "not saved to Me / Progress."
+- Restored safe CBSE-style step-mark chips for written multi-mark Practice Show Steps when returned step marks match total question marks.
+- Hid step-mark chips for MCQ/objective and 1-mark questions.
+- Hid unsafe step splits with guide-only warning.
+- Did not touch HPQ files.
+- Did not touch TopicHub files.
+- Did not touch server/API/package/data/env/docs in the product PR.
+
+Data-honesty doctrine:
+- MCQ click is a real answer attempt.
+- Wrong trusted MCQ can feed Mistake Intelligence as objective-question mistake evidence.
+- Correct MCQ durable attempt history is still deferred until a broader attempt-log model exists.
+- Show Steps is model answer / CBSE-style marking guide, not grading of the student's actual work.
+- Check my answer is actual answer checking and richer evidence.
+- No fake progress/mastery/score/weak areas/Mistake Intelligence were added.
+- Signed-in trial users should receive full feature access during the 7-day trial.
+
+Not completed:
+- Durable answer-attempt model for correct and wrong MCQ attempts.
+- Advanced Practice filters and selection quality.
+- HPQ Build Mock back navigation repair.
+- TopicHub Board Essentials concept-aware Practice routing.
+- Sign-in/trial enforcement pass across learning surfaces.
+- Mock Level-3 detail finalisation.
+- HPQ question-bank / solution / diagram / structured-option quality.
+
+## PR-K2H-2 - Route/context repair
+
+Purpose:
+Repair route/context flows that affect student continuity after PR #75.
+
+Scope:
+- HPQ Build Mock -> Back should return to HPQ, not old Exam Trends.
+- TopicHub Board Essentials -> Practise this should open context-aware Practice for that exact concept/focus, not generic topic Practice.
+
+Forbidden:
+- PR #69 / K2D code absorption without explicit audit and owner approval.
+- broad HPQ data/question-bank work.
+- fake progress, mastery, score, weak areas, or Mistake Intelligence.
+
+## PR-K2H-3 - Durable MCQ answer-attempt model
+
+Purpose:
+Create a durable answer-attempt model for correct and wrong MCQ attempts without faking progress or mastery.
+
+Scope:
+- Durable attempt history for correct and wrong MCQ attempts.
+- Objective-question evidence should remain distinct from typed/uploaded Check my answer evidence.
+- Mistake Intelligence may consume trusted wrong-MCQ evidence only through an honest saved-evidence path.
+
+## PR-K2H-4 - Advanced Practice filters and selection quality
+
+Status:
+DONE — delivered as PR #92 / K2H-8b+8c. See "Post-PR #92 / PR-K2H-8b+8c handoff update" at the bottom of this roadmap for the actual scope and merged SHA.
+
+Purpose:
+Improve Practice selection quality and control.
+
+Scope (delivered):
+- Section A/B/C/D/E filters — chips with mark labels (`A · 1mk` … `E · Case (4mk)`) in both Practice Hub and `Build this set`.
+- Marks filters — implicit in the Section chips.
+- Type/family filters — Question Type chip row (MCQ / Proof / Competency / Assertion-Reason / Case-based).
+- Competency filters — via the `Competency` chip + runtime `isCompetencyBased` lookup.
+- Difficulty filters — `Question level` chip row (`All levels / Easy / Medium / Hard`) carried over from prior work.
+- Count controls — preset chips (`5 / 10 / 15 / 20`) + free-form number input.
+- Selection quality and dedupe checks — preserved by the existing `filteredQuestions` chain.
+
+Not in scope of K2H-8b+8c (still pending):
+- True dedupe checks across topic/scope boundaries.
+- PYQ data completeness for Triangles/Trigonometry spec+factory packs (currently 1–2% competency-tagged; see `question-bank-audit.md`).
+
+## Sign-in/trial enforcement pass for learning surfaces
+
+Purpose:
+Make signed-in trial access and Firestore-backed learning surfaces reliable across the app.
+
+Scope:
+- Confirm signed-in trial users receive full feature access during the 7-day trial.
+- Ensure learning surfaces can write/read real Me / Progress and Mistake Intelligence evidence when the saved-evidence path exists.
+- Preserve honest signed-out and local-only states where persistence is unavailable.
+
+## PR-K2I - Mock pages Level-3 detail finalisation
+
+Purpose:
+Bring mock builder / mock attempt / mock review into Level-3 desktop grammar and clarify the real mock lifecycle.
+
+Scope:
+- mock page UI/UX
+- basket-to-mock clarity
+- attempt / review flow
+- future graded-evidence wording
+
+Forbidden:
+- fake mock grading
+- fake score
+- fake Mistake Intelligence
+- fake Me / Progress updates
+
+Rule:
+Every mock a student writes and gets graded on LazyTopper must eventually integrate with Mistake Intelligence and Me / Progress only through real graded evidence. Until that path is real, copy must not imply it.
+
+Exit gate:
+- Mock pages match desktop grammar.
+- Mock lifecycle copy is honest.
+- No fake graded evidence is introduced.
+
+## PR-K2J or later - HPQ Question + Solution Quality
+
+Purpose:
+Audit and improve HPQ question bank completeness, structured MCQ options, solution steps, diagrams, and cache coverage.
+
+Order:
+1. Audit report first.
+2. Data-only structured options normalization.
+3. Solution / diagram / cache quality repair.
+
+Rule:
+Do not begin this before Practice and Mock detail stages unless the product owner explicitly changes priority.
+
+## Post-K2F follow-ups
+
+### MCQ structured options normalization
+
+Purpose:
+Normalize Science and Maths HPQ MCQ / Assertion-Reason data so click feedback can be available wherever real options exist.
+
+Rules:
+- data-only PR
+- do not invent options in UI
+- do not change grading/checking APIs
+- keep `correctOption` explicit
+
+Known Science audit:
+- Science MCQ / AssertionReason total: 29
+- Structured options/aROptions present: 14
+- `correctOption` present: 14
+
+### PR #72 QA repairs
+
+If Vercel or Browser Agent finds visual or interaction issues, do a narrow follow-up repair on the PR #72 branch before merge.
+
+### PR #69 / K2D
+
+Status:
+Still separate and not merged.
+
+Rule:
+Do not cherry-pick or absorb PR #69/K2D code into other PRs without explicit audit and product owner approval. Each PR must be validated independently before merge. Do not blindly merge PR #69.
+
+### Mock grading to Mistake Intelligence
+
+Future work:
+Every mock that a student actually writes and gets graded on LazyTopper should eventually feed Mistake Intelligence and Me / Progress through real saved grading evidence.
+
+Not part of PR #72:
+- no fake mock score
+- no fake progress
+- no fake Mistake Intelligence
+
+## Later stages
+
+### PR-K3 - Check & Improve source-context integration
+
+Ensure Check & Improve carries source/context from worksheets, practice, topic hub, HPQ, and other routes.
+
+### PR-K4 - Mistake Intelligence from saved checked evidence only
+
+Make Mistake Intelligence depend only on real saved checked answers and real mistake logs.
+
+### PR-K5 - Me / Progress real aggregation
+
+Aggregate real saved evidence into Me / Progress without fake time, score, mastery, or weak-area claims.
+
+### PR-K6 - Tutor / examiner quality polish
+
+Improve copy and guidance from student, tutor, and board-examiner lenses without claiming official CBSE marking schemes unless verified.
+
+### PR-K7 - HPQ / Chapter Test / Mock output loop
+
+Connect HPQ, Chapter Test, and Mock outputs into real evidence pathways.
+
+### PR-J - Final desktop polish / parity sweep
+
+Final visual, route, data-honesty, responsiveness, and preview QA sweep.
+---
+
+## PR-K2H-6 Continue Repair Decision — Option B
+
+Owner-approved decision: use Option B for the K2H-6 “Continue where you left off” repair.
+
+Saved worksheet memory:
+- CTA label: `Continue worksheet plan`
+- Route: `/practice/worksheets`
+- Preserve `source=home` and `returnTo=/`
+
+Grade + subject memory only:
+- CTA label: `Resume with Exam Trends`
+- Route: `/exam-trends?subject=<subject>`
+- Preserve `source=home` and `returnTo=/`
+
+Profile-only memory:
+- Do not show a Continue CTA.
+
+No broad grade/subject-only memory should route to TopicHub.
+TopicHub should only be used for resume in a future PR if there is a verified curated topic key or safe topic mapping.
+
+Home primary cards should be ordered:
+`Exam Trends -> Practice -> Worksheets -> Check & Improve`
+
+Likely K2H-6 product scope:
+- `lazytopper/src/pages/desktop/DesktopHome.tsx`
+- `lazytopper/src/lib/desktop/landingMemory.ts`
+
+Read-only inspect:
+- `lazytopper/src/App.tsx`
+- `lazytopper/src/pages/desktop/DesktopTopicHubPage.tsx`
+- `lazytopper/src/lib/desktop/topics.ts`
+
+K2H-6 non-goals:
+- Do not touch landing, Login, pricing, Practice internals, HPQ, Mock, TopicHub content, docs/handoff, package/server/env/data in the product PR unless explicitly rescoped.
+- Do not redesign Home.
+- Do not create fake memory, fake topic history, fake attempts, or fake personalization.
+- Do not change `/browse` behavior unless source audit proves it is necessary.
+- Do not route to old `/trends/:grade/:subject`.
+- Do not hard-code `/app` routes in source.
+
+---
+
+## Post-PR #85 / PR-K2H-6 handoff update
+
+PR #85 / PR-K2H-6 — Home cockpit order + safe Continue repair is merged.
+
+Current checkpoint:
+- Active integration branch: `base/approved-thru-437`
+- Previous base before PR #85: `c5515abf5cf616137391dc02f5e673ecc098baac`
+- PR #85 head SHA: `f490a59bb97857e6be484fa288872eb625d69fd6`
+- PR #85 merge commit / new base: `a0e540a837cebe21ffdb8537b9da241537f42fd9`
+
+What PR #85 changed:
+- Reordered Home cockpit primary cards to: `Exam Trends -> Practice -> Worksheets -> Check & Improve`
+- Implemented K2H-6 Option B for Continue/resume behavior:
+  - saved worksheet memory -> `Continue worksheet plan` -> `/practice/worksheets`
+  - grade + subject memory -> `Resume with Exam Trends` -> `/exam-trends?subject=<subject>`
+  - profile-only memory -> no Continue CTA
+- Removed broad grade/subject memory routing to TopicHub to avoid TopicHub "Topic not found" risk.
+- Preserved `/browse` behavior, no guest mode, no fake memory, and no fake personalization.
+
+Files changed by PR #85:
+- `lazytopper/src/lib/desktop/landingMemory.ts`
+- `lazytopper/src/pages/desktop/DesktopHome.tsx`
+
+Validation and QA:
+- TypeScript passed.
+- Production build passed with `NODE_ENV=production` and `BASE_PATH=/app/`.
+- Production verifier passed: `8 passed, 0 failed`.
+- `git diff --check` passed.
+- Local `/app/browse` visual QA passed.
+- Vercel `/app/browse` visual QA passed.
+- Confirmed card order: `Exam Trends -> Practice -> Worksheets -> Check & Improve`.
+- Local `/api/cbse-exam-date?class=10` proxy error remains a non-blocking local backend issue unrelated to PR #85.
+
+Next recommended product stage:
+- Pricing visual redesign, no payment gateway yet.
+
+Pricing next-stage doctrine:
+- Redesign Pricing so it visually matches the frozen landing, Login, and desktop cockpit grammar.
+- Keep pricing honest: manual activation/payment not automated yet.
+- Do not add fake checkout.
+- Do not add fake premium unlock.
+- Do not mark premium from normal client UI.
+- Do not implement payment gateway in the visual redesign PR.
+- Payment gateway / UPI / manual activation remains a later launch-readiness stage requiring server/admin verification.
+
+Future implementation prompts must start from:
+`base/approved-thru-437 @ a0e540a837cebe21ffdb8537b9da241537f42fd9`
+
+---
+
+## Post-PR #87 / PR-K2H-7 handoff update
+
+Status: DONE.
+
+PR #87 / PR-K2H-7 — Pricing visual redesign + standalone routing — is merged.
+
+Current checkpoint:
+- Active integration branch: `base/approved-thru-437`
+- Previous base before PR #87: `d7c41bf5cb5a74796bf5645e3064cf47a32e699e`
+- PR #87 head SHA: `a40659010af61634675a0662e91b0629acf03d65`
+- PR #87 merge commit / new base: `e239f883e30ec4bb9f185cadf1e9dfe127b1dc64`
+
+What PR #87 changed:
+- Rewrote `lazytopper/src/pages/PricingPage.tsx` to use the `lt-pricing-*` CSS-in-JS grammar (`<style dangerouslySetInnerHTML={{ __html: PRICING_CSS }} />`, no inline `style={{}}` props). Visual tokens match the frozen Welcome landing and Login gate: dark navy gradient bg (`#071a2d → #051733`), green accent `#16b96a`, Space Grotesk headings, Inter body, 960px max content width, 13px CTA radius with the Login navy `#071a3d` + spec'd box-shadow.
+- Premium card now shows `₹2,999 / year` with `~₹250/month · less than one tuition session` sub-line. Copy stays data-honest: "Manual activation during beta. Payment checkout coming soon. Premium is not activated automatically." No automated checkout introduced.
+- Five media-query breakpoints mirror Login exactly: large desktop ≥1440px, narrow laptop 1024-1180px, short-laptop max-height 820px, tablet/mobile ≤1023px, small mobile ≤520px.
+- All preserved logic: `WAITLIST_KEY`, `WaitlistEntry`, `saveWaitlistEntry`, `FREE_FEATURES` (8 items), `PREMIUM_FEATURES` (6 items), `BOARDS_COMING` (3 items), `useState` hooks, `handleStartTrial`, `handleWaitlistSubmit` body unchanged (parameter dropped only because the new wiring is `<button type="button" onClick>` instead of `<form onSubmit>`).
+- `lazytopper/src/App.tsx`: added `/pricing` to three exclusion sites using the same pattern as `/welcome`:
+  - `isDesktopShellRoute(pathname)` — explicit `return false` for `/pricing`.
+  - `isPublicLandingRoute` — `/pricing` added to the OR-chain. This also hides the global top navbar, CommandPalette, and BreakReminder on `/pricing` (natural cascade — same effect `/welcome` already has).
+  - `BottomNav` internal exclusion — `current === "/pricing"` added to the early-return guard.
+- Result: `/pricing` renders fully standalone — no DesktopShell, no global navbar, no TrialBanner, no BottomNav — verified by Playwright DOM probe (0 `.navbar` nodes, 0 fixed-bottom nodes at both 1440px and 375px viewports).
+
+Files changed by PR #87:
+- `lazytopper/src/pages/PricingPage.tsx`
+- `lazytopper/src/App.tsx`
+
+Validation and QA:
+- TypeScript passed (0 errors).
+- Production build passed with `NODE_ENV=production` and `BASE_PATH=/app/` (built in ~15s; new PricingPage chunk 20.09 kB raw / 4.71 kB gzipped).
+- Production verifier passed: `8 passed, 0 failed`.
+- `git diff --check` passed.
+- Local + Vercel preview visual QA passed at 1440px and 375px.
+- All Unicode symbols (₹ ✓ — 🎉 🏛️ 🗺️ 🎓) verified as real UTF-8 bytes; zero `C3 A2` mojibake markers.
+
+Next recommended product stage:
+- PR-K2H-8 — Practice focus consumption + advanced filters.
+
+K2H-8 doctrine and non-goals will be authored when the K2H-8 prompt is written. Until then, do not start product implementation against this checkpoint; only this docs-only handoff update is active.
+
+Future implementation prompts must start from:
+`base/approved-thru-437 @ e239f883e30ec4bb9f185cadf1e9dfe127b1dc64`
+
+---
+
+## Post-PR #89 / PR-K2H-8a handoff update
+
+Status: DONE.
+
+PR #89 / PR-K2H-8a — Practice focus continuity + Clerk OAuth redirect — is merged.
+
+Current checkpoint:
+- Active integration branch: `base/approved-thru-437`
+- Previous base before PR #89: `36f406099568884965d139354cb103b9451688ab`
+- PR #89 head SHA: `1673ae006da87a4c3d51f881d48e684b19da2604`
+- PR #89 merge commit / new base: `33d0eaff60817a4ddd9fb42f081c230a4ba241a0`
+
+What PR #89 changed:
+- **Fix 1 — `subtopicHint`/`focus` forwarded through `buildLegacyPracticePath`.** The function signature now accepts `subtopicHint?: string` and `focus?: string`; the body forwards them as URL params; the `quickPracticePath` derivation passes the page-level `subtopicHintParam` and `focusParam` (already read from the URL since PR-K2G) into it. The legacy `/practice/:grade/:subject` engine already consumed `subtopicHint` at `PracticePage.tsx:166`; this fix wires the desktop hub side of the contract so focus context actually reaches the engine.
+- **Fix 2 — MistakeIntelligencePanel locked-state CTA preserves the focused URL.** The previously-hardcoded `loginUrl("mistake-aware", "/practice-hub")` at the old line 1238 now reads `loginUrl("mistake-aware", currentPracticeUrl)`. Required prop plumbing: new optional `currentPracticeUrl: string` prop on `MistakePanelProps`, destructured in `MistakeIntelligencePanel`, forwarded from the render site in the main `DesktopPracticePage` body.
+- **Fix 3 — `start-focused-practice` login reason on the Quick Practice CTA.** `loginPrompts.ts` gains a new `start-focused-practice` entry (chip "Focused practice", headline "Sign in to start focused practice", sub-copy referencing Mistake Intelligence) and the key is added to `KNOWN_LOGIN_REASONS`. `DesktopPracticePage.tsx` derives a `quickPracticeTarget` that routes the signed-out + focused-context click through `loginUrl("start-focused-practice", currentPracticeUrl)`; both Quick Practice CTA sites (PrimaryCard + the legacy panel "Continue in full practice engine" Link) use `quickPracticeTarget`. The signed-in and non-focused paths are unchanged — no new auth gate added there.
+- **Fix 4 — TopicHub HowBoardsUseItPanel label honesty.** The "Open focused practice" label, which navigated to a topic-level (not concept-level) href, is relabelled to "Practice this topic" so it matches what the href actually does. The Board Essentials concept-row "Practise this" CTA remains the only focus-passing route on this surface — unchanged.
+- **Clerk OAuth follow-up.** `forceRedirectUrl={nextPath}` is now passed to Clerk `<SignIn>` on `Login.tsx:763`. This makes Clerk itself responsible for routing the user back to the `?redirect=` target after an OAuth round-trip (Google sign-in), instead of relying solely on the post-effect `navigate(nextPath)` that only fires for email/password instant-sign-in. `nextPath` is already validated by `isSafeInternalPath` (line 588), so the new wiring has no open-redirect risk.
+
+Files changed by PR #89:
+- `lazytopper/src/pages/desktop/DesktopPracticePage.tsx` (+31/-6)
+- `lazytopper/src/lib/desktop/loginPrompts.ts` (+9/-0)
+- `lazytopper/src/pages/desktop/DesktopTopicHubPage.tsx` (+1/-1)
+- `lazytopper/src/pages/Login.tsx` (+1/-0)
+
+Validation and QA:
+- 12/12 automated tests passed (see `test-k2h-8a-final-2026-05-20.md`):
+  - 8 Playwright browser tests against local `vite dev` (focus banner DOM, CTA URL capture, Login reason copy, MI panel href, non-focused control, TopicHub label).
+  - 4 static source-file assertions (`forceRedirectUrl` wiring, loginPrompts entry, `buildLegacyPracticePath` signature, hardcoded `/practice-hub` removal).
+- TypeScript: 0 errors.
+- Production build passed with `NODE_ENV=production` and `BASE_PATH=/app/`.
+- Production verifier passed: 8 passed, 0 failed.
+- `git diff --check` clean.
+
+Outstanding follow-up (must clear before K2H-15):
+- The Clerk OAuth round-trip behaviour (Google sign-in preserving the `?redirect=` target through the external auth provider) is verified at the static code level only — the prop is wired and TypeScript-validated by the installed `@clerk/react` types. The actual OAuth round-trip must be manually tested against a Vercel preview with a Clerk env that has Google OAuth enabled (`pk_test_*` or `pk_live_*`). The local `vite dev` Clerk environment is in dev mode and does not exercise a real Google OAuth round-trip.
+- **This Clerk OAuth runtime verification must be completed before K2H-15 (Firebase Auth migration) begins.** K2H-15 will re-platform the auth layer and the `forceRedirectUrl` semantics may change with it; we should confirm the Clerk implementation works end-to-end first so the regression surface during the auth migration is bounded.
+
+Next recommended product stage:
+- PR-K2H-8b — Advanced Practice filters (Section A/B/C/D/E, marks, type/family, competency, difficulty, count). Builds on K2H-8a's `subtopicHint`/`focus` plumbing; should extend the URL contract for `buildLegacyPracticePath` to carry the additional filter params and add a filter panel to the Practice Hub UI.
+
+K2H-8b doctrine and non-goals will be authored when the K2H-8b prompt is written. Until then, do not start product implementation against this checkpoint; only this docs-only handoff update is active.
+
+Future implementation prompts must start from:
+`base/approved-thru-437 @ 33d0eaff60817a4ddd9fb42f081c230a4ba241a0`
+
+---
+
+## Post-PR #92 / PR-K2H-8b+8c handoff update
+
+Status: DONE.
+
+PR #92 / PR-K2H-8b+8c — Practice filters hub + PracticeControls upgrade — is merged.
+
+Current checkpoint:
+- Active integration branch: `base/approved-thru-437`
+- Previous base before PR #92: `d4e1c0b46a0a7f7575205ef9b3cb74eeb174e04b`
+- PR #92 head SHA: `a625fdb8a6380e944fc02286fe15b515577544da`
+- PR #92 merge commit / new base: `b97ba30e02cdb2a51822512ad02f1918c71c762b`
+- PR #92 merged at: `2026-05-20T08:49:43Z`
+
+What PR #92 changed:
+- **K2H-8b — Practice Hub filter panel** (`lazytopper/src/pages/desktop/DesktopPracticePage.tsx`):
+  - New collapsible filter panel between `<PracticeScopeBuilder>` and the main practice grid. Toggle label reads "Refine practice" when collapsed and "Hide filters" when expanded.
+  - Section chips (`All / A · 1mk / B · 2mk / C · 3mk / D · 5mk / E · Case (4mk)`), Difficulty chips (`All / Easy / Medium / Hard`), Count chips (`5 / 10 / 15 / 20`).
+  - `PFSection` / `PFDifficulty` / `PFCount` union types and state hooks. Default-omit logic forwards non-default values to the destination `/practice/:grade/:subject` engine via `buildLegacyPracticePath`.
+  - URL hydration on mount honors `?section=…&difficulty=…&count=…`. Scope-change reset effect also clears filters when the user picks a new topic.
+  - Bug fix during implementation: URL hydration was not auto-expanding the panel because the scope-reset useEffect ran after hydration and clobbered `setShowPracticeFilters(true)`. Fix decoupled panel-expansion into a separate useEffect watching `[pfSection, pfDifficulty]`.
+- **K2H-8c — PracticeControls "Build this set" upgrade**:
+  - Removed legacy `<select>` Type dropdown, replaced with Section chips (mark-labelled).
+  - New Question Type chip row (`All types / MCQ / Proof / Competency / Assertion-Reason / Case-based`).
+  - Count preset chips (`5 / 10 / 15 / 20`) before the existing number input.
+  - PYQ toggle ("Previous Year Questions only") with conditional `PYQ` badge.
+  - New optional props on `PracticeControlsProps`: `questionType?`, `onSetQuestionType?`, `pyqOnly?`, `onSetPyqOnly?`. Rows render only when handlers are provided (graceful degradation).
+  - `PracticePage.tsx`: new state `questionType`, `pyqOnly`; URL hydration via `qp.get("questionType")` and `qp.get("pyq") === "1"`; `filteredQuestions` useMemo extended with question-type filter chain and PYQ-only filter using safe `unknown` casts. Falls through honestly when `isPYQ` / `isCompetencyBased` are absent on bank items (no fake matches invented).
+- **`lazytopper/src/lib/desktop/navigation.ts`**: `DesktopPracticePathInput` extended with `section?: string`, `difficulty?: string`, `count?: number`; `buildDesktopPracticePath` forwards them.
+
+Files changed by PR #92:
+- `lazytopper/src/components/practice/PracticeControls.tsx` (+146/−23)
+- `lazytopper/src/lib/desktop/navigation.ts` (+6/−0)
+- `lazytopper/src/pages/PracticePage.tsx` (+45/−3)
+- `lazytopper/src/pages/desktop/DesktopPracticePage.tsx` (+302/−2)
+
+Validation and QA:
+- TypeScript passed (0 errors).
+- Production build passed with `NODE_ENV=production BASE_PATH=/app/`.
+- Production verifier passed: 8 passed, 0 failed.
+- `git diff --check` clean.
+- Static + browser test suite: **15/16 PASS** (see `test-k2h-8c-2026-05-20.md`). The single non-clean result is S2 — a literal-substring false positive where `<select` appears once in the source file but only inside a code comment documenting the removal of the `<select>` JSX element. No real failure.
+- 9/9 Playwright browser tests PASS: Section chip activation, Question Type chip activation, Count preset + number-input sync, PYQ toggle + badge, URL hydration (all 5 params at once), Section filter affects visible questions, mobile 375px layout, Build new set unchanged.
+- Pipeline: Claude Code + gh CLI + Playwright Chromium 1217 + local vite dev (port 25246). GitHub MCP was not loaded in this session; `gh` CLI used as the canonical fallback.
+
+Next recommended product stage:
+- **Question bank expansion** — driven by the gaps surfaced in `question-bank-audit.md`:
+  - Tag `isCompetencyBased` on the Triangles pack1 + Trigonometry pack1 items (currently 1–2% — single biggest competency-share lift available).
+  - Add `section` / `marks` fields to the 129 un-classified spec+factory questions so the new K2H-8b filter UI can route them.
+  - Populate the 13 empty Science pack2 files OR delete the placeholders.
+  - Seed Science proof/derivation questions (currently 6 across all of Science).
+  - Optional: rewrite generic 4-step Assertion-Reason solution templates in `highlyProbableQuestions.ts`.
+- The next product PR is content-only — no UI changes required for the filters to start producing better results once the bank is tagged.
+
+Question bank expansion doctrine and non-goals will be authored when the next prompt is written. Until then, do not start product implementation against this checkpoint; only this docs-only handoff update is active.
+
+Future implementation prompts must start from:
+`base/approved-thru-437 @ b97ba30e02cdb2a51822512ad02f1918c71c762b`
+
+---
+
+## Post-PR #94 / PR-K2H-8d+8e handoff update
+
+Status: DONE.
+
+PR #94 / PR-K2H-8d+8e — Wire `questionType` + `pyqOnly` filters through engine — is merged.
+
+Current checkpoint:
+- Active integration branch: `base/approved-thru-437`
+- Previous base before PR #94: `c11b53851ea7b8a9ee48b41420c16bbbb55661a4`
+- PR #94 head SHA: `b1e04a98e6401f2a8bdd0f335b7f69b8b8847c6f`
+- PR #94 merge commit / new base: `699a39d4bf629126e910d8403660820c090e9137`
+- PR #94 merged at: `2026-05-20T17:41:26Z`
+
+What PR #94 changed:
+- **K2H-8d — Filter wiring through `AiTopupArgs`** (`lazytopper/src/components/practice/practiceQuestionBuilder.ts`, `lazytopper/src/pages/PracticePage.tsx`):
+  - `questionType` and `pyqOnly` added to the `AiTopupArgs` interface. The K2H-8c UI state from `PracticePage` is now forwarded into the engine call signature.
+  - Filter applied AFTER the section filter inside the engine pipeline, with graceful fallback: `if (filtered.length > 0) pool = filtered;` — an empty filtered result preserves the prior pool instead of blanking the workspace.
+  - Engine no longer drops `questionType` / `pyqOnly` on the floor; the chip click in the K2H-8c PracticeControls now reaches the candidate selection layer.
+- **K2H-8e — Stale dedupe state fix** (`lazytopper/src/pages/PracticePage.tsx`):
+  - `previousQuestionKeys.current` cleared at the start of the build `useEffect`. Without this, the dedupe set from the previous filter context starved subsequent builds — clicking "MCQ" after a non-MCQ session returned 0 fresh questions because every candidate was already in the dedupe set.
+  - Bug discovered while wiring K2H-8d; chose to ship together as a coupled fix because the symptom (empty pool after filter change) was caused by the same data-flow pathway K2H-8d was modifying.
+
+End-to-end behaviour after PR #94:
+- MCQ chip + "Build new set" returns correctly filtered MCQ questions.
+- Competency chip + "Build new set" returns competency-tagged questions.
+- Section A/B/C/D/E chips continue to work (already verified in PR #92).
+- **PYQ-only toggle still returns 0 results.** This is a known limitation — see K2H-8f below.
+
+Files changed by PR #94:
+- `lazytopper/src/components/practice/practiceQuestionBuilder.ts` (+~28 lines, AiTopupArgs interface + filter application)
+- `lazytopper/src/pages/PracticePage.tsx` (+~15 lines, previousQuestionKeys clear + AiTopupArgs forward)
+
+Validation and QA:
+- TypeScript passed.
+- Production build passed.
+- Production verifier passed.
+- `git diff --check` clean.
+- Owner manual + automated tests verified MCQ / Competency / Section chips work end-to-end. PYQ filter behavior documented as the known 0-result case feeding into K2H-8f.
+
+Next recommended product stage:
+- **Content branch first:** `content/question-bank-expansion-01` — add proof packs (`triangles.proof_pack.ts`, `trigonometry.proof_pack.ts`, `circles.proof_pack.ts` already drafted into the working tree from prior turns), AR packs (`assertion_reason_pack.ts` for Maths, `science_assertion_reason_pack.ts` for Science already drafted), case-based packs, backfill missing `solutionSteps` on existing items, and source PYQ entries from official CBSE PDFs once the WebFetch domain allow-rule or local PDF text extraction is in place (`pyq-sourcing-report.md` documents the unblock paths).
+- **Then K2H-8f:** engine-tier PYQ bias (see entry below) — needed to make the PYQ toggle return real results, but only useful once the bank actually has `pyqYear`-tagged content.
+
+Future implementation prompts must start from:
+`base/approved-thru-437 @ 699a39d4bf629126e910d8403660820c090e9137`
+
+## PR-K2H-8f - Engine-tier PYQ bias in practiceSetGenerator.ts
+
+Status:
+PENDING. Required to unlock the PYQ-only filter end-to-end.
+
+Background:
+PR #94 / K2H-8d wired `pyqOnly` through `AiTopupArgs` to the engine
+pipeline, but the engine's *upstream* selection layer
+(`practiceSetGenerator.ts`) does not bias its candidate pool toward
+`pyqYear`-tagged questions. Pack3 PYQ entries currently sit outside
+the engine's default selection set; the `pyqOnly` filter therefore
+filters an already-PYQ-empty pool and returns 0.
+
+Purpose:
+Bias the candidate-pool selection in `practiceSetGenerator.ts` so
+that when `pyqOnly === true`, the engine pulls from `pyqYear`-tagged
+pack2/pack3 entries first. Preserve the existing competency floor
+(`COMPETENCY_MIN_SHARE = 0.5`) and graceful fallback semantics.
+
+Likely scope:
+- `lazytopper/src/data/practiceSetGenerator.ts` — selection-bias edit only.
+- `lazytopper/src/components/practice/practiceQuestionBuilder.ts` — only if a new selection-mode argument needs to be forwarded.
+
+Forbidden (until owner explicitly rescopes):
+- Modifying the UI tier — K2H-8c chips/toggle are already correct.
+- Modifying the existing filter chain in `PracticePage.tsx` — K2H-8d already applies the filter correctly downstream.
+- Editing question-bank `.ts` files (that work belongs to the content branch above, not to K2H-8f).
+
+Dependency:
+K2H-8f is most useful AFTER `content/question-bank-expansion-01`
+ships meaningful `pyqYear`-tagged content. Running K2H-8f against
+the current bank would still return near-zero results because the
+PYQ coverage on pack3 is thin until the content branch lands.
+
+Exit gate:
+- Selecting "Previous Year Questions only" with no other filter returns ≥3 questions on at least one Maths topic.
+- TypeScript / build / verifier all green.
+- `git diff --check` clean.
+- No fabricated PYQ tags introduced.
+
+## Post-PR #96 / content Agent 1 handoff update
+
+Status: DONE
+Merge commit: 90c97f568f2dd914ed98ffa50af6d0729b9b2b69
+PR: #96 — content: Question bank Agent 1 fixes — 18 questions improved
+
+Files changed:
+- lazytopper/src/data/questionBanks/class10/maths/arithmeticProgression.pack1.ts
+- lazytopper/src/data/questionBanks/class10/maths/quadraticEquations.pack2.ts
+- lazytopper/src/data/questionBanks/class10/maths/statistics.pack1.ts
+- lazytopper/src/data/questionBanks/class10/maths/surfaceAreasVolumes.pack1.ts
+
+Validation: tsc PASS, git diff --check PASS, forbidden files untouched.
+
+Future implementation prompts must start from:
+base/approved-thru-437 @ 90c97f568f2dd914ed98ffa50af6d0729b9b2b69
+
+## PENDING — Pass 1 Content Audit
+
+Status: PENDING
+Purpose: Syllabus-filtered inventory of all local PDF sources. Read CBSE 2025-26 syllabus PDFs first to extract in-scope topic list. Then scan all sources and produce master extraction table: rows = topics, columns = source, cells = estimated unique question count. Flag out-of-scope topics, scanned PDFs needing OCR, and duplicate risk between sources.
+
+Sources to scan:
+- C:\Users\Chetan\OneDrive\Desktop\diff\CBSE-Official\ (syllabus filter)
+- C:\Users\Chetan\OneDrive\Desktop\diff\ncert-books\ (NCERT textbook + exemplar)
+- C:\Users\Chetan\OneDrive\Desktop\diff\cbse-papers\PYQ\ (4 years official papers)
+- C:\Users\Chetan\OneDrive\Desktop\diff\cbse-papers\gdrive\ (reference books + PYQ collections)
+
+Constraints:
+- Only Maths and Science (Class 10) — skip all other subjects
+- Only topics in the 2025-26 rationalised syllabus — flag and exclude deleted topics
+- Estimate unique questions only — flag duplicate risk where same question appears in multiple sources
+
+Exit gate: Master extraction table complete. Extraction readiness (READY/NEEDS-OCR/SKIP) confirmed per file.
+
+
+## Post-PR #98 / Science chapters 1-7 NCERT+Exemplar extraction
+
+Status: DONE
+Merge commit: b88ed11fb85aec1a9739207dd0eeea5fcdb7b264
+PR: #98 — content: Science chapters 1-7 NCERT+Exemplar extraction (608 questions)
+
+Files added (14):
+- science/chemicalReactions.ncert.ts (28 Qs)
+- science/chemicalReactions.exemplar.ts (45 Qs)
+- science/acidsBasesSalts.ncert.ts (33 Qs)
+- science/acidsBasesSalts.exemplar.ts (48 Qs)
+- science/metalsNonMetals.ncert.ts (29 Qs)
+- science/metalsNonMetals.exemplar.ts (65 Qs)
+- science/carbonCompounds.ncert.ts (28 Qs)
+- science/carbonCompounds.exemplar.ts (56 Qs)
+- science/lifeProcesses.ncert.ts (34 Qs)
+- science/lifeProcesses.exemplar.ts (82 Qs)
+- science/controlAndCoordination.ncert.ts (26 Qs)
+- science/controlAndCoordination.exemplar.ts (53 Qs)
+- science/reproduction.ncert.ts (23 Qs)
+- science/reproduction.exemplar.ts (58 Qs)
+
+Validation: tsc PASS, _validate_pack.py ALL FILES PASS (54.9% competency), smoke test 5/5 PASS
+Zero product code touched.
+Future implementation prompts must start from:
+base/approved-thru-437 @ b88ed11fb85aec1a9739207dd0eeea5fcdb7b264
+
+## PENDING — content/question-bank-expansion-02
+
+Status: PENDING
+Purpose: Extract remaining Science chapters (8-13) and all Maths chapters (1-14) from NCERT textbook + Exemplar sources. Target: ~1,800 additional questions.
+
+Science chapters pending:
+- Ch 8: Heredity (jesc108 — use pdfplumber fallback, decompression errors known)
+- Ch 9: Light — Reflection and Refraction (jesc109 — use gdrive copy)
+- Ch 10: Human Eye and Colourful World (jesc110)
+- Ch 11: Electricity (jesc111)
+- Ch 12: Magnetic Effects of Current (jesc112)
+- Ch 13: Our Environment (jesc113)
+NOTE: Light + Human Eye share topicKey: "light-reflection-and-refraction-incl-human-eye-prism"
+
+Maths chapters pending (all 14):
+real-numbers, polynomials, pair-of-linear-equations-in-two-variables, quadratic-equations, arithmetic-progressions, triangles, coordinate-geometry, trigonometry, areas-related-to-circles, surface-areas-and-volumes, statistics, probability, circles
+
+Exit gate: _validate_pack.py ALL FILES PASS + tsc -p tsconfig.app.json --noEmit PASS + smoke test 5/5 PASS per session

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balancing Chemical Equations - Class 10 Science</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; color: #1e293b; }
+  
+  .title-bar { background: linear-gradient(90deg, #3b82f6, #6366f1); padding: 14px 20px; text-align: center; box-shadow: 0 4px 20px rgba(59,130,246,0.4); }
+  .title-bar h1 { color: white; font-size: clamp(16px,4vw,22px); font-weight: 700; letter-spacing: 0.5px; }
+  .title-bar p { color: #bfdbfe; font-size: 13px; margin-top: 3px; }
+  
+  .container { max-width: 860px; margin: 0 auto; padding: 16px; }
+  
+  .card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+  
+  .concept-box { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #3b82f6; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .concept-box h2 { color: #1d4ed8; font-size: 15px; margin-bottom: 8px; }
+  .concept-box p { color: #1e40af; font-size: 14px; line-height: 1.6; }
+  
+  .law-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
+  .law-box h3 { color: #92400e; font-size: 14px; font-weight: 700; }
+  .law-box p { color: #78350f; font-size: 13px; margin-top: 4px; }
+  
+  .section-title { font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .badge { background: #3b82f6; color: white; border-radius: 20px; padding: 2px 10px; font-size: 12px; }
+  
+  /* Atom counter visual */
+  .equation-display { background: #f8fafc; border-radius: 12px; padding: 16px; margin-bottom: 12px; overflow-x: auto; }
+  .eq-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; min-width: 300px; }
+  .molecule { background: white; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 14px; font-size: 20px; font-weight: 700; color: #1e293b; transition: all 0.3s; position: relative; }
+  .molecule:hover { transform: scale(1.05); }
+  .molecule .coeff { color: #3b82f6; font-size: 22px; }
+  .molecule .sub { font-size: 13px; vertical-align: sub; color: #64748b; }
+  .arrow { font-size: 24px; color: #6366f1; margin: 0 4px; }
+  .plus { font-size: 22px; color: #64748b; margin: 0 2px; }
+  
+  /* Atom count table */
+  .count-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .count-cell { background: #f1f5f9; border-radius: 8px; padding: 10px; text-align: center; transition: all 0.3s; }
+  .count-cell .element { font-weight: 700; font-size: 15px; color: #1e293b; }
+  .count-cell .side { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .count-cell .num { font-size: 20px; font-weight: 800; margin-top: 4px; transition: all 0.3s; }
+  .balanced { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border: 2px solid #22c55e; }
+  .balanced .num { color: #16a34a; }
+  .unbalanced { background: linear-gradient(135deg, #fee2e2, #fecaca); border: 2px solid #ef4444; }
+  .unbalanced .num { color: #dc2626; }
+  
+  /* Slider controls */
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .ctrl { background: #f8fafc; border-radius: 10px; padding: 12px; border: 2px solid #e2e8f0; }
+  .ctrl label { font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 6px; }
+  .ctrl .molecule-label { font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+  .ctrl input[type=range] { width: 100%; accent-color: #3b82f6; cursor: pointer; }
+  .ctrl .val { text-align: center; font-size: 18px; font-weight: 800; color: #3b82f6; margin-top: 4px; }
+  
+  .status-bar { border-radius: 10px; padding: 12px 16px; text-align: center; font-weight: 700; font-size: 15px; transition: all 0.4s; margin-top: 12px; }
+  .status-balanced { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #15803d; border: 2px solid #22c55e; }
+  .status-unbalanced { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #b91c1c; border: 2px solid #ef4444; }
+  
+  /* Steps */
+  .steps-container { }
+  .step { background: #f8fafc; border-radius: 12px; padding: 14px; margin-bottom: 10px; border-left: 4px solid #cbd5e1; transition: all 0.4s; overflow: hidden; }
+  .step.active { border-left-color: #3b82f6; background: #eff6ff; }
+  .step.done { border-left-color: #22c55e; background: #f0fdf4; }
+  .step-header { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; transition: all 0.3s; }
+  .step.active .step-num { background: #3b82f6; color: white; }
+  .step.done .step-num { background: #22c55e; color: white; }
+  .step-title { font-weight: 600; font-size: 14px; color: #1e293b; }
+  .step-body { margin-top: 10px; font-size: 13px; color: #475569; line-height: 1.6; display: none; }
+  .step.active .step-body, .step.done .step-body { display: block; }
+  .step-eq { font-family: monospace; background: white; border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 15px; font-weight: 700; border: 1px solid #e2e8f0; color: #1e293b; }
+  .highlight { background: #fef3c7; padding: 1px 4px; border-radius: 4px; color: #92400e; font-weight: 700; }
+  
+  .next-btn { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: all 0.2s; }
+  .next-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+  .next-btn:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; box-shadow: none; }
+  
+  .reset-btn { background: linear-gradient(135deg, #f59e0b, #f97316); color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .reset-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245,158,11,0.4); }
+  
+  /* Visual atoms */
+  .atom-visual { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
+  .atom-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; transition: all 0.3s; animation: pop 0.3s ease; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .atom-H { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+  .atom-O { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .atom-C { background: linear-gradient(135deg, #1e293b, #475569); }
+  .atom-N { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .atom-Na { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .atom-Cl { background: linear-gradient(135deg, #22c55e, #16a34a); }
+  .atom-Ca { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+  
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .side-label { font-size: 12px; font-weight: 700; color: white; padding: 4px 12px; border-radius: 20px; text-align: center; margin-bottom: 8px; }
+  .reactant-side { background: #3b82f6; }
+  .product-side { background: #22c55e; }
+  
+  .tip-box { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #22c55e; border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 13px; color: #166534; }
+  .tip-box strong { color: #15803d; }
+  
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
+  .pulse { animation: pulse 1.5s infinite; }
+  
+  @media (max-width: 500px) {
+    .two-col { grid-template-columns: 1fr; }
+    .count-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>⚗️ Balancing Chemical Equations</h1>
+  <p>रासायनिक समीकरणों को संतुलित करना | CBSE Class 10 Science</p>
+</div>
+
+<div class="container">
+
+  <!-- Concept intro -->
+  <div class="card">
+    <div class="concept-box">
+      <h2>🔬 What is Balancing?</h2>
+      <p>A chemical equation is <strong>balanced</strong> when the number of atoms of each element is equal on both sides — Reactants (अभिकारक) and Products (उत्पाद). We use <strong>coefficients</strong> (गुणांक) to balance equations.</p>
+    </div>
+    <div class="law-box">
+      <h3>⚖️ Law of Conservation of Mass | द्रव्यमान संरक्षण का नियम</h3>
+      <p>Matter is neither created nor destroyed in a chemical reaction.<br>∴ Atoms on LEFT side = Atoms on RIGHT side</p>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Key Rule:</strong> We can only change <strong>coefficients</strong> (numbers in front of molecules), NEVER the subscripts (small numbers inside the formula).
+    </div>
+  </div>
+
+  <!-- Interactive Balancer: H2 + O2 → H2O -->
+  <div class="card">
+    <div class="section-title">🎮 Interactive Balancer <span class="badge">Drag Sliders!</span></div>
+    <p style="font-size:13px;color:#64748b;margin-bottom:12px;">Use the sliders below to adjust coefficients and try to balance the equation. Watch the atom counts change!</p>
+    
+    <div class="equation-display">
+      <div class="eq-row" id="eqDisplay"></div>
+    </div>
+    
+    <div class="controls" id="ctrlArea"></div>
+    
+    <!-- Atom count table -->
+    <div style="margin-top:14px;">
+      <div style="font-size:13px;font-weight:600;color:#475569;margin-bottom:8px;">Atom Count (परमाणु गणना):</div>
+      <div class="count-grid" id="countGrid"></div>
+    </div>
+    
+    <!-- Visual atom dots -->
+    <div style="margin-top:14px;">
+      <div class="two-col">
+        <div>
+          <div class="side-label reactant-side">← Reactants (अभिकारक)</div>
+          <div class="atom-visual" id="reactantAtoms"></div>
+        </div>
+        <div>
+          <div class="side-label product-side">Products (उत्पाद) →</div>
+          <div class="atom-visual" id="productAtoms"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="status-bar status-unbalanced" id="statusBar">❌ Equation is UNBALANCED — keep trying!</div>
+    
+    <div style="margin-top:10px;text-align:center;">
+      <button class="reset-btn" onclick="resetSliders()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <!-- Step by step walkthrough -->
+  <div class="card">
+    <div class="section-title">📖 Step-by-Step Walkthrough <span class="badge">Click to Reveal</span></div>
+    <p style="font-size:13px;color:#64748b;margin-bottom:14px;">Example: Balance the equation for burning of Hydrogen<br>
+    <span style="font-weight:700;font-family:monospace;">H₂ + O₂ → H₂O</span></p>
+    
+    <div class="steps-container" id="stepsContainer"></div>
+    
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+      <button class="next-btn" id="nextBtn" onclick="nextStep()">▶ Next Step</button>
+      <button class="reset-btn" onclick="resetSteps()">🔄 Restart</button>
+    </div>
+  </div>
+
+  <!-- Second example: Fe + O2 -->
+  <div class="card">
+    <div class="section-title">🔥 Another Example: Iron Burning</div>
+    <p style="font-size:13px;color:#64748b;margin-bottom:12px;">Fe + O₂ → Fe₂O₃ &nbsp;|&nbsp; Tap each step to expand:</p>
+    <div id="ironSteps"></div>
+  </div>
+
+  <!-- Quick tips -->
+  <div class="card">
+    <div class="section-title">📝 Quick Tips (परीक्षा के लिए)</div>
+    <div style="display:grid;gap:10px;">
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:10px;padding:12px;border-left:4px solid #3b82f6;">
+        <strong style="color:#1d4ed8;">Step 1:</strong> <span style="font-size:13px;color:#1e40af;">Write the unbalanced equation first</span>
+      </div>
+      <div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:10px;padding:12px;border-left:4px solid #f59e0b;">
+        <strong style="color:#92400e;">Step 2:</strong> <span style="font-size:13px;color:#78350f;">Count atoms of each element on both sides</span>
+      </div>
+      <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:10px;padding:12px;border-left:4px solid #22c55e;">
+        <strong style="color:#166534;">Step 3:</strong> <span style="font-size:13px;color:#14532d;">Use Hit & Trial method — adjust coefficients only!</span>
+      </div>
+      <div style="background:linear-gradient(135deg,#fdf4ff,#f3e8ff);border-radius:10px;padding:12px;border-left:4px solid #a855f7;">
+        <strong style="color:#7e22ce;">Step 4:</strong> <span style="font-size:13px;color:#6b21a8;">Verify: count all atoms again on both sides</span>
+      </div>
+      <div style="background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-radius:10px;padding:12px;border-left:4px solid #ef4444;">
+        <strong style="color:#b91c1c;">Remember:</strong> <span style="font-size:13px;color:#991b1b;">NEVER change subscripts — only change coefficients!</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===================== INTERACTIVE BALANCER =====================
+// Equation: a H2 + b O2 → c H2O
+const coeffs = { a: 1, b: 1, c: 1 };
+const molecules = [
+  { id: 'a', label: 'H₂', atoms: { H: 2, O: 0 }, side: 'r' },
+  { id: 'b', label: 'O₂', atoms: { H: 0, O: 2 }, side: 'r' },
+  { id: 'c', label: 'H₂O', atoms: { H: 2, O: 1 }, side: 'p' },
+];
+const elements = ['H', 'O'];
+const elementColors = { H: '#3b82f6', O: '#ef4444' };
+
+function buildEqDisplay() {
+  const eq = document.getElementById('eqDisplay');
+  eq.innerHTML = `
+    <div class="molecule"><span class="coeff" id="disp_a">${coeffs.a}</span>H<span class="sub">2</span></div>
+    <span class="plus">+</span>
+    <div class="molecule"><span class="coeff" id="disp_b">${coeffs.b}</span>O<span class="sub">2</span></div>
+    <span class="arrow">→</span>
+    <div class="molecule"><span class="coeff" id="disp_c">${coeffs.c}</span>H<span class="sub">2</span>O</div>
+  `;
+}
+
+function buildControls() {
+  const area = document.getElementById('ctrlArea');
+  area.innerHTML = '';
+  molecules.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'ctrl';
+    div.innerHTML = `
+      <div class="molecule-label">${m.label}</div>
+      <label>Coefficient (गुणांक)</label>
+      <input type="range" min="1" max="4" value="${coeffs[m.id]}" id="sl_${m.id}" oninput="updateCoeff('${m.id}',this.value)">
+      <div class="val" id="val_${m.id}">${coeffs[m.id]}</div>
+    `;
+    area.appendChild(div);
+  });
+}
+
+function updateCoeff(id, val) {
+  coeffs[id] = parseInt(val);
+  document.getElementById('val_' + id).textContent = val;
+  document.getElementById('disp_' + id).textContent = val === '1' ? '' : val;
+  updateDisplay();
+}
+
+function updateDisplay() {
+  // Update equation display coefficients
+  ['a','b','c'].forEach(id => {
+    const el = document.getElementById('disp_' + id);
+    if (el) el.textContent = coeffs[id] === 1 ? '' : coeffs[id];
+  });
+  
+  // Count atoms
+  const reactants = {}, products = {};
+  elements.forEach(e => { reactants[e] = 0; products[e] = 0; });
+  
+  molecules.forEach(m => {
+    const count = coeffs[m.id];
+    elements.forEach(e => {
+      if (m.side === 'r') reactants[e] += count * m.atoms[e];
+      else products[e] += count * m.atoms[e];
+    });
+  });
+  
+  // Update count grid
+  const grid = document.getElementById('countGrid');
+  grid.innerHTML = `<div class="count-cell" style="background:#e2e8f0;"><div class="element" style="color:#64748b;">Element</div><div class="side" style="font-size:12px;margin-top:6px;">अभिकारक</div><div class="side">Reactants</div><div class="side" style="margin-top:6px;">उत्पाद</div><div class="side">Products</div></div>`;
+  
+  let allBalanced = true;
+  elements.forEach(e => {
+    const isBalanced = reactants[e] === products[e];
+    if (!isBalanced) allBalanced = false;
+    const cell = document.createElement('div');
+    cell.className = 'count-cell ' + (isBalanced ? 'balanced' : 'unbalanced');
+    cell.innerHTML = `<div class="element" style="color:${elementColors[e]}">${e}</div>
+      <div class="num">${reactants[e]}</div>
+      <div class="side">${isBalanced ? '✅' : '❌'}</div>
+      <div class="num">${products[e]}</div>`;
+    grid.appendChild(cell);
+  });
+  
+  // Atom visual
+  renderAtomVisual('reactantAtoms', reactants);
+  renderAtomVisual('productAtoms', products);
+  
+  // Status
+  const bar = document.getElementById('statusBar');
+  if (allBalanced) {
+    bar.className = 'status-bar status-balanced';
+    bar.textContent = '✅ BALANCED! 🎉 Both sides have equal atoms — संतुलित समीकरण!';
+  } else {
+    bar.className = 'status-bar status-unbalanced';
+    bar.textContent = '❌ Not balanced yet — adjust the sliders! असंतुलित';
+  }
+}
+
+function renderAtomVisual(id, counts) {
+  const el = document.getElementById(id);
+  el.innerHTML = '';
+  elements.forEach(e => {
+    for (let i = 0; i < counts[e]; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'atom-dot atom-' + e;
+      dot.textContent = e;
+      el.appendChild(dot);
+    }
+  });
+}
+
+function resetSliders() {
+  coeffs.a = 1; coeffs.b = 1; coeffs.c = 1;
+  document.getElementById('sl_a').value = 1;
+  document.getElementById('sl_b').value = 1;
+  document.getElementById('sl_c').value = 1;
+  document.getElementById('val_a').textContent = 1;
+  document.getElementById('val_b').textContent = 1;
+  document.getElementById('val_c').textContent = 1;
+  updateDisplay();
+}
+
+// ===================== STEP-BY-STEP WALKTHROUGH =====================
+const steps = [
+  {
+    title: 'Step 1: Write the Unbalanced Equation',
+    body: `Start by writing the skeletal (unbalanced) equation:<div class="step-eq">H₂ + O₂ → H₂O</div>This is the <span class="highlight">unbalanced</span> form — it shows WHAT reacts and WHAT forms, but atoms are not equal on both sides.`
+  },
+  {
+    title: 'Step 2: Count Atoms on Each Side',
+    body: `Count each atom carefully:
+    <div class="step-eq">H₂ + O₂ → H₂O</div>
+    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-top:8px;">
+      <tr style="background:#e2e8f0;"><th style="padding:6px;border-radius:4px;">Element</th><th>Reactants</th><th>Products</th><th>Balanced?</th></tr>
+      <tr style="text-align:center;"><td style="padding:5px;font-weight:700;color:#3b82f6;">H</td><td>2</td><td>2</td><td>✅</td></tr>
+      <tr style="text-align:center;background:#fef9f9;"><td style="padding:5px;font-weight:700;color:#ef4444;">O</td><td>2</td><td>1</td><td>❌</td></tr>
+    </table>
+    <div style="margin-top:8px;">⚠️ Oxygen is NOT balanced! We need to fix it.</div>`
+  },
+  {
+    title: 'Step 3: Balance Oxygen — Add Coefficient to H₂O',
+    body: `To get 2 Oxygen on product side, put coefficient <span class="highlight">2</span> before H₂O:
+    <div class="step-eq">H₂ + O₂ → <span style="color:#f59e0b;font-size:18px;">2</span>H₂O</div>
+    Now recount:
+    <div style="font-size:13px;margin-top:6px;">O → Reactants: 2 &nbsp;|&nbsp; Products: 2 ✅<br>H → Reactants: 2 &nbsp;|&nbsp; Products: 4 ❌</div>
+    <div style="margin-top:6px;">Now Hydrogen is unbalanced. Keep going!</div>`
+  },
+  {
+    title: 'Step 4: Balance Hydrogen — Add Coefficient to H₂',
+    body: `To get 4 Hydrogen on reactant side, put coefficient <span class="highlight">2</span> before H₂:
+    <div class="step-eq"><span style="color:#3b82f6;font-size:18px;">2</span>H₂ + O₂ → <span style="color:#f59e0b;font-size:18px;">2</span>H₂O</div>
+    Now recount:
+    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-top:8px;">
+      <tr style="background:#e2e8f0;"><th style="padding:6px;">Element</th><th>Reactants</th><th>Products</th><th>Balanced?</th></tr>
+      <tr style="text-align:center;"><td style="padding:5px;font-weight:700;color:#3b82f6;">H</td><td>4</td><td>4</td><td>✅</td></tr>
+      <tr style="text-align:center;background:#f9f9f9;"><td style="padding:5px;font-weight:700;color:#ef4444;">O</td><td>2</td><td>2</td><td>✅</td></tr>
+    </table>`
+  },
+  {
+    title: 'Step 5: ✅ Balanced Equation!',
+    body: `The final balanced equation is:
+    <div class="step-eq" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);border:2px solid #22c55e;font-size:18px;">2H₂ + O₂ → 2H₂O</div>
+    <div style="margin-top:8px;font-size:13px;">✔ H: 4 = 4 &nbsp;&nbsp; ✔ O: 2 = 2</div>
+    <div class="tip-box" style="margin-top:10px;"><strong>🎯 Verify always!</strong> After balancing, count ALL atoms again on both sides. If they match — you're done! <br><br><strong>Try it yourself:</strong> Set sliders to A=2, B=1, C=2 in the interactive section above!</div>`
+  }
+];
+
+let currentStep = -1;
+
+function buildSteps() {
+  const container = document.getElementById('stepsContainer');
+  container.innerHTML = '';
+  steps.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'step';
+    div.id = 'step_' + i;
+    div.innerHTML = `
+      <div class="step-header" onclick="toggleStep(${i})">
+        <div class="step-num">${i + 1}</div>
+        <div class="step-title">${s.title}</div>
+      </div>
+      <div class="step-body">${s.body}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleStep(i) {
+  // Only allow toggling already-revealed steps
+  const el = document.getElementById('step_' + i);
+  if (el.classList.contains('active') || el.classList.contains('done')) {
+    const body = el.querySelector('.step-body');
+    body.style.display = body.style.display === 'none' ? 'block' : 'none';
+  }
+}
+
+function nextStep() {
+  if (currentStep >= 0) {
+    const prev = document.getElementById('step_' + currentStep);
+    prev.classList.remove('active');
+    prev.classList.add('done');
+  }
+  currentStep++;
+  if (currentStep < steps.length) {
+    const el = document.getElementById('step_' + currentStep);
+    el.classList.add('active');
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  const btn = document.getElementById('nextBtn');
+  if (currentStep >= steps.length - 1) btn.disabled = true;
+}
+
+function resetSteps() {
+  currentStep = -1;
+  buildSteps();
+  document.getElementById('nextBtn').disabled = false;
+}
+
+// ===================== IRON EXAMPLE =====================
+const ironStepsData = [
+  { q: 'Unbalanced: Fe + O₂ → Fe₂O₃', a: 'Write the skeletal equation. Count: Fe→1 vs 2 (❌), O→2 vs 3 (❌)' },
+  { q: 'Balance Fe: 4Fe + O₂ → 2Fe₂O₃', a: 'Put 4 before Fe and 2 before Fe₂O₃. Now Fe: 4=4 ✅. But O: 2 vs 6 (❌)' },
+  { q: 'Balance O: 4Fe + 3O₂ → 2Fe₂O₃', a: 'Put 3 before O₂. Now O: 6=6 ✅ Fe: 4=4 ✅ — BALANCED! ✅' },
+];
+
+function buildIronSteps() {
+  const cont = document.getElementById('ironSteps');
+  ironStepsData.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'step';
+    div.style.cursor = 'pointer';
+    div.innerHTML = `
+      <div class="step-header" onclick="expandIron(${i})">
+        <div class="step-num" id="iron_num_${i}">${i + 1}</div>
+        <div class="step-body" style="display:block;margin:0;font-family:monospace;font-size:14px;font-weight:700;color:#1e293b;">${s.q}</div>
+      </div>
+      <div id="iron_ans_${i}" style="display:none;margin-top:10px;font-size:13px;color:#475569;padding:8px;background:white;border-radius:8px;">${s.a}</div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function expandIron(i) {
+  const ans = document.getElementById('iron_ans_' + i);
+  const num = document.getElementById('iron_num_' + i);
+  const step = ans.parentElement.parentElement;
+  if (ans.style.display === 'none') {
+    ans.style.display = 'block';
+    step.classList.add('active');
+    num.style.background = '#3b82f6';
+    num.style.color = 'white';
+  } else {
+    ans.style.display = 'none';
+    step.classList.remove('active');
+    num.style.background = '#e2e8f0';
+    num.style.color = '#64748b';
+  }
+}
+
+// ===================== INIT =====================
+buildEqDisplay();
+buildControls();
+updateDisplay();
+buildSteps();
+buildIronSteps();
+</script>
+</body>
+</html>

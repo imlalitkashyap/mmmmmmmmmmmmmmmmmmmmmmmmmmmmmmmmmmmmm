@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mean of Grouped Data - Statistics Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#0f172a,#1e3a5f);min-height:100vh;color:#1e293b;}
+.titlebar{background:linear-gradient(90deg,#1d4ed8,#3b82f6,#06b6d4);padding:14px 20px;text-align:center;box-shadow:0 4px 20px rgba(59,130,246,0.5);}
+.titlebar h1{color:#fff;font-size:1.2rem;font-weight:700;letter-spacing:0.5px;}
+.titlebar p{color:#bfdbfe;font-size:0.78rem;margin-top:2px;}
+.container{max-width:750px;margin:0 auto;padding:16px;}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 32px rgba(0,0,0,0.2);}
+.section-title{font-size:1rem;font-weight:700;color:#1e293b;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.badge{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-radius:20px;padding:3px 10px;font-size:0.7rem;font-weight:600;}
+.formula-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #3b82f6;border-radius:12px;padding:14px;text-align:center;margin:12px 0;}
+.formula{font-size:1.1rem;font-weight:700;color:#1d4ed8;letter-spacing:1px;}
+.formula-note{font-size:0.72rem;color:#3b82f6;margin-top:6px;}
+.method-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.tab-btn{flex:1;min-width:90px;padding:8px 6px;border:2px solid #e2e8f0;background:#f8fafc;border-radius:10px;font-size:0.75rem;font-weight:600;cursor:pointer;transition:all 0.3s;color:#64748b;}
+.tab-btn.active{border-color:#3b82f6;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(59,130,246,0.4);}
+.method-panel{display:none;animation:fadeIn 0.4s ease;}
+.method-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+table{width:100%;border-collapse:collapse;font-size:0.78rem;margin:10px 0;}
+th{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;padding:8px 6px;text-align:center;}
+td{padding:7px 5px;text-align:center;border-bottom:1px solid #e2e8f0;}
+tr:nth-child(even){background:#f0f9ff;}
+tr:hover td{background:#dbeafe;transition:background 0.2s;}
+.highlight-row{background:linear-gradient(90deg,#fef9c3,#fef08a)!important;font-weight:700;}
+.step-box{background:#f8fafc;border-left:4px solid #3b82f6;border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;display:none;animation:slideIn 0.3s ease;}
+.step-box.visible{display:block;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+.step-btn{display:inline-block;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.3s;margin:6px 4px 6px 0;}
+.step-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(34,197,94,0.4);}
+.step-btn.amber{background:linear-gradient(135deg,#f59e0b,#d97706);}
+.result-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #22c55e;border-radius:12px;padding:12px;text-align:center;margin:10px 0;display:none;}
+.result-box.visible{display:block;animation:fadeIn 0.5s ease;}
+.result-val{font-size:1.4rem;font-weight:800;color:#16a34a;}
+.interactive-section{background:linear-gradient(135deg,#fefce8,#fef9c3);border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:10px;}
+.slider-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap;}
+.slider-row label{font-size:0.75rem;font-weight:600;color:#92400e;min-width:70px;}
+input[type=range]{flex:1;min-width:100px;accent-color:#3b82f6;}
+.val-display{background:#3b82f6;color:#fff;border-radius:8px;padding:3px 10px;font-size:0.78rem;font-weight:700;min-width:42px;text-align:center;}
+.mean-display{font-size:1.1rem;font-weight:800;color:#1d4ed8;text-align:center;margin:10px 0;padding:10px;background:#eff6ff;border-radius:10px;}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:90px;margin:12px 0;padding:4px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;}
+.bar{flex:1;border-radius:4px 4px 0 0;transition:height 0.5s ease,background 0.3s;min-height:4px;position:relative;cursor:pointer;}
+.bar:hover{filter:brightness(1.15);}
+.bar-label{font-size:0.6rem;text-align:center;color:#64748b;margin-top:4px;}
+.bar-tip{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.6rem;white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none;}
+.bar:hover .bar-tip{opacity:1;}
+.concept-pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;}
+.pill{padding:5px 12px;border-radius:20px;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.3s;border:2px solid transparent;}
+.pill.blue{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd;}
+.pill.green{background:#dcfce7;color:#16a34a;border-color:#86efac;}
+.pill.amber{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+.pill:hover{transform:scale(1.05);box-shadow:0 3px 10px rgba(0,0,0,0.15);}
+.tooltip-popup{display:none;background:#1e293b;color:#fff;border-radius:10px;padding:8px 12px;font-size:0.72rem;margin-top:6px;animation:fadeIn 0.3s;}
+.tooltip-popup.show{display:block;}
+.progress-bar{height:6px;background:#e2e8f0;border-radius:3px;margin:8px 0;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:3px;transition:width 0.5s ease;}
+.note{font-size:0.72rem;color:#64748b;font-style:italic;margin-top:6px;}
+.color-a{background:linear-gradient(135deg,#3b82f6,#06b6d4);}
+.color-b{background:linear-gradient(135deg,#22c55e,#16a34a);}
+.color-c{background:linear-gradient(135deg,#f59e0b,#ef4444);}
+.color-d{background:linear-gradient(135deg,#a855f7,#7c3aed);}
+.color-e{background:linear-gradient(135deg,#ec4899,#be185d);}
+.step-num{display:inline-block;background:#3b82f6;color:#fff;border-radius:50%;width:22px;height:22px;font-size:0.7rem;font-weight:700;text-align:center;line-height:22px;margin-right:6px;}
+.hindi{color:#7c3aed;font-weight:600;}
+.reset-btn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:0.73rem;font-weight:600;cursor:pointer;transition:all 0.3s;}
+.reset-btn:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(239,68,68,0.4);}
+</style>
+</head>
+<body>
+<div class="titlebar">
+<h1>📊 Mean of Grouped Data — Statistics</h1>
+<p>CBSE Class 10 Mathematics | <span style="color:#fde68a;">समूहीकृत आँकड़ों का माध्य</span></p>
+</div>
+<div class="container">
+
+<!-- Concept Intro -->
+<div class="card">
+<div class="section-title">🎯 What is Mean? <span class="badge">माध्य</span></div>
+<p style="font-size:0.8rem;color:#475569;line-height:1.6;">Mean (माध्य) is the <strong>average</strong> of all data values. For grouped data, we cannot see individual values — only class intervals and frequencies. CBSE teaches <strong>3 methods</strong> to find mean.</p>
+<div class="concept-pills" id="conceptPills">
+<div class="pill blue" onclick="showPill('d','The direct method uses actual midpoints (xᵢ) and frequencies (fᵢ). Best when numbers are small.')">📌 Direct Method</div>
+<div class="pill amber" onclick="showPill('a','The assumed mean method uses a shortcut: take an assumed mean (a), find deviations dᵢ = xᵢ - a. Reduces calculation effort.')">🔧 Assumed Mean</div>
+<div class="pill green" onclick="showPill('s','Step deviation method divides deviation by class width h. Gives smallest numbers to work with. Best for large data!')">⚡ Step Deviation</div>
+</div>
+<div class="tooltip-popup" id="pillTooltip"></div>
+</div>
+
+<!-- Method Tabs -->
+<div class="card">
+<div class="section-title">📐 Three Methods — Formula Comparison</div>
+<div class="method-tabs">
+<button class="tab-btn active" onclick="switchTab('direct',this)">Direct Method<br><small>प्रत्यक्ष विधि</small></button>
+<button class="tab-btn" onclick="switchTab('assumed',this)">Assumed Mean<br><small>कल्पित माध्य</small></button>
+<button class="tab-btn" onclick="switchTab('step',this)">Step Deviation<br><small>पग विचलन</small></button>
+</div>
+
+<!-- Direct -->
+<div class="method-panel active" id="panel-direct">
+<div class="formula-box">
+<div class="formula">x̄ = Σ(fᵢ × xᵢ) ÷ Σfᵢ</div>
+<div class="formula-note">where xᵢ = midpoint of class, fᵢ = frequency</div>
+</div>
+<p style="font-size:0.78rem;color:#475569;"><strong>Steps:</strong> Find midpoint xᵢ for each class → Multiply fᵢ × xᵢ → Sum both columns → Divide</p>
+</div>
+
+<!-- Assumed -->
+<div class="method-panel" id="panel-assumed">
+<div class="formula-box">
+<div class="formula">x̄ = a + (Σfᵢdᵢ ÷ Σfᵢ)</div>
+<div class="formula-note">where a = Assumed Mean, dᵢ = xᵢ − a</div>
+</div>
+<p style="font-size:0.78rem;color:#475569;"><strong>Steps:</strong> Choose middle class → Set a = its midpoint → Find dᵢ = xᵢ − a → Compute fᵢdᵢ → Apply formula</p>
+</div>
+
+<!-- Step -->
+<div class="method-panel" id="panel-step">
+<div class="formula-box">
+<div class="formula">x̄ = a + h × (Σfᵢuᵢ ÷ Σfᵢ)</div>
+<div class="formula-note">where uᵢ = (xᵢ − a) ÷ h, h = class width</div>
+</div>
+<p style="font-size:0.78rem;color:#475569;"><strong>Steps:</strong> Choose a → Find dᵢ = xᵢ − a → Divide by h to get uᵢ → Compute fᵢuᵢ → Apply formula</p>
+</div>
+</div>
+
+<!-- Worked Example with Steps -->
+<div class="card">
+<div class="section-title">✏️ Worked Example <span class="badge">क्लिक करके देखें</span></div>
+<p style="font-size:0.78rem;color:#475569;margin-bottom:10px;">The following table shows marks of 50 students. Find the mean using all three methods.</p>
+<table>
+<tr><th>Class (Marks)</th><th>Frequency (fᵢ)</th></tr>
+<tr><td>10 – 20</td><td>6</td></tr>
+<tr><td>20 – 30</td><td>8</td></tr>
+<tr><td>30 – 40</td><td>15</td></tr>
+<tr><td>40 – 50</td><td>12</td></tr>
+<tr><td>50 – 60</td><td>9</td></tr>
+<tr style="background:#dbeafe;font-weight:700;"><td>Total</td><td>50</td></tr>
+</table>
+
+<!-- Method selector for example -->
+<div class="method-tabs">
+<button class="tab-btn active" onclick="switchExTab('ex-direct',this)" id="extab1">Direct ✓</button>
+<button class="tab-btn" onclick="switchExTab('ex-assumed',this)" id="extab2">Assumed Mean ✓</button>
+<button class="tab-btn" onclick="switchExTab('ex-step',this)" id="extab3">Step Deviation ✓</button>
+</div>
+
+<!-- Example Direct -->
+<div id="ex-direct" class="method-panel active">
+<div class="progress-bar"><div class="progress-fill" id="prog-d" style="width:0%"></div></div>
+<div id="step-d-1" class="step-box">
+<span class="step-num">1</span><strong>Find Midpoints (xᵢ)</strong><br>
+<span class="note">Midpoint = (Lower + Upper) ÷ 2</span>
+<table><tr><th>Class</th><th>fᵢ</th><th>xᵢ (midpoint)</th></tr>
+<tr><td>10–20</td><td>6</td><td>(10+20)÷2 = <strong>15</strong></td></tr>
+<tr><td>20–30</td><td>8</td><td>(20+30)÷2 = <strong>25</strong></td></tr>
+<tr><td>30–40</td><td>15</td><td>(30+40)÷2 = <strong>35</strong></td></tr>
+<tr><td>40–50</td><td>12</td><td>(40+50)÷2 = <strong>45</strong></td></tr>
+<tr><td>50–60</td><td>9</td><td>(50+60)÷2 = <strong>55</strong></td></tr>
+</table></div>
+<div id="step-d-2" class="step-box">
+<span class="step-num">2</span><strong>Calculate fᵢ × xᵢ</strong>
+<table><tr><th>fᵢ</th><th>xᵢ</th><th>fᵢ × xᵢ</th></tr>
+<tr><td>6</td><td>15</td><td>6×15 = <strong>90</strong></td></tr>
+<tr><td>8</td><td>25</td><td>8×25 = <strong>200</strong></td></tr>
+<tr><td>15</td><td>35</td><td>15×35 = <strong>525</strong></td></tr>
+<tr><td>12</td><td>45</td><td>12×45 = <strong>540</strong></td></tr>
+<tr><td>9</td><td>55</td><td>9×55 = <strong>495</strong></td></tr>
+<tr class="highlight-row"><td>Σfᵢ = 50</td><td>—</td><td>Σfᵢxᵢ = <strong>1850</strong></td></tr>
+</table></div>
+<div id="step-d-3" class="step-box">
+<span class="step-num">3</span><strong>Apply Formula</strong><br>
+x̄ = Σ(fᵢxᵢ) ÷ Σfᵢ = 1850 ÷ 50 = <strong style="color:#16a34a;font-size:1.1rem;">37</strong></div>
+<div id="res-d" class="result-box"><div class="result-val">x̄ = 37</div><div style="font-size:0.75rem;color:#16a34a;">Mean Marks by Direct Method ✅</div></div>
+<button class="step-btn" onclick="revealStep('d',1,33)">Step 1: Find xᵢ</button>
+<button class="step-btn amber" onclick="revealStep('d',2,66)">Step 2: Find fᵢxᵢ</button>
+<button class="step-btn" onclick="revealStep('d',3,100)">Step 3: Calculate Mean</button>
+<button class="reset-btn" onclick="resetSteps('d')">↺ Reset</button>
+</div>
+
+<!-- Example Assumed -->
+<div id="ex-assumed" class="method-panel">
+<div class="progress-bar"><div class="progress-fill" id="prog-a" style="width:0%"></div></div>
+<div id="step-a-1" class="step-box">
+<span class="step-num">1</span><strong>Choose Assumed Mean (a)</strong><br>
+<span class="hindi">कल्पित माध्य चुनें</span> — Pick middle class midpoint.<br>
+Middle class = 30–40, so <strong>a = 35</strong><br>
+<span class="note">∵ This reduces deviation values</span></div>
+<div id="step-a-2" class="step-box">
+<span class="step-num">2</span><strong>Find dᵢ = xᵢ − a</strong>
+<table><tr><th>xᵢ</th><th>fᵢ</th><th>dᵢ = xᵢ−35</th><th>fᵢdᵢ</th></tr>
+<tr><td>15</td><td>6</td><td>15−35 = <strong>−20</strong></td><td>6×(−20)=<strong>−120</strong></td></tr>
+<tr><td>25</td><td>8</td><td>25−35 = <strong>−10</strong></td><td>8×(−10)=<strong>−80</strong></td></tr>
+<tr><td>35</td><td>15</td><td>35−35 = <strong>0</strong></td><td>15×0=<strong>0</strong></td></tr>
+<tr><td>45</td><td>12</td><td>45−35 = <strong>10</strong></td><td>12×10=<strong>120</strong></td></tr>
+<tr><td>55</td><td>9</td><td>55−35 = <strong>20</strong></td><td>9×20=<strong>180</strong></td></tr>
+<tr class="highlight-row"><td colspan="2">Σfᵢ=50</td><td>—</td><td>Σfᵢdᵢ=<strong>100</strong></td></tr>
+</table></div>
+<div id="step-a-3" class="step-box">
+<span class="step-num">3</span><strong>Apply Formula</strong><br>
+x̄ = a + (Σfᵢdᵢ ÷ Σfᵢ)<br>
+x̄ = 35 + (100 ÷ 50)<br>
+x̄ = 35 + 2 = <strong style="color:#16a34a;font-size:1.1rem;">37</strong></div>
+<div id="res-a" class="result-box"><div class="result-val">x̄ = 37</div><div style="font-size:0.75rem;color:#16a34a;">Mean by Assumed Mean Method ✅ Same Answer!</div></div>
+<button class="step-btn" onclick="revealStep('a',1,33)">Step 1: Choose a</button>
+<button class="step-btn amber" onclick="revealStep('a',2,66)">Step 2: Find dᵢ & fᵢdᵢ</button>
+<button class="step-btn" onclick="revealStep('a',3,100)">Step 3: Calculate Mean</button>
+<button class="reset-btn" onclick="resetSteps('a')">↺ Reset</button>
+</div>
+
+<!-- Example Step -->
+<div id="ex-step" class="method-panel">
+<div class="progress-bar"><div class="progress-fill" id="prog-s" style="width:0%"></div></div>
+<div id="step-s-1" class="step-box">
+<span class="step-num">1</span><strong>Choose a = 35, h = 10 (class width)</strong><br>
+<span class="hindi">पग विचलन</span>: uᵢ = (xᵢ − a) ÷ h<br>
+<span class="note">h = 10 (each class is 10 wide)</span></div>
+<div id="step-s-2" class="step-box">
+<span class="step-num">2</span><strong>Calculate uᵢ and fᵢuᵢ</strong>
+<table><tr><th>xᵢ</th><th>fᵢ</th><th>uᵢ=(xᵢ−35)÷10</th><th>fᵢuᵢ</th></tr>
+<tr><td>15</td><td>6</td><td>(−20)÷10=<strong>−2</strong></td><td>6×(−2)=<strong>−12</strong></td></tr>
+<tr><td>25</td><td>8</td><td>(−10)÷10=<strong>−1</strong></td><td>8×(−1)=<strong>−8</strong></td></tr>
+<tr><td>35</td><td>15</td><td>0÷10=<strong>0</strong></td><td>15×0=<strong>0</strong></td></tr>
+<tr><td>45</td><td>12</td><td>10÷10=<strong>1</strong></td><td>12×1=<strong>12</strong></td></tr>
+<tr><td>55</td><td>9</td><td>20÷10=<strong>2</strong></td><td>9×2=<strong>18</strong></td></tr>
+<tr class="highlight-row"><td colspan="2">Σfᵢ=50</td><td>—</td><td>Σfᵢuᵢ=<strong>10</strong></td></tr>
+</table></div>
+<div id="step-s-3" class="step-box">
+<span class="step-num">3</span><strong>Apply Formula</strong><br>
+x̄ = a + h × (Σfᵢuᵢ ÷ Σfᵢ)<br>
+x̄ = 35 + 10 × (10 ÷ 50)<br>
+x̄ = 35 + 10 × 0.2<br>
+x̄ = 35 + 2 = <strong style="color:#16a34a;font-size:1.1rem;">37</strong></div>
+<div id="res-s" class="result-box"><div class="result-val">x̄ = 37</div><div style="font-size:0.75rem;color:#16a34a;">Mean by Step Deviation Method ✅ Same Answer!</div></div>
+<button class="step-btn" onclick="revealStep('s',1,33)">Step 1: Choose a & h</button>
+<button class="step-btn amber" onclick="revealStep('s',2,66)">Step 2: Find uᵢ & fᵢuᵢ</button>
+<button class="step-btn" onclick="revealStep('s',3,100)">Step 3: Calculate Mean</button>
+<button class="reset-btn" onclick="resetSteps('s')">↺ Reset</button>
+</div>
+</div>
+
+<!-- Interactive Explorer -->
+<div class="card">
+<div class="section-title">🎮 Interactive Mean Explorer <span class="badge">खेलें और सीखें!</span></div>
+<p style="font-size:0.78rem;color:#475569;margin-bottom:10px;">Drag the sliders to change frequencies. Watch the bar chart and mean update live!</p>
+<div class="interactive-section">
+<div id="sliders">
+<div class="slider-row"><label>10–20 (f₁)</label><input type="range" min="1" max="20" value="6" oninput="updateExplorer()"><span class="val-display" id="v1">6</span></div>
+<div class="slider-row"><label>20–30 (f₂)</label><input type="range" min="1" max="20" value="8" oninput="updateExplorer()"><span class="val-display" id="v2">8</span></div>
+<div class="slider-row"><label>30–40 (f₃)</label><input type="range" min="1" max="20" value="15" oninput="updateExplorer()"><span class="val-display" id="v3">15</span></div>
+<div class="slider-row"><label>40–50 (f₄)</label><input type="range" min="1" max="20" value="12" oninput="updateExplorer()"><span class="val-display" id="v4">12</span></div>
+<div class="slider-row"><label>50–60 (f₅)</label><input type="range" min="1" max="20" value="9" oninput="updateExplorer()"><span class="val-display" id="v5">9</span></div>
+</div>
+<div class="bar-chart" id="barChart">
+<div style="display:flex;flex-direction:column;align-items:center;flex:1;" id="bc1"><div class="bar color-a" id="b1"><div class="bar-tip" id="bt1"></div></div><div class="bar-label">10–20</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;flex:1;" id="bc2"><div class="bar color-b" id="b2"><div class="bar-tip" id="bt2"></div></div><div class="bar-label">20–30</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;flex:1;" id="bc3"><div class="bar color-c" id="b3"><div class="bar-tip" id="bt3"></div></div><div class="bar-label">30–40</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;flex:1;" id="bc4"><div class="bar color-d" id="b4"><div class="bar-tip" id="bt4"></div></div><div class="bar-label">40–50</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;flex:1;" id="bc5"><div class="bar color-e" id="b5"><div class="bar-tip" id="bt5"></div></div><div class="bar-label">50–60</div></div>
+</div>
+<div class="mean-display" id="meanDisplay">x̄ = 37.00 &nbsp;|&nbsp; Σf = 50</div>
+<div style="font-size:0.72rem;color:#92400e;text-align:center;">💡 Notice: when higher classes have more frequency, mean increases!</div>
+</div>
+</div>
+
+<!-- Key Points -->
+<div class="card">
+<div class="section-title">🔑 Key Points to Remember</div>
+<div style="display:grid;gap:8px;">
+<div style="background:#eff6ff;border-radius:10px;padding:10px;font-size:0.78rem;border-left:4px solid #3b82f6;">
+<strong>📌 All 3 methods give SAME mean</strong><br>
+∴ Direct = Assumed Mean = Step Deviation
+</div>
+<div style="background:#f0fdf4;border-radius:10px;padding:10px;font-size:0.78rem;border-left:4px solid #22c55e;">
+<strong>📌 Midpoint Formula:</strong> xᵢ = (Lower limit + Upper limit) ÷ 2
+</div>
+<div style="background:#fefce8;border-radius:10px;padding:10px;font-size:0.78rem;border-left:4px solid #f59e0b;">
+<strong>📌 Assumed Mean (a):</strong> Choose midpoint of the class with highest frequency (modal class) for easiest calculation
+</div>
+<div style="background:#fdf4ff;border-radius:10px;padding:10px;font-size:0.78rem;border-left:4px solid #a855f7;">
+<strong>📌 Step Deviation:</strong> h = class size (must be equal for all classes to use this method)
+</div>
+</div>
+</div>
+
+</div>
+<script>
+function switchTab(id,btn){
+['direct','assumed','step'].forEach(m=>{
+document.getElementById('panel-'+m).classList.remove('active');
+});
+document.getElementById('panel-'+id).classList.add('active');
+document.querySelectorAll('.method-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function switchExTab(id,btn){
+['ex-direct','ex-assumed','ex-step'].forEach(m=>{
+document.getElementById(m).classList.remove('active');
+});
+document.getElementById(id).classList.add('active');
+btn.closest('.card').querySelectorAll('.method-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function revealStep(prefix,num,prog){
+for(let i=1;i<=num;i++){
+let el=document.getElementById('step-'+prefix+'-'+i);
+if(el) el.classList.add('visible');
+}
+let pbar=document.getElementById('prog-'+prefix);
+if(pbar) pbar.style.width=prog+'%';
+if(num===3){
+let rb=document.getElementById('res-'+prefix);
+if(rb) rb.classList.add('visible');
+}
+}
+function resetSteps(prefix){
+for(let i=1;i<=3;i++){
+let el=document.getElementById('step-'+prefix+'-'+i);
+if(el) el.classList.remove('visible');
+}
+let pbar=document.getElementById('prog-'+prefix);
+if(pbar) pbar.style.width='0%';
+let rb=document.getElementById('res-'+prefix);
+if(rb) rb.classList.remove('visible');
+}
+function showPill(type,msg){
+let el=document.getElementById('pillTooltip');
+el.textContent=msg;
+el.classList.add('show');
+setTimeout(()=>el.classList.remove('show'),4000);
+}
+function updateExplorer(){
+const midpoints=[15,25,35,45,55];
+const sliders=document.querySelectorAll('#sliders input[type=range]');
+const freqs=[];
+let sumF=0,sumFX=0,maxF=0;
+sliders.forEach((s,i)=>{
+let f=parseInt(s.value);
+freqs.push(f);
+sumF+=f;
+sumFX+=f*midpoints[i];
+if(f>maxF)maxF=f;
+document.getElementById('v'+(i+1)).textContent=f;
+});
+const mean=(sumFX/sumF).toFixed(2);
+document.getElementById('meanDisplay').textContent='x̄ = '+mean+' | Σf = '+sumF;
+const maxH=72;
+freqs.forEach((f,i)=>{
+const h=Math.max(4,Math.round((f/maxF)*maxH));
+const bar=document.getElementById('b'+(i+1));
+bar.style.height=h+'px';
+document.getElementById('bt'+(i+1)).textContent='f='+f+', xᵢ='+midpoints[i];
+});
+}
+updateExplorer();
+</script>
+</body>
+</html>

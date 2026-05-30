@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arithmetic Progressions - AP & Common Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #1e293b; min-height: 100vh; }
+  
+  .title-bar {
+    background: linear-gradient(135deg, #1e40af, #3b82f6, #06b6d4);
+    color: white; padding: 14px 20px; text-align: center;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.5);
+  }
+  .title-bar h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+  .title-bar p { font-size: 0.75rem; opacity: 0.85; margin-top: 2px; }
+  
+  .container { max-width: 700px; margin: 0 auto; padding: 16px; }
+  
+  .card {
+    background: white; border-radius: 16px; padding: 18px;
+    margin-bottom: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  }
+  
+  .section-title {
+    font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: #3b82f6; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, #3b82f6, transparent); border-radius: 2px; }
+  
+  .formula-box {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: white; border-radius: 12px; padding: 16px; text-align: center;
+    margin: 12px 0; position: relative; overflow: hidden;
+  }
+  .formula-box::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 80px; height: 80px; background: rgba(59,130,246,0.2);
+    border-radius: 50%;
+  }
+  .formula-box .formula { font-size: 1.5rem; font-weight: 700; color: #60a5fa; }
+  .formula-box .sub { font-size: 0.8rem; color: #94a3b8; margin-top: 6px; }
+  .formula-box .hindi { font-size: 0.75rem; color: #fbbf24; margin-top: 4px; }
+  
+  /* Sequence Visualizer */
+  .seq-display { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
+  .term-box {
+    width: 54px; height: 54px; border-radius: 12px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    transition: all 0.3s ease; position: relative; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .term-box .val { font-size: 1rem; }
+  .term-box .label { font-size: 0.6rem; opacity: 0.8; }
+  .term-box:hover { transform: translateY(-4px) scale(1.08); }
+  .term-box.active { transform: translateY(-6px) scale(1.12); }
+  
+  .arrow-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 4px 0; }
+  .diff-arrow {
+    display: flex; flex-direction: column; align-items: center;
+    font-size: 0.65rem; color: #64748b; transition: all 0.3s;
+  }
+  .diff-arrow .d-val {
+    background: #f59e0b; color: white; border-radius: 20px;
+    padding: 2px 8px; font-weight: 700; font-size: 0.7rem;
+    box-shadow: 0 2px 8px rgba(245,158,11,0.4);
+  }
+  .diff-arrow .arrow { font-size: 1rem; color: #f59e0b; }
+  
+  /* Controls */
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+  .ctrl-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px; }
+  .ctrl-group label { font-size: 0.72rem; font-weight: 600; color: #475569; }
+  .ctrl-group input[type=range] { width: 100%; accent-color: #3b82f6; }
+  .ctrl-val { font-size: 0.85rem; font-weight: 700; color: #3b82f6; }
+  
+  /* AP Check */
+  .check-section { }
+  .seq-input-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .num-input {
+    width: 50px; height: 42px; border: 2px solid #e2e8f0; border-radius: 10px;
+    text-align: center; font-size: 0.95rem; font-weight: 600; color: #1e293b;
+    transition: all 0.3s; outline: none;
+  }
+  .num-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+  .num-input.valid { border-color: #22c55e; background: #f0fdf4; }
+  .num-input.invalid { border-color: #ef4444; background: #fef2f2; }
+  
+  .check-btn {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white; border: none; border-radius: 10px; padding: 10px 20px;
+    font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+  }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+  
+  .result-box {
+    border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; font-weight: 600;
+    margin-top: 10px; display: none; animation: fadeIn 0.4s ease;
+  }
+  .result-box.show { display: block; }
+  .result-box.ap { background: #f0fdf4; border: 2px solid #22c55e; color: #15803d; }
+  .result-box.not-ap { background: #fef2f2; border: 2px solid #ef4444; color: #dc2626; }
+  
+  /* Step Walkthrough */
+  .steps { }
+  .step {
+    border-left: 3px solid #e2e8f0; padding: 10px 14px; margin: 8px 0;
+    border-radius: 0 10px 10px 0; background: #f8fafc;
+    transition: all 0.4s ease; opacity: 0.3; transform: translateX(-8px);
+  }
+  .step.revealed { opacity: 1; transform: translateX(0); border-left-color: #3b82f6; background: #eff6ff; }
+  .step.done { border-left-color: #22c55e; background: #f0fdf4; }
+  .step-num { font-size: 0.68rem; font-weight: 700; color: #3b82f6; text-transform: uppercase; }
+  .step-content { font-size: 0.82rem; color: #334155; margin-top: 3px; }
+  .step-math { font-size: 0.9rem; font-weight: 700; color: #1e40af; margin-top: 4px; }
+  
+  .next-btn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white; border: none; border-radius: 10px; padding: 9px 18px;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+    margin-top: 10px;
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(34,197,94,0.4); }
+  .next-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  
+  /* Number Line */
+  .nline-wrap { overflow-x: auto; padding: 10px 0; }
+  .nline-svg { display: block; margin: 0 auto; }
+  
+  /* Types of AP */
+  .ap-types { display: flex; flex-wrap: wrap; gap: 10px; }
+  .type-card {
+    flex: 1; min-width: 130px; border-radius: 12px; padding: 12px;
+    text-align: center; cursor: pointer; transition: all 0.3s; border: 2px solid transparent;
+  }
+  .type-card:hover { transform: translateY(-3px); }
+  .type-card.selected { border-color: currentColor; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .type-card .tc-emoji { font-size: 1.6rem; }
+  .type-card .tc-name { font-size: 0.78rem; font-weight: 700; margin-top: 4px; }
+  .type-card .tc-ex { font-size: 0.7rem; margin-top: 2px; opacity: 0.8; }
+  
+  .type-inc { background: #eff6ff; color: #1d4ed8; }
+  .type-dec { background: #fef2f2; color: #dc2626; }
+  .type-con { background: #f0fdf4; color: #15803d; }
+  
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); } 50% { box-shadow: 0 0 0 8px rgba(59,130,246,0); } }
+  .pulse { animation: pulse 2s infinite; }
+  
+  .badge {
+    display: inline-block; background: #dbeafe; color: #1d4ed8;
+    border-radius: 20px; padding: 2px 8px; font-size: 0.68rem; font-weight: 700;
+    margin-left: 6px;
+  }
+  
+  .highlight { background: #fef9c3; border-radius: 4px; padding: 1px 4px; }
+  
+  .tip-box {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-left: 4px solid #f59e0b; border-radius: 0 10px 10px 0;
+    padding: 10px 12px; font-size: 0.78rem; color: #92400e; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>📐 Arithmetic Progressions (समांतर श्रेढ़ी)</h1>
+  <p>AP Definition & Common Difference — CBSE Class 10 Mathematics</p>
+</div>
+
+<div class="container">
+
+  <!-- Formula Card -->
+  <div class="card">
+    <div class="section-title">मुख्य सूत्र (Key Formula)</div>
+    <div class="formula-box">
+      <div class="formula">d = a<sub style="font-size:0.8rem">n+1</sub> − a<sub style="font-size:0.8rem">n</sub></div>
+      <div class="sub">Common Difference = Any Term − Its Preceding Term</div>
+      <div class="hindi">∴ d = a₂ − a₁ = a₃ − a₂ = a₄ − a₃ = ...</div>
+    </div>
+    <p style="font-size:0.78rem;color:#475569;text-align:center;">A sequence is an AP ∵ the difference between consecutive terms is <strong>constant</strong></p>
+  </div>
+
+  <!-- Interactive Sequence Builder -->
+  <div class="card">
+    <div class="section-title">Build Your AP <span class="badge">Interactive</span></div>
+    <div class="controls">
+      <div class="ctrl-group">
+        <label>First Term (a₁): <span class="ctrl-val" id="a1Val">2</span></label>
+        <input type="range" id="a1Slider" min="-10" max="20" value="2">
+      </div>
+      <div class="ctrl-group">
+        <label>Common Difference (d): <span class="ctrl-val" id="dVal">3</span></label>
+        <input type="range" id="dSlider" min="-8" max="8" value="3">
+      </div>
+    </div>
+    <div class="seq-display" id="seqDisplay"></div>
+    <div class="arrow-row" id="arrowRow"></div>
+    <div class="tip-box" id="apTip">💡 <strong>Observation:</strong> All differences equal d = <span id="tipD">3</span>. This is what makes it an AP!</div>
+  </div>
+
+  <!-- Number Line Visualization -->
+  <div class="card">
+    <div class="section-title">Number Line (संख्या रेखा)</div>
+    <div class="nline-wrap">
+      <svg class="nline-svg" id="nlineSvg" width="620" height="90" viewBox="0 0 620 90"></svg>
+    </div>
+    <p style="font-size:0.72rem;color:#64748b;text-align:center;margin-top:4px;">Equal spacing = Equal common difference</p>
+  </div>
+
+  <!-- Types of AP -->
+  <div class="card">
+    <div class="section-title">Types of AP <span class="badge">Click to Explore</span></div>
+    <div class="ap-types">
+      <div class="type-card type-inc" onclick="showType('inc',this)">
+        <div class="tc-emoji">📈</div>
+        <div class="tc-name">Increasing AP</div>
+        <div class="tc-ex">d &gt; 0</div>
+      </div>
+      <div class="type-card type-dec" onclick="showType('dec',this)">
+        <div class="tc-emoji">📉</div>
+        <div class="tc-name">Decreasing AP</div>
+        <div class="tc-ex">d &lt; 0</div>
+      </div>
+      <div class="type-card type-con" onclick="showType('con',this)">
+        <div class="tc-emoji">➡️</div>
+        <div class="tc-name">Constant AP</div>
+        <div class="tc-ex">d = 0</div>
+      </div>
+    </div>
+    <div id="typeInfo" style="margin-top:12px;font-size:0.8rem;color:#334155;background:#f1f5f9;border-radius:10px;padding:10px;display:none;animation:fadeIn 0.3s ease;"></div>
+  </div>
+
+  <!-- Is it an AP? Checker -->
+  <div class="card">
+    <div class="section-title">AP Checker <span class="badge">Try It!</span></div>
+    <p style="font-size:0.78rem;color:#475569;margin-bottom:10px;">Enter 4 numbers — is it an AP? (समांतर श्रेढ़ी है या नहीं?)</p>
+    <div class="seq-input-row">
+      <input class="num-input" id="n1" type="number" value="3" placeholder="a₁">
+      <input class="num-input" id="n2" type="number" value="7" placeholder="a₂">
+      <input class="num-input" id="n3" type="number" value="11" placeholder="a₃">
+      <input class="num-input" id="n4" type="number" value="15" placeholder="a₄">
+      <button class="check-btn" onclick="checkAP()">Check ✓</button>
+    </div>
+    <div class="result-box" id="apResult"></div>
+  </div>
+
+  <!-- Step-by-Step Worked Example -->
+  <div class="card">
+    <div class="section-title">Worked Example (हल किया उदाहरण)</div>
+    <p style="font-size:0.8rem;color:#475569;margin-bottom:4px;"><strong>Question:</strong> Is 5, 8, 11, 14, 17 an AP? Find d.</p>
+    
+    <div id="steps">
+      <div class="step" id="s1">
+        <div class="step-num">Step 1</div>
+        <div class="step-content">Write down the given sequence:</div>
+        <div class="step-math">a₁ = 5, a₂ = 8, a₃ = 11, a₄ = 14, a₅ = 17</div>
+      </div>
+      <div class="step" id="s2">
+        <div class="step-num">Step 2</div>
+        <div class="step-content">Find differences between consecutive terms:</div>
+        <div class="step-math">a₂ − a₁ = 8 − 5 = <span class="highlight">3</span></div>
+      </div>
+      <div class="step" id="s3">
+        <div class="step-num">Step 3</div>
+        <div class="step-content">Check remaining differences:</div>
+        <div class="step-math">a₃ − a₂ = 11 − 8 = <span class="highlight">3</span> &nbsp;|&nbsp; a₄ − a₃ = 14 − 11 = <span class="highlight">3</span> &nbsp;|&nbsp; a₅ − a₄ = 17 − 14 = <span class="highlight">3</span></div>
+      </div>
+      <div class="step" id="s4">
+        <div class="step-num">Step 4</div>
+        <div class="step-content">∵ All differences are equal (सभी अंतर समान हैं)</div>
+        <div class="step-math">∴ The sequence is an AP with d = 3 ✅</div>
+      </div>
+    </div>
+    
+    <button class="next-btn" id="nextBtn" onclick="revealStep()">Next Step →</button>
+    <button class="next-btn" id="resetBtn" onclick="resetSteps()" style="background:linear-gradient(135deg,#64748b,#475569);display:none;margin-left:8px;">Reset ↺</button>
+  </div>
+
+  <div style="text-align:center;color:#475569;font-size:0.7rem;padding:12px 0 24px;">
+    CBSE Class 10 Mathematics | Chapter 5: Arithmetic Progressions
+  </div>
+</div>
+
+<script>
+  const colors = ['#3b82f6','#8b5cf6','#22c55e','#f59e0b','#ef4444','#06b6d4','#ec4899'];
+  const lightColors = ['#dbeafe','#ede9fe','#dcfce7','#fef3c7','#fee2e2','#cffafe','#fce7f3'];
+
+  let a1 = 2, d = 3;
+
+  function buildSeq(a, diff, n=6) {
+    return Array.from({length:n}, (_,i) => a + i*diff);
+  }
+
+  function renderSeq() {
+    const terms = buildSeq(a1, d);
+    const disp = document.getElementById('seqDisplay');
+    const arr = document.getElementById('arrowRow');
+    
+    disp.innerHTML = '';
+    arr.innerHTML = '';
+
+    terms.forEach((t,i) => {
+      const box = document.createElement('div');
+      box.className = 'term-box';
+      box.style.background = `linear-gradient(135deg, ${colors[i%7]}, ${colors[(i+2)%7]})`;
+      box.style.color = 'white';
+      box.innerHTML = `<span class="val">${t}</span><span class="label">a${toSub(i+1)}</span>`;
+      box.onclick = () => { box.classList.toggle('active'); };
+      disp.appendChild(box);
+
+      if(i < terms.length-1) {
+        const da = document.createElement('div');
+        da.className = 'diff-arrow';
+        da.innerHTML = `<span class="d-val">+${d}</span><span class="arrow">→</span>`;
+        if(d < 0) da.querySelector('.d-val').textContent = d;
+        if(d === 0) da.querySelector('.d-val').style.background = '#22c55e';
+        arr.appendChild(da);
+      }
+    });
+
+    document.getElementById('tipD').textContent = d;
+    renderNumberLine(terms);
+  }
+
+  function toSub(n) {
+    const subs = ['₁','₂','₃','₄','₅','₆'];
+    return subs[n-1] || n;
+  }
+
+  function renderNumberLine(terms) {
+    const svg = document.getElementById('nlineSvg');
+    const W = 620, H = 90;
+    const min = Math.min(...terms) - Math.abs(d);
+    const max = Math.max(...terms) + Math.abs(d);
+    const range = max - min || 1;
+    const toX = v => 30 + ((v - min) / range) * (W - 60);
+
+    let html = '';
+    // axis
+    html += `<line x1="20" y1="50" x2="${W-20}" y2="50" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>`;
+    // arrows
+    html += `<polygon points="${W-20},50 ${W-30},45 ${W-30},55" fill="#cbd5e1"/>`;
+
+    // tick marks for reference
+    for(let v = Math.ceil(min); v <= Math.floor(max); v++) {
+      const x = toX(v);
+      if(x > 15 && x < W-15) {
+        html += `<line x1="${x}" y1="47" x2="${x}" y2="53" stroke="#e2e8f0" stroke-width="1"/>`;
+      }
+    }
+
+    // spacing arcs and labels
+    terms.forEach((t,i) => {
+      const x = toX(t);
+      const col = colors[i % 7];
+      const lCol = lightColors[i % 7];
+      html += `<circle cx="${x}" cy="50" r="18" fill="${col}" opacity="0.9"/>`;
+      html += `<text x="${x}" y="55" text-anchor="middle" fill="white" font-size="11" font-weight="bold">${t}</text>`;
+      html += `<text x="${x}" y="80" text-anchor="middle" fill="${col}" font-size="9" font-weight="bold">a${toSub(i+1)}</text>`;
+      
+      if(i < terms.length - 1) {
+        const x2 = toX(terms[i+1]);
+        const mx = (x + x2)/2;
+        html += `<path d="M ${x+18} 50 Q ${mx} 22 ${x2-18} 50" stroke="${col}" fill="none" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.6"/>`;
+        html += `<rect x="${mx-10}" y="8" width="20" height="14" rx="7" fill="${col}" opacity="0.9"/>`;
+        html += `<text x="${mx}" y="19" text-anchor="middle" fill="white" font-size="9" font-weight="bold">d=${d}</text>`;
+      }
+    });
+
+    svg.innerHTML = html;
+  }
+
+  document.getElementById('a1Slider').addEventListener('input', function() {
+    a1 = parseInt(this.value);
+    document.getElementById('a1Val').textContent = a1;
+    renderSeq();
+  });
+
+  document.getElementById('dSlider').addEventListener('input', function() {
+    d = parseInt(this.value);
+    document.getElementById('dVal').textContent = d;
+    renderSeq();
+  });
+
+  // Types
+  function showType(type, el) {
+    document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const info = document.getElementById('typeInfo');
+    info.style.display = 'block';
+    const data = {
+      inc: { title: '📈 Increasing AP (वर्धमान AP)', ex: '2, 5, 8, 11, 14, ...', d: 'd = 3 &gt; 0', note: 'Each term is GREATER than the previous. Salary increasing each year is an example!' },
+      dec: { title: '📉 Decreasing AP (ह्रासमान AP)', ex: '20, 15, 10, 5, 0, ...', d: 'd = −5 &lt; 0', note: 'Each term is SMALLER than the previous. Water decreasing in a tank — level drops equally!' },
+      con: { title: '➡️ Constant AP (स्थिर AP)', ex: '7, 7, 7, 7, 7, ...', d: 'd = 0', note: 'All terms are EQUAL. A person eating exactly 3 meals every day — constant sequence!' }
+    };
+    const item = data[type];
+    info.innerHTML = `<strong>${item.title}</strong><br><span style="color:#3b82f6;font-size:0.85rem;font-weight:700;">${item.ex}</span><br><span style="color:#f59e0b;font-weight:600;">${item.d}</span><br><span style="color:#64748b;font-size:0.75rem;">💡 ${item.note}</span>`;
+  }
+
+  // AP Checker
+  function checkAP() {
+    const vals = ['n1','n2','n3','n4'].map(id => parseFloat(document.getElementById(id).value));
+    if(vals.some(isNaN)) return;
+    
+    const diffs = [vals[1]-vals[0], vals[2]-vals[1], vals[3]-vals[2]];
+    const isAP = diffs.every(di => Math.abs(di - diffs[0]) < 0.001);
+    
+    const result = document.getElementById('apResult');
+    const inputs = document.querySelectorAll('.num-input');
+    
+    inputs.forEach(inp => { inp.classList.remove('valid','invalid'); });
+    
+    if(isAP) {
+      inputs.forEach(inp => inp.classList.add('valid'));
+      result.className = 'result-box show ap';
+      result.innerHTML = `✅ हाँ! It IS an AP! &nbsp; | &nbsp; d = ${diffs[0]} &nbsp; | &nbsp; a₂−a₁ = ${diffs[0]}, a₃−a₂ = ${diffs[1]}, a₄−a₃ = ${diffs[2]} — all equal!`;
+    } else {
+      inputs.forEach(inp => inp.classList.add('invalid'));
+      result.className = 'result-box show not-ap';
+      result.innerHTML = `❌ नहीं! NOT an AP! &nbsp; | &nbsp; a₂−a₁ = ${diffs[0]}, a₃−a₂ = ${diffs[1]}, a₄−a₃ = ${diffs[2]} — differences are NOT equal!`;
+    }
+  }
+
+  // Step Walkthrough
+  let currentStep = 0;
+  const totalSteps = 4;
+
+  function revealStep() {
+    if(currentStep < totalSteps) {
+      const step = document.getElementById(`s${currentStep+1}`);
+      if(currentStep > 0) {
+        document.getElementById(`s${currentStep}`).classList.remove('revealed');
+        document.getElementById(`s${currentStep}`).classList.add('done');
+      }
+      step.classList.add('revealed');
+      currentStep++;
+    }
+    if(currentStep >= totalSteps) {
+      document.getElementById('nextBtn').disabled = true;
+      document.getElementById('resetBtn').style.display = 'inline-block';
+      document.getElementById(`s${currentStep}`).classList.remove('revealed');
+      document.getElementById(`s${currentStep}`).classList.add('done');
+    }
+  }
+
+  function resetSteps() {
+    currentStep = 0;
+    for(let i=1;i<=totalSteps;i++) {
+      const s = document.getElementById(`s${i}`);
+      s.classList.remove('revealed','done');
+    }
+    document.getElementById('nextBtn').disabled = false;
+    document.getElementById('resetBtn').style.display = 'none';
+  }
+
+  // Input live check
+  ['n1','n2','n3','n4'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.querySelectorAll('.num-input').forEach(i => i.classList.remove('valid','invalid'));
+      document.getElementById('apResult').classList.remove('show');
+    });
+  });
+
+  // Init
+  renderSeq();
+  // Reveal step 1 initially
+  revealStep();
+</script>
+</body>
+</html>

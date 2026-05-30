@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPT - Basic Proportionality Theorem</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#0f172a,#1e3a5f);min-height:100vh;color:#1e293b}
+.title-bar{background:linear-gradient(90deg,#1d4ed8,#3b82f6,#06b6d4);padding:12px 20px;text-align:center;box-shadow:0 4px 15px rgba(59,130,246,0.4)}
+.title-bar h1{color:#fff;font-size:1.1rem;font-weight:700;letter-spacing:1px}
+.title-bar p{color:#bfdbfe;font-size:0.75rem;margin-top:2px}
+.container{max-width:700px;margin:0 auto;padding:15px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 8px 30px rgba(0,0,0,0.2)}
+.card h2{font-size:1rem;color:#1e293b;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.badge{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;padding:3px 10px;border-radius:20px;font-size:0.7rem}
+.theorem-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #3b82f6;border-radius:12px;padding:15px;margin-bottom:12px}
+.theorem-box p{color:#1e40af;font-size:0.9rem;line-height:1.6}
+.formula-display{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #22c55e;border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+.formula-display .formula{font-size:1.4rem;color:#15803d;font-weight:700;letter-spacing:2px}
+.formula-display p{color:#166534;font-size:0.78rem;margin-top:5px}
+canvas{border-radius:12px;background:#f8fafc;display:block;margin:0 auto;max-width:100%}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.slider-group{background:#f1f5f9;border-radius:10px;padding:10px;flex:1;min-width:140px}
+.slider-group label{font-size:0.72rem;color:#475569;display:block;margin-bottom:5px;font-weight:600}
+input[type=range]{width:100%;accent-color:#3b82f6;cursor:pointer}
+.ratio-display{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.ratio-box{flex:1;min-width:120px;background:linear-gradient(135deg,#fef9c3,#fef08a);border:2px solid #f59e0b;border-radius:10px;padding:10px;text-align:center}
+.ratio-box.green{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#22c55e}
+.ratio-box .val{font-size:1.2rem;font-weight:700;color:#92400e}
+.ratio-box.green .val{color:#15803d}
+.ratio-box p{font-size:0.68rem;color:#78716c;margin-top:3px}
+.equal-sign{display:flex;align-items:center;font-size:1.5rem;color:#3b82f6;font-weight:700;padding:0 5px}
+.steps-container{margin-top:10px}
+.step{background:#f8fafc;border-left:4px solid #3b82f6;border-radius:0 10px 10px 0;padding:12px;margin-bottom:8px;opacity:0;transform:translateX(-20px);transition:all 0.4s ease;display:none}
+.step.visible{opacity:1;transform:translateX(0);display:block}
+.step h4{color:#1d4ed8;font-size:0.82rem;font-weight:700;margin-bottom:5px}
+.step p{color:#374151;font-size:0.78rem;line-height:1.5}
+.step .math{color:#dc2626;font-weight:600;font-size:0.85rem;display:block;margin-top:5px;background:#fee2e2;padding:5px 8px;border-radius:6px}
+.btn{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;padding:9px 18px;border-radius:20px;cursor:pointer;font-size:0.8rem;font-weight:600;transition:all 0.2s;box-shadow:0 4px 12px rgba(59,130,246,0.3)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(59,130,246,0.4)}
+.btn:active{transform:translateY(0)}
+.btn.amber{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.btn.green{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.example-box{background:linear-gradient(135deg,#fdf4ff,#f3e8ff);border:2px solid #a855f7;border-radius:12px;padding:15px}
+.example-box h3{color:#7e22ce;font-size:0.9rem;margin-bottom:10px}
+.highlight{background:#fef3c7;padding:2px 6px;border-radius:4px;font-weight:600}
+.converse-box{background:linear-gradient(135deg,#fff7ed,#fed7aa);border:2px solid #f97316;border-radius:12px;padding:12px;margin-top:10px}
+.converse-box h3{color:#c2410c;font-size:0.85rem;margin-bottom:6px}
+.converse-box p{color:#7c2d12;font-size:0.78rem;line-height:1.5}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.check-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0}
+.check-icon.ok{background:#dcfce7;color:#15803d}
+.check-icon.no{background:#fee2e2;color:#dc2626}
+.animate-pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;margin:2px}
+.section-note{background:#f0f9ff;border-radius:8px;padding:8px 12px;font-size:0.75rem;color:#0369a1;margin-top:8px;border-left:3px solid #0ea5e9}
+</style>
+</head>
+<body>
+<div class="title-bar">
+<h1>📐 Basic Proportionality Theorem (BPT)</h1>
+<p>थेल्स प्रमेय | Thales' Theorem | CBSE Class 10 Mathematics - Chapter 6: Triangles</p>
+</div>
+<div class="container">
+
+<div class="card">
+<h2>🔵 प्रमेय (Theorem) <span class="badge">BPT / Thales</span></h2>
+<div class="theorem-box">
+<p><strong>Statement:</strong> If a line is drawn <span style="color:#1d4ed8;font-weight:700">parallel to one side of a triangle</span> to intersect the other two sides in distinct points, then the other two sides are divided in the <span style="color:#15803d;font-weight:700">same ratio</span>.</p>
+</div>
+<div class="formula-display">
+<div class="formula">AD/DB = AE/EC</div>
+<p>∵ DE ∥ BC in △ABC, where D is on AB and E is on AC</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+<span class="tag">△ Triangles</span>
+<span class="tag">∥ Parallel Lines</span>
+<span class="tag">⊕ Ratio & Proportion</span>
+<span class="tag">∴ BPT</span>
+</div>
+</div>
+
+<div class="card">
+<h2>🎮 Interactive Explorer — Drag the Slider!</h2>
+<p style="font-size:0.78rem;color:#64748b;margin-bottom:10px">Move slider to change where DE cuts the triangle. Watch the ratios stay equal! ✨</p>
+<canvas id="bptCanvas" width="500" height="320"></canvas>
+<div class="controls">
+<div class="slider-group">
+<label>📍 Position of D on AB (t = <span id="tVal">0.5</span>)</label>
+<input type="range" id="tSlider" min="15" max="85" value="50" step="1">
+</div>
+</div>
+<div class="ratio-display">
+<div class="ratio-box">
+<div class="val" id="r1">1.00</div>
+<p>AD ÷ DB</p>
+</div>
+<div class="equal-sign">=</div>
+<div class="ratio-box green">
+<div class="val" id="r2">1.00</div>
+<p>AE ÷ EC</p>
+</div>
+</div>
+<div class="section-note">💡 No matter where you slide D, both ratios <strong>always remain equal</strong>. This is the magic of BPT!</div>
+</div>
+
+<div class="card">
+<h2>📝 Worked Example — Step by Step <span class="badge">परीक्षा में आता है!</span></h2>
+<div class="example-box">
+<h3>🔢 Problem:</h3>
+<p style="font-size:0.82rem;color:#374151;line-height:1.6">In △ABC, DE ∥ BC. If <span class="highlight">AD = 4 cm</span>, <span class="highlight">DB = 6 cm</span>, and <span class="highlight">AE = 8 cm</span>, find EC.</p>
+</div>
+<div class="steps-container" id="stepsContainer"></div>
+<div class="controls" style="margin-top:12px">
+<button class="btn" onclick="nextStep()">▶ Next Step</button>
+<button class="btn amber" onclick="resetSteps()">🔄 Reset</button>
+</div>
+<div id="answerBox" style="display:none;margin-top:12px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #22c55e;border-radius:12px;padding:12px;text-align:center">
+<p style="font-size:0.85rem;color:#15803d;font-weight:700">✅ Final Answer: EC = 12 cm</p>
+<p style="font-size:0.75rem;color:#166534;margin-top:4px">∴ By BPT, AD/DB = AE/EC → 4/6 = 8/EC → EC = 12 cm</p>
+</div>
+</div>
+
+<div class="card">
+<h2>🔁 Converse of BPT <span class="badge">उलटा प्रमेय</span></h2>
+<div class="converse-box">
+<h3>Converse Statement:</h3>
+<p>If a line divides any two sides of a triangle in the <strong>same ratio</strong>, then the line is <strong>parallel</strong> to the third side.</p>
+</div>
+<div style="margin-top:12px">
+<p style="font-size:0.8rem;color:#374151;font-weight:600;margin-bottom:8px">Is DE ∥ BC? Check the ratios:</p>
+<div id="converseEx">
+<div class="check-row">
+<div class="check-icon ok">✓</div>
+<p style="font-size:0.78rem;color:#374151"><strong>If AD/DB = AE/EC</strong> (e.g., 3/5 = 6/10 = 0.6) → <span style="color:#15803d;font-weight:600">YES, DE ∥ BC</span></p>
+</div>
+<div class="check-row" style="margin-top:6px">
+<div class="check-icon no">✗</div>
+<p style="font-size:0.78rem;color:#374151"><strong>If AD/DB ≠ AE/EC</strong> (e.g., 3/5 ≠ 4/9) → <span style="color:#dc2626;font-weight:600">NO, DE is not ∥ BC</span></p>
+</div>
+</div>
+<div class="formula-display" style="margin-top:10px">
+<div class="formula" style="font-size:1.1rem">AD/DB = AE/EC ⟺ DE ∥ BC</div>
+<p>BPT and its Converse work both ways (Biconditional)</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🧠 Quick Visual Quiz</h2>
+<p style="font-size:0.8rem;color:#64748b;margin-bottom:12px">Tap a question to see the answer:</p>
+<div id="quizArea"></div>
+</div>
+
+<div class="card">
+<h2>📌 Key Reminders <span class="badge">परीक्षा Tips</span></h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="background:#eff6ff;border-radius:8px;padding:10px;font-size:0.78rem;color:#1e40af;border-left:3px solid #3b82f6">
+<strong>📐 Remember:</strong> BPT only works when the line is <em>strictly parallel</em> to the base. Always state "∵ DE ∥ BC" before writing the ratio.
+</div>
+<div style="background:#f0fdf4;border-radius:8px;padding:10px;font-size:0.78rem;color:#166534;border-left:3px solid #22c55e">
+<strong>✍️ Notation:</strong> Write △ABC clearly. D on AB, E on AC. Then AD/DB = AE/EC by BPT.
+</div>
+<div style="background:#fff7ed;border-radius:8px;padding:10px;font-size:0.78rem;color:#92400e;border-left:3px solid #f59e0b">
+<strong>⚠️ Common Mistake:</strong> Don't write AB/AD = AC/AE (that's wrong order). Use the correct form: AD/DB = AE/EC.
+</div>
+<div style="background:#fdf4ff;border-radius:8px;padding:10px;font-size:0.78rem;color:#6b21a8;border-left:3px solid #a855f7">
+<strong>🎯 Also valid:</strong> AB/AD = AC/AE (whole over part) — this is the alternate form of BPT. Both are acceptable in proofs!
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+const canvas=document.getElementById('bptCanvas');
+const ctx=canvas.getContext('2d');
+const slider=document.getElementById('tSlider');
+let dpr=window.devicePixelRatio||1;
+
+function resize(){
+  const w=Math.min(500,canvas.parentElement.offsetWidth-36);
+  canvas.style.width=w+'px';
+  canvas.style.height=(w*0.64)+'px';
+  canvas.width=w*dpr;
+  canvas.height=w*0.64*dpr;
+  ctx.scale(dpr,dpr);
+  draw();
+}
+
+function draw(){
+  const W=canvas.offsetWidth,H=canvas.offsetHeight;
+  ctx.clearRect(0,0,W,H);
+  const t=parseInt(slider.value)/100;
+  document.getElementById('tVal').textContent=t.toFixed(2);
+
+  // Triangle vertices
+  const A={x:W/2,y:22};
+  const B={x:W*0.1,y:H-28};
+  const C={x:W*0.9,y:H-28};
+
+  // D on AB, E on AC
+  const D={x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t};
+  const E={x:A.x+(C.x-A.x)*t,y:A.y+(C.y-A.y)*t};
+
+  // Shadow
+  ctx.shadowColor='rgba(59,130,246,0.15)';
+  ctx.shadowBlur=12;
+
+  // Main triangle fill
+  ctx.beginPath();
+  ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.lineTo(C.x,C.y);ctx.closePath();
+  ctx.fillStyle='rgba(219,234,254,0.5)';
+  ctx.fill();
+  ctx.shadowBlur=0;
+
+  // Upper triangle (A-D-E) highlighted
+  ctx.beginPath();
+  ctx.moveTo(A.x,A.y);ctx.lineTo(D.x,D.y);ctx.lineTo(E.x,E.y);ctx.closePath();
+  ctx.fillStyle='rgba(167,243,208,0.45)';
+  ctx.fill();
+
+  // Triangle sides
+  ctx.lineWidth=2.5;
+  ctx.strokeStyle='#1d4ed8';
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(A.x,A.y);ctx.lineTo(C.x,C.y);
+  ctx.stroke();
+  // Base BC
+  ctx.strokeStyle='#ef4444';
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(B.x,B.y);ctx.lineTo(C.x,C.y);
+  ctx.stroke();
+
+  // DE parallel line
+  ctx.strokeStyle='#22c55e';
+  ctx.lineWidth=2.8;
+  ctx.beginPath();
+  ctx.moveTo(D.x,D.y);ctx.lineTo(E.x,E.y);
+  ctx.stroke();
+
+  // Parallel arrows on DE
+  drawArrowMark(ctx,D,E);
+
+  // Parallel arrows on BC
+  drawArrowMark(ctx,B,C);
+
+  // Segment labels
+  const AD=Math.sqrt((D.x-A.x)**2+(D.y-A.y)**2);
+  const DB=Math.sqrt((B.x-D.x)**2+(B.y-D.y)**2);
+  const AE=Math.sqrt((E.x-A.x)**2+(E.y-A.y)**2);
+  const EC=Math.sqrt((C.x-E.x)**2+(C.y-E.y)**2);
+
+  const r1=(AD/DB).toFixed(2);
+  const r2=(AE/EC).toFixed(2);
+  document.getElementById('r1').textContent=r1;
+  document.getElementById('r2').textContent=r2;
+
+  // Color ratio boxes equal/not
+  const eq=Math.abs(r1-r2)<0.05;
+  document.querySelector('.ratio-display .equal-sign').textContent=eq?'=':'≈';
+
+  // Labels on sides
+  ctx.font='bold 12px Segoe UI';
+  ctx.textAlign='center';
+
+  // AB side labels
+  const midAD={x:(A.x+D.x)/2-14,y:(A.y+D.y)/2};
+  const midDB={x:(D.x+B.x)/2-14,y:(D.y+B.y)/2};
+  ctx.fillStyle='#1d4ed8';
+  ctx.fillText('AD',midAD.x,midAD.y);
+  ctx.fillStyle='#7c3aed';
+  ctx.fillText('DB',midDB.x,midDB.y);
+
+  // AC side labels
+  const midAE={x:(A.x+E.x)/2+14,y:(A.y+E.y)/2};
+  const midEC={x:(E.x+C.x)/2+14,y:(E.y+C.y)/2};
+  ctx.fillStyle='#1d4ed8';
+  ctx.fillText('AE',midAE.x,midAE.y);
+  ctx.fillStyle='#7c3aed';
+  ctx.fillText('EC',midEC.x,midEC.y);
+
+  // Vertex labels
+  ctx.font='bold 14px Segoe UI';
+  ctx.fillStyle='#1e293b';
+  ctx.fillText('A',A.x,A.y-8);
+  ctx.fillStyle='#ef4444';
+  ctx.fillText('B',B.x-12,B.y+16);
+  ctx.fillText('C',C.x+12,C.y+16);
+  ctx.fillStyle='#15803d';
+  ctx.fillText('D',D.x-14,D.y+4);
+  ctx.fillText('E',E.x+14,E.y+4);
+
+  // DE ∥ BC label
+  ctx.font='bold 11px Segoe UI';
+  ctx.fillStyle='#22c55e';
+  ctx.textAlign='center';
+  ctx.fillText('DE ∥ BC',W/2,D.y-8);
+
+  // Points
+  [[A,'#1e293b'],[B,'#ef4444'],[C,'#ef4444'],[D,'#22c55e'],[E,'#22c55e']].forEach(([p,col])=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,5,0,Math.PI*2);
+    ctx.fillStyle=col;
+    ctx.fill();
+    ctx.strokeStyle='#fff';
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+  });
+}
+
+function drawArrowMark(ctx,P,Q){
+  const mx=(P.x+Q.x)/2,my=(P.y+Q.y)/2;
+  const dx=Q.x-P.x,dy=Q.y-P.y;
+  const len=Math.sqrt(dx*dx+dy*dy);
+  const ux=dx/len,uy=dy/len;
+  const sz=7;
+  ctx.save();
+  ctx.strokeStyle='rgba(34,197,94,0.7)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(mx-ux*sz,my-uy*sz);
+  ctx.lineTo(mx,my);
+  ctx.lineTo(mx-ux*sz+(-uy)*sz*0.6,my-uy*sz+(ux)*sz*0.6);
+  ctx.moveTo(mx-ux*sz,my-uy*sz);
+  ctx.lineTo(mx-ux*sz+(-uy)*(-sz*0.6),my-uy*sz+(ux)*(-sz*0.6));
+  ctx.stroke();
+  ctx.restore();
+}
+
+slider.addEventListener('input',draw);
+window.addEventListener('resize',resize);
+resize();
+
+// Steps
+const steps=[
+  {title:'Step 1: Identify the given information',text:'In △ABC, DE ∥ BC\nAD = 4 cm, DB = 6 cm, AE = 8 cm\nFind: EC = ?',math:'Given: AD = 4, DB = 6, AE = 8'},
+  {title:'Step 2: Apply BPT (∵ DE ∥ BC)',text:'Since DE is parallel to BC, by the Basic Proportionality Theorem:',math:'AD/DB = AE/EC'},
+  {title:'Step 3: Substitute the known values',text:'Put the values we know into the BPT formula:',math:'4/6 = 8/EC'},
+  {title:'Step 4: Cross multiply',text:'Cross multiply both sides to solve for EC:',math:'4 × EC = 8 × 6\n4 × EC = 48'},
+  {title:'Step 5: Solve for EC',text:'Divide both sides by 4:',math:'EC = 48 ÷ 4 = 12 cm'}
+];
+let currentStep=0;
+
+function nextStep(){
+  if(currentStep>=steps.length){document.getElementById('answerBox').style.display='block';return;}
+  const s=steps[currentStep];
+  const container=document.getElementById('stepsContainer');
+  const div=document.createElement('div');
+  div.className='step';
+  div.innerHTML=`<h4>${s.title}</h4><p>${s.text.replace(/\n/g,'<br>')}</p><span class="math">${s.math.replace(/\n/g,'<br>')}</span>`;
+  container.appendChild(div);
+  setTimeout(()=>div.classList.add('visible'),50);
+  currentStep++;
+  if(currentStep>=steps.length){document.getElementById('answerBox').style.display='block';}
+}
+
+function resetSteps(){
+  currentStep=0;
+  document.getElementById('stepsContainer').innerHTML='';
+  document.getElementById('answerBox').style.display='none';
+}
+
+// Quiz
+const quizData=[
+  {q:'In △PQR, DE ∥ QR. If PD = 3, DQ = 5, PE = 6, find ER.',a:'ER = 10 cm\n∵ DE ∥ QR → PD/DQ = PE/ER → 3/5 = 6/ER → ER = 10'},
+  {q:'Is BPT applicable only to right triangles?',a:'❌ NO! BPT applies to ALL triangles — right, acute, obtuse, equilateral, isosceles — as long as the line is parallel to one side.'},
+  {q:'In △ABC, AD/DB = 2/3 and AE/EC = 4/6. Is DE ∥ BC?',a:'✅ YES! Simplify AE/EC = 4/6 = 2/3 = AD/DB. Since ratios are equal, by Converse of BPT → DE ∥ BC'},
+  {q:'If DE ∥ BC and AD = DB, what can you say about AE and EC?',a:'AE = EC\nIf AD = DB → AD/DB = 1 → AE/EC = 1 → AE = EC\nSo D and E are midpoints! (Midpoint Theorem connection)'}
+];
+
+const qa=document.getElementById('quizArea');
+quizData.forEach((item,i)=>{
+  const div=document.createElement('div');
+  div.style.cssText='background:#f8fafc;border-radius:10px;padding:11px;margin-bottom:8px;cursor:pointer;border:2px solid #e2e8f0;transition:all 0.3s';
+  div.innerHTML=`<p style="font-size:0.8rem;color:#1e293b;font-weight:600">❓ Q${i+1}: ${item.q}</p><div class="ans" style="display:none;margin-top:8px;background:#eff6ff;border-radius:8px;padding:8px;font-size:0.78rem;color:#1d4ed8;line-height:1.6;white-space:pre-line">${item.a}</div>`;
+  div.onclick=function(){
+    const ans=this.querySelector('.ans');
+    const show=ans.style.display==='none';
+    ans.style.display=show?'block':'none';
+    this.style.borderColor=show?'#3b82f6':'#e2e8f0';
+    this.style.background=show?'#eff6ff':'#f8fafc';
+  };
+  qa.appendChild(div);
+});
+</script>
+</body>
+</html>

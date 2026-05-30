@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ohm's Law - Class 10 Science</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);min-height:100vh;color:#e2e8f0}
+.title-bar{background:linear-gradient(90deg,#1d4ed8,#3b82f6,#60a5fa);padding:12px 20px;text-align:center;box-shadow:0 4px 20px rgba(59,130,246,0.4)}
+.title-bar h1{font-size:1.3em;font-weight:700;color:#fff;letter-spacing:1px}
+.title-bar p{font-size:0.75em;color:#bfdbfe;margin-top:2px}
+.container{max-width:800px;margin:0 auto;padding:16px}
+.formula-card{background:linear-gradient(135deg,#1e3a5f,#1e40af);border:2px solid #3b82f6;border-radius:20px;padding:20px;text-align:center;margin-bottom:16px;box-shadow:0 8px 32px rgba(59,130,246,0.3);position:relative;overflow:hidden}
+.formula-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(59,130,246,0.1) 0%,transparent 70%);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.formula-main{font-size:3em;font-weight:800;color:#fff;letter-spacing:4px;text-shadow:0 0 30px rgba(96,165,250,0.8)}
+.formula-sub{font-size:0.9em;color:#93c5fd;margin-top:8px}
+.formula-hindi{font-size:0.8em;color:#fbbf24;margin-top:4px}
+.card{background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #334155;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.card h2{font-size:1em;color:#60a5fa;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.slider-section{background:linear-gradient(135deg,#0f2744,#1e293b);border:1px solid #3b82f6;border-radius:16px;padding:16px;margin-bottom:14px}
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.slider-label{font-size:0.8em;color:#94a3b8;min-width:80px}
+.slider-val{font-size:1em;font-weight:700;min-width:60px;text-align:right}
+input[type=range]{flex:1;min-width:120px;height:6px;border-radius:3px;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+input[type=range].v-slider{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+input[type=range].r-slider{background:linear-gradient(90deg,#ef4444,#f87171)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#3b82f6;border:2px solid #fff;box-shadow:0 2px 8px rgba(59,130,246,0.5);cursor:pointer}
+.result-box{background:linear-gradient(135deg,#064e3b,#065f46);border:2px solid #22c55e;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+.result-box .val{font-size:2em;font-weight:800;color:#4ade80}
+.result-box .lbl{font-size:0.75em;color:#86efac}
+.circuit-container{display:flex;justify-content:center;margin:10px 0}
+.meter-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.meter{background:linear-gradient(135deg,#1e3a5f,#1e293b);border:2px solid #3b82f6;border-radius:10px;padding:8px 14px;text-align:center;min-width:80px}
+.meter .m-val{font-size:1.2em;font-weight:700;color:#60a5fa}
+.meter .m-label{font-size:0.65em;color:#93c5fd;margin-top:2px}
+.graph-area{position:relative;background:#0f172a;border:1px solid #334155;border-radius:12px;overflow:hidden;margin:10px 0}
+canvas{display:block;width:100%;height:180px}
+.tab-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#94a3b8;cursor:pointer;font-size:0.8em;transition:all 0.3s}
+.tab.active{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border-color:#3b82f6;box-shadow:0 2px 10px rgba(59,130,246,0.4)}
+.step-btn{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border:none;padding:8px 18px;border-radius:10px;cursor:pointer;font-size:0.85em;transition:all 0.3s;box-shadow:0 2px 10px rgba(59,130,246,0.3)}
+.step-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(59,130,246,0.5)}
+.step-content{display:none;animation:fadeIn 0.4s ease}
+.step-content.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.step-box{background:linear-gradient(135deg,#1e293b,#0f172a);border-left:4px solid #3b82f6;border-radius:8px;padding:12px;margin:8px 0}
+.step-box.green{border-left-color:#22c55e}
+.step-box.amber{border-left-color:#f59e0b}
+.step-num{font-size:0.7em;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.step-box.green .step-num{color:#22c55e}
+.step-box.amber .step-num{color:#f59e0b}
+.step-text{font-size:0.85em;color:#cbd5e1;margin-top:4px}
+.step-math{font-size:1em;color:#fff;font-weight:600;margin-top:6px}
+.progress-bar{background:#1e293b;border-radius:10px;height:6px;margin:8px 0}
+.progress-fill{background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:10px;height:6px;transition:width 0.5s ease}
+.wire{stroke-width:3;stroke-linecap:round}
+.component{fill:none;stroke-width:2}
+@keyframes current-flow{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}
+.flowing{stroke-dasharray:8 4;animation:current-flow 1s linear infinite}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media(max-width:450px){.info-grid{grid-template-columns:repeat(2,1fr)}.formula-main{font-size:2.2em}}
+.info-item{background:#1e293b;border-radius:10px;padding:10px;text-align:center;border:1px solid #334155}
+.info-sym{font-size:1.5em;font-weight:700}
+.info-name{font-size:0.65em;color:#94a3b8;margin-top:2px}
+.info-unit{font-size:0.7em;color:#60a5fa;margin-top:2px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:0.65em;font-weight:700;margin-left:6px}
+.badge-blue{background:#1d4ed8;color:#bfdbfe}
+.electrons{pointer-events:none}
+</style>
+</head>
+<body>
+<div class="title-bar">
+<h1>⚡ Ohm's Law — ओम का नियम</h1>
+<p>CBSE Class 10 Science | Chapter: Electricity (विद्युत)</p>
+</div>
+<div class="container">
+
+<div class="formula-card">
+<div class="formula-main">V = I × R</div>
+<div class="formula-sub">Voltage = Current × Resistance</div>
+<div class="formula-hindi">वोल्टेज = धारा × प्रतिरोध</div>
+</div>
+
+<div class="card">
+<h2>📊 Quantities (राशियाँ)</h2>
+<div class="info-grid">
+<div class="info-item">
+<div class="info-sym" style="color:#f59e0b">V</div>
+<div class="info-name">Voltage / विद्युत वोल्टता</div>
+<div class="info-unit">Unit: Volt (V)</div>
+</div>
+<div class="info-item">
+<div class="info-sym" style="color:#3b82f6">I</div>
+<div class="info-name">Current / विद्युत धारा</div>
+<div class="info-unit">Unit: Ampere (A)</div>
+</div>
+<div class="info-item">
+<div class="info-sym" style="color:#ef4444">R</div>
+<div class="info-name">Resistance / प्रतिरोध</div>
+<div class="info-unit">Unit: Ohm (Ω)</div>
+</div>
+</div>
+</div>
+
+<div class="slider-section">
+<h2 style="color:#60a5fa;font-size:1em;margin-bottom:12px">🔬 Interactive Circuit — बदलकर देखो!</h2>
+<div class="circuit-container">
+<svg id="circuitSvg" viewBox="0 0 320 130" width="100%" style="max-width:360px;height:130px">
+<defs>
+<marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+<path d="M0,0 L6,3 L0,6 Z" fill="#22c55e"/>
+</marker>
+</defs>
+<!-- Wires -->
+<line x1="40" y1="65" x2="90" y2="65" stroke="#22c55e" stroke-width="3" class="flowing" id="wire1"/>
+<line x1="150" y1="65" x2="200" y2="65" stroke="#22c55e" stroke-width="3" class="flowing" id="wire2"/>
+<line x1="240" y1="65" x2="280" y2="65" stroke="#22c55e" stroke-width="3" class="flowing" id="wire3"/>
+<line x1="280" y1="65" x2="280" y2="110" stroke="#22c55e" stroke-width="3"/>
+<line x1="40" y1="65" x2="40" y2="110" stroke="#22c55e" stroke-width="3"/>
+<line x1="40" y1="110" x2="280" y2="110" stroke="#22c55e" stroke-width="3"/>
+<!-- Battery -->
+<rect x="10" y="50" width="30" height="30" rx="4" fill="#1e3a5f" stroke="#f59e0b" stroke-width="2"/>
+<text x="25" y="60" text-anchor="middle" fill="#f59e0b" font-size="7" font-weight="bold">BAT</text>
+<text x="25" y="72" text-anchor="middle" fill="#fbbf24" font-size="9">⚡</text>
+<text x="25" y="82" text-anchor="middle" fill="#fcd34d" font-size="7" id="batLabel">?V</text>
+<!-- Ammeter -->
+<circle cx="120" cy="65" r="16" fill="#0f2744" stroke="#3b82f6" stroke-width="2"/>
+<text x="120" y="62" text-anchor="middle" fill="#3b82f6" font-size="8" font-weight="bold">A</text>
+<text x="120" y="74" text-anchor="middle" fill="#60a5fa" font-size="7" id="ammLabel">?A</text>
+<!-- Resistor -->
+<rect x="200" y="55" width="40" height="20" rx="4" fill="#1e1e2e" stroke="#ef4444" stroke-width="2"/>
+<path d="M200,65 L206,58 L212,72 L218,58 L224,72 L230,58 L236,72 L240,65" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+<text x="220" y="87" text-anchor="middle" fill="#f87171" font-size="7" id="resLabel">?Ω</text>
+<!-- Labels -->
+<text x="120" y="108" text-anchor="middle" fill="#64748b" font-size="7">Ammeter</text>
+<text x="220" y="108" text-anchor="middle" fill="#64748b" font-size="7">Resistor</text>
+<text x="25" y="108" text-anchor="middle" fill="#64748b" font-size="7">Battery</text>
+<!-- Current arrow -->
+<line x1="155" y1="110" x2="175" y2="110" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="165" y="124" text-anchor="middle" fill="#22c55e" font-size="7">I →</text>
+</svg>
+</div>
+
+<div class="slider-row">
+<span class="slider-label" style="color:#f59e0b">⚡ Voltage (V)</span>
+<input type="range" class="v-slider" id="voltSlider" min="1" max="20" value="6" step="1">
+<span class="slider-val" style="color:#f59e0b" id="voltVal">6 V</span>
+</div>
+<div class="slider-row">
+<span class="slider-label" style="color:#ef4444">🔴 Resistance (Ω)</span>
+<input type="range" class="r-slider" id="resSlider" min="1" max="20" value="3" step="1">
+<span class="slider-val" style="color:#ef4444" id="resVal">3 Ω</span>
+</div>
+
+<div class="result-box">
+<div class="lbl">Current (धारा) I = V ÷ R</div>
+<div class="val" id="currentVal">2.00 A</div>
+<div class="lbl">Formula: I = V/R → Ampere</div>
+</div>
+
+<div class="meter-row">
+<div class="meter">
+<div class="m-val" style="color:#f59e0b" id="m1">6</div>
+<div class="m-label">Voltage (V)</div>
+</div>
+<div class="meter">
+<div class="m-val" style="color:#3b82f6" id="m2">2.00</div>
+<div class="m-label">Current (A)</div>
+</div>
+<div class="meter">
+<div class="m-val" style="color:#ef4444" id="m3">3</div>
+<div class="m-label">Resistance (Ω)</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📈 V-I Graph <span class="badge badge-blue">Proportional / समानुपाती</span></h2>
+<div class="tab-row">
+<div class="tab active" onclick="setGraphMode('vi',this)">V vs I Graph</div>
+<div class="tab" onclick="setGraphMode('vr',this)">V vs R Graph</div>
+</div>
+<div class="graph-area">
+<canvas id="graphCanvas"></canvas>
+</div>
+<div style="font-size:0.75em;color:#64748b;text-align:center;margin-top:4px" id="graphNote">
+∵ V ∝ I (when R is constant) — Straight line through origin
+</div>
+</div>
+
+<div class="card">
+<h2>🧮 Worked Example — हल किया उदाहरण</h2>
+<div style="background:#0f172a;border-radius:10px;padding:10px;margin-bottom:10px;font-size:0.85em;color:#94a3b8">
+<strong style="color:#fbbf24">Question:</strong> A resistor has resistance 5 Ω. If a voltage of 15 V is applied across it, find the current flowing through it. Also find the voltage if current is 4 A.
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div style="font-size:0.75em;color:#64748b;margin-bottom:8px" id="stepCounter">Step 0 of 4</div>
+
+<div id="step0" class="step-content">
+<p style="font-size:0.8em;color:#94a3b8">Click "Next Step" to start solving →</p>
+</div>
+<div id="step1" class="step-content">
+<div class="step-box">
+<div class="step-num">Step 1 — Given (दिया गया)</div>
+<div class="step-text">Identify what is given and what is to find:</div>
+<div class="step-math">R = 5 Ω, V = 15 V, I = ?</div>
+</div>
+</div>
+<div id="step2" class="step-content">
+<div class="step-box green">
+<div class="step-num">Step 2 — Formula (सूत्र)</div>
+<div class="step-text">Apply Ohm's Law formula:</div>
+<div class="step-math">V = I × R ∴ I = V ÷ R</div>
+</div>
+</div>
+<div id="step3" class="step-content">
+<div class="step-box amber">
+<div class="step-num">Step 3 — Calculation (गणना)</div>
+<div class="step-text">Substituting values:</div>
+<div class="step-math">I = 15 ÷ 5 = <span style="color:#4ade80;font-size:1.2em">3 A</span></div>
+</div>
+</div>
+<div id="step4" class="step-content">
+<div class="step-box">
+<div class="step-num">Step 4 — Part 2: Find V when I = 4A</div>
+<div class="step-text">Now use V = I × R:</div>
+<div class="step-math">V = 4 × 5 = <span style="color:#fbbf24;font-size:1.2em">20 V</span></div>
+<div style="margin-top:8px;padding:8px;background:#064e3b;border-radius:8px;font-size:0.8em;color:#4ade80">
+✅ Answer: I = 3 A, and V = 20 V when I = 4 A
+</div>
+</div>
+</div>
+
+<div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
+<button class="step-btn" onclick="nextStep()">▶ Next Step</button>
+<button class="step-btn" onclick="resetSteps()" style="background:linear-gradient(135deg,#374151,#4b5563)">↺ Reset</button>
+<span style="font-size:0.75em;color:#64748b" id="stepHint">चरण-दर-चरण हल देखें</span>
+</div>
+</div>
+
+<div class="card">
+<h2>💡 Key Points — मुख्य बिंदु</h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="background:#0f2744;border-radius:10px;padding:10px;border-left:3px solid #3b82f6;font-size:0.82em">
+<strong style="color:#60a5fa">∝ Proportionality:</strong> <span style="color:#cbd5e1">V ∝ I means if Voltage doubles, Current doubles (R constant / R स्थिर)</span>
+</div>
+<div style="background:#0f2744;border-radius:10px;padding:10px;border-left:3px solid #22c55e;font-size:0.82em">
+<strong style="color:#4ade80">📉 Inverse:</strong> <span style="color:#cbd5e1">I ∝ 1/R — If Resistance increases, Current decreases (V constant)</span>
+</div>
+<div style="background:#0f2744;border-radius:10px;padding:10px;border-left:3px solid #f59e0b;font-size:0.82em">
+<strong style="color:#fbbf24">📐 Graph:</strong> <span style="color:#cbd5e1">V-I graph is a straight line through origin. Slope = R (प्रतिरोध = ढाल)</span>
+</div>
+<div style="background:#0f2744;border-radius:10px;padding:10px;border-left:3px solid #ef4444;font-size:0.82em">
+<strong style="color:#f87171">⚠ Ohmic Conductor:</strong> <span style="color:#cbd5e1">Conductors obeying Ohm's law at constant temperature are called Ohmic conductors (ओमीय चालक)</span>
+</div>
+</div>
+</div>
+
+<div style="text-align:center;font-size:0.7em;color:#475569;padding:10px">
+CBSE Class 10 Science | Electricity Chapter | ओम का नियम
+</div>
+</div>
+
+<script>
+let currentStep = 0;
+const totalSteps = 4;
+let graphMode = 'vi';
+
+const voltSlider = document.getElementById('voltSlider');
+const resSlider = document.getElementById('resSlider');
+
+function updateCircuit() {
+  const V = parseFloat(voltSlider.value);
+  const R = parseFloat(resSlider.value);
+  const I = V / R;
+  document.getElementById('voltVal').textContent = V + ' V';
+  document.getElementById('resVal').textContent = R + ' Ω';
+  document.getElementById('currentVal').textContent = I.toFixed(2) + ' A';
+  document.getElementById('m1').textContent = V;
+  document.getElementById('m2').textContent = I.toFixed(2);
+  document.getElementById('m3').textContent = R;
+  document.getElementById('batLabel').textContent = V + 'V';
+  document.getElementById('ammLabel').textContent = I.toFixed(1) + 'A';
+  document.getElementById('resLabel').textContent = R + 'Ω';
+  const speed = Math.max(0.3, 1.5 - I * 0.08);
+  document.querySelectorAll('.flowing').forEach(w => {
+    w.style.animationDuration = speed + 's';
+  });
+  drawGraph();
+}
+
+voltSlider.addEventListener('input', updateCircuit);
+resSlider.addEventListener('input', updateCircuit);
+
+function setGraphMode(mode, el) {
+  graphMode = mode;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const note = document.getElementById('graphNote');
+  if (mode === 'vi') {
+    note.textContent = '∵ V ∝ I (when R is constant) — Straight line through origin';
+  } else {
+    note.textContent = '∵ I ∝ 1/R (when V is constant) — Hyperbola curve';
+  }
+  drawGraph();
+}
+
+function drawGraph() {
+  const canvas = document.getElementById('graphCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 320;
+  const H = 180;
+  canvas.width = W;
+  canvas.height = H;
+  const V = parseFloat(voltSlider.value);
+  const R = parseFloat(resSlider.value);
+  const I = V / R;
+  const pad = {l: 42, r: 20, t: 16, b: 36};
+  const gW = W - pad.l - pad.r;
+  const gH = H - pad.t - pad.b;
+
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 5; i++) {
+    const x = pad.l + (gW * i / 5);
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H - pad.b); ctx.stroke();
+    const y = pad.t + (gH * i / 5);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t);
+  ctx.lineTo(pad.l, H - pad.b);
+  ctx.lineTo(W - pad.r, H - pad.b);
+  ctx.stroke();
+
+  if (graphMode === 'vi') {
+    // V vs I with current R
+    const maxI = 20;
+    const maxV = 20;
+    ctx.strokeStyle = '#3b82f6';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, H - pad.b);
+    const endI = Math.min(maxI, maxV / R);
+    const ex = pad.l + (endI / maxI) * gW;
+    const ey = H - pad.b - (endI * R / maxV) * gH;
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#60a5fa';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('V (Volts)', pad.l + gW / 2 - 20, 12);
+    ctx.save();
+    ctx.translate(12, H / 2 + 10);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText('I (Amperes)', 0, 0);
+    ctx.restore();
+
+    // Tick labels
+    ctx.fillStyle = '#64748b';
+    ctx.font = '8px sans-serif';
+    for (let i = 1; i <= 5; i++) {
+      const vv = Math.round(maxV * i / 5);
+      const xi = pad.l + (gW * i / 5);
+      ctx.fillText(vv, xi - 4, H - pad.b + 12);
+    }
+    for (let i = 1; i <= 5; i++) {
+      const ii = (maxI * i / 5).toFixed(0);
+      const yi = H - pad.b - (gH * i / 5);
+      ctx.fillText(ii, pad.l - 20, yi + 3);
+    }
+
+    // Current point dot
+    const cx = pad.l + (V / maxV) * gW;
+    const cy = H - pad.b - (I / maxI) * gH;
+    if (V <= maxV && I <= maxI) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#22c55e';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 8px sans-serif';
+      ctx.fillText(`(${V}V,${I.toFixed(1)}A)`, cx + 8, cy - 4);
+    }
+    ctx.fillStyle = '#3b82f6';
+    ctx.font = '9px sans-serif';
+    ctx.fillText(`Slope = R = ${R}Ω`, pad.l + 4, pad.t + 14);
+
+  } else {
+    // V constant, I vs R (hyperbola)
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    let first = true;
+    const maxR = 20;
+    const maxIval = 10;
+    for (let ri = 0.5; ri <= maxR; ri += 0.2) {
+      const ii = V / ri;
+      if (ii > maxIval) continue;
+      const x = pad.l + (ri / maxR) * gW;
+      const y = H - pad.b - (ii / maxIval) * gH;
+      if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('R (Ohms)', pad.l + gW / 2 - 20, 12);
+    ctx.save();
+    ctx.translate(12, H / 2 + 10);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('I (Amperes)', 0, 0);
+    ctx.restore();
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '8px sans-serif';
+    for (let i = 1; i <= 5; i++) {
+      const rv = Math.round(maxR * i / 5);
+      ctx.fillText(rv, pad.l + (gW * i / 5) - 4, H - pad.b + 12);
+    }
+    for (let i = 1; i <= 5; i++) {
+      const iv = (maxIval * i / 5).toFixed(1);
+      ctx.fillText(iv, pad.l - 22, H - pad.b - (gH * i / 5) + 3);
+    }
+
+    const cx = pad.l + (R / maxR) * gW;
+    const cy = H - pad.b - (I / maxIval) * gH;
+    if (R <= maxR && I <= maxIval) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#22c55e';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 8px sans-serif';
+      ctx.fillText(`(${R}Ω,${I.toFixed(1)}A)`, cx + 8, cy - 4);
+    }
+    ctx.fillStyle = '#f59e0b';
+    ctx.font = '9px sans-serif';
+    ctx.fillText(`V = ${V}V (constant)`, pad.l + 4, pad.t + 14);
+  }
+}
+
+function nextStep() {
+  if (currentStep < totalSteps) {
+    if (currentStep === 0) {
+      document.getElementById('step0').classList.add('visible');
+    }
+    currentStep++;
+    document.getElementById('step' + currentStep).classList.add('visible');
+    document.getElementById('progressFill').style.width = (currentStep / totalSteps * 100) + '%';
+    document.getElementById('stepCounter').textContent = 'Step ' + currentStep + ' of ' + totalSteps;
+    if (currentStep === totalSteps) {
+      document.getElementById('stepHint').textContent = '✅ Example complete! (उदाहरण पूर्ण!)';
+    }
+  }
+}
+
+function resetSteps() {
+  currentStep = 0;
+  for (let i = 0; i <= totalSteps; i++) {
+    const el = document.getElementById('step' + i);
+    if (el) el.classList.remove('visible');
+  }
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('stepCounter').textContent = 'Step 0 of ' + totalSteps;
+  document.getElementById('stepHint').textContent = 'चरण-दर-चरण हल देखें';
+  document.getElementById('step0').classList.add('visible');
+}
+
+document.getElementById('step0').classList.add('visible');
+updateCircuit();
+window.addEventListener('resize', drawGraph);
+</script>
+</body>
+</html>

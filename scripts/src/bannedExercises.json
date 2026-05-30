@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Banned NCERT exercise references per board/year. Used by validateQuestionBanks CI script. Source: CBSE Class 10 Syllabus 2025-26 (cbseacademic.nic.in).",
+  "rules": [
+    {
+      "board": "CBSE",
+      "year": "2026-27",
+      "subject": "Maths",
+      "grade": "Class 10",
+      "reason": "NCERT Ch 13 Ex 13.3 (Frustum of Cone) was deleted from the CBSE Class 10 syllabus from 2023-24 onwards. Note: Ex 11.1/11.2 and Ex 9.1/9.2 are NOT banned in new NCERT — chapter renumbering means Ch 9 = Some Applications of Trigonometry (RETAINED) and Ch 11 = Areas Related to Circles (RETAINED). Earlier inclusion of those exercises was a false positive surfaced during P2 SQP extraction (2026-05-24) and removed.",
+      "bannedExercises": [
+        "Ex 13.3"
+      ],
+      "questionBankDir": "../../lib/shared-data/src/questionBanks/maths"
+    },
+    {
+      "board": "CBSE",
+      "year": "2026-27",
+      "subject": "Science",
+      "grade": "Class 10",
+      "reason": "Chapters 5, 14, 15, 16 fully deleted from CBSE Class 10 Science 2025-26. Evolution section of Ch9 (Heredity) deleted. Reproductive Health sub-topics of Ch8 deleted.",
+      "bannedExercises": [
+        "NCERT Ch5 Exercise",
+        "NCERT Ch5 InText",
+        "NCERT Ch14 Exercise",
+        "NCERT Ch14 InText",
+        "NCERT Ch15 Exercise",
+        "NCERT Ch15 InText",
+        "NCERT Ch16 Exercise",
+        "NCERT Ch16 InText"
+      ],
+      "questionBankDir": "../../lib/shared-data/src/questionBanks/science"
+    }
+  ]
+}

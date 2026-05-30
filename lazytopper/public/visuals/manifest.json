@@ -1,0 +1,6947 @@
+{
+  "version": 1,
+  "generatedAt": "2026-04-11T14:47:20.473Z",
+  "concepts": {
+    "quadratic-formula": {
+      "subject": "maths",
+      "chapter": "quadratic-equations",
+      "chapterName": "Quadratic Equations",
+      "conceptName": "Quadratic Formula",
+      "slug": "quadratic-formula",
+      "filePath": "/app/visuals/maths/quadratic-equations/quadratic-formula.html",
+      "sizeKB": 21.3,
+      "generatedAt": "2026-04-11T01:32:49.784Z",
+      "topicKey": "Quadratic Equations"
+    },
+    "irrational-numbers-proof": {
+      "subject": "maths",
+      "chapter": "real-numbers",
+      "chapterName": "Real Numbers",
+      "conceptName": "Irrational Numbers Proof",
+      "slug": "irrational-numbers-proof",
+      "filePath": "/app/visuals/maths/real-numbers/irrational-numbers-proof.html",
+      "sizeKB": 21.2,
+      "generatedAt": "2026-04-11T01:50:11.039Z",
+      "topicKey": "Real Numbers"
+    },
+    "elimination-method": {
+      "subject": "maths",
+      "chapter": "linear-equations",
+      "chapterName": "Pair of Linear Equations in Two Variables",
+      "conceptName": "Elimination Method",
+      "slug": "elimination-method",
+      "filePath": "/app/visuals/maths/linear-equations/elimination-method.html",
+      "sizeKB": 20.7,
+      "generatedAt": "2026-04-11T02:04:00.344Z",
+      "topicKey": "Pair of Linear Equations"
+    },
+    "cross-multiplication-method": {
+      "subject": "maths",
+      "chapter": "linear-equations",
+      "chapterName": "Pair of Linear Equations in Two Variables",
+      "conceptName": "Cross Multiplication Method",
+      "slug": "cross-multiplication-method",
+      "filePath": "/app/visuals/maths/linear-equations/cross-multiplication-method.html",
+      "sizeKB": 21,
+      "generatedAt": "2026-04-11T02:05:53.202Z",
+      "topicKey": "Pair of Linear Equations"
+    },
+    "similar-triangles-and-criteria": {
+      "subject": "maths",
+      "chapter": "triangles",
+      "chapterName": "Triangles",
+      "conceptName": "Similar Triangles and Criteria",
+      "slug": "similar-triangles-and-criteria",
+      "filePath": "/app/visuals/maths/triangles/similar-triangles-and-criteria.html",
+      "sizeKB": 19.5,
+      "generatedAt": "2026-04-11T02:22:24.228Z",
+      "topicKey": "Triangles"
+    },
+    "area-of-triangle-using-coordinates": {
+      "subject": "maths",
+      "chapter": "coordinate-geometry",
+      "chapterName": "Coordinate Geometry",
+      "conceptName": "Area of Triangle using Coordinates",
+      "slug": "area-of-triangle-using-coordinates",
+      "filePath": "/app/visuals/maths/coordinate-geometry/area-of-triangle-using-coordinates.html",
+      "sizeKB": 18.2,
+      "generatedAt": "2026-04-11T02:29:52.784Z",
+      "topicKey": "Coordinate Geometry"
+    },
+    "height-and-distance-problems": {
+      "subject": "maths",
+      "chapter": "trigonometry",
+      "chapterName": "Introduction to Trigonometry",
+      "conceptName": "Height and Distance Problems",
+      "slug": "height-and-distance-problems",
+      "filePath": "/app/visuals/maths/trigonometry/height-and-distance-problems.html",
+      "sizeKB": 20.1,
+      "generatedAt": "2026-04-11T02:38:53.592Z",
+      "topicKey": "Trigonometry"
+    },
+    "types-of-chemical-reactions": {
+      "subject": "science",
+      "chapter": "chemical-reactions",
+      "chapterName": "Chemical Reactions and Equations",
+      "conceptName": "Types of Chemical Reactions",
+      "slug": "types-of-chemical-reactions",
+      "filePath": "/app/visuals/science/chemical-reactions/types-of-chemical-reactions.html",
+      "sizeKB": 21.7,
+      "generatedAt": "2026-04-11T03:09:17.994Z",
+      "topicKey": "Chemical Reactions and Equations"
+    },
+    "oxidation-and-reduction": {
+      "subject": "science",
+      "chapter": "chemical-reactions",
+      "chapterName": "Chemical Reactions and Equations",
+      "conceptName": "Oxidation and Reduction",
+      "slug": "oxidation-and-reduction",
+      "filePath": "/app/visuals/science/chemical-reactions/oxidation-and-reduction.html",
+      "sizeKB": 20.4,
+      "generatedAt": "2026-04-11T03:13:18.025Z",
+      "topicKey": "Chemical Reactions and Equations"
+    },
+    "corrosion-and-rancidity": {
+      "subject": "science",
+      "chapter": "chemical-reactions",
+      "chapterName": "Chemical Reactions and Equations",
+      "conceptName": "Corrosion and Rancidity",
+      "slug": "corrosion-and-rancidity",
+      "filePath": "/app/visuals/science/chemical-reactions/corrosion-and-rancidity.html",
+      "sizeKB": 20.7,
+      "generatedAt": "2026-04-11T03:15:11.542Z",
+      "topicKey": "Chemical Reactions and Equations"
+    },
+    "common-salt-and-its-products": {
+      "subject": "science",
+      "chapter": "acids-bases-salts",
+      "chapterName": "Acids, Bases and Salts",
+      "conceptName": "Common Salt and its Products",
+      "slug": "common-salt-and-its-products",
+      "filePath": "/app/visuals/science/acids-bases-salts/common-salt-and-its-products.html",
+      "sizeKB": 20,
+      "generatedAt": "2026-04-11T03:20:43.584Z",
+      "topicKey": "Acids Bases and Salts"
+    },
+    "physical-properties-of-metals": {
+      "subject": "science",
+      "chapter": "metals-nonmetals",
+      "chapterName": "Metals and Non-Metals",
+      "conceptName": "Physical Properties of Metals",
+      "slug": "physical-properties-of-metals",
+      "filePath": "/app/visuals/science/metals-nonmetals/physical-properties-of-metals.html",
+      "sizeKB": 20.8,
+      "generatedAt": "2026-04-11T03:22:24.953Z",
+      "topicKey": "Metals and Non-Metals"
+    },
+    "ionic-bonding": {
+      "subject": "science",
+      "chapter": "metals-nonmetals",
+      "chapterName": "Metals and Non-Metals",
+      "conceptName": "Ionic Bonding",
+      "slug": "ionic-bonding",
+      "filePath": "/app/visuals/science/metals-nonmetals/ionic-bonding.html",
+      "sizeKB": 20.4,
+      "generatedAt": "2026-04-11T03:26:11.707Z",
+      "topicKey": "Metals and Non-Metals"
+    },
+    "homologous-series": {
+      "subject": "science",
+      "chapter": "carbon-compounds",
+      "chapterName": "Carbon and its Compounds",
+      "conceptName": "Homologous Series",
+      "slug": "homologous-series",
+      "filePath": "/app/visuals/science/carbon-compounds/homologous-series.html",
+      "sizeKB": 20.2,
+      "generatedAt": "2026-04-11T03:31:38.312Z",
+      "topicKey": "Carbon and its Compounds"
+    },
+    "photosynthesis": {
+      "subject": "science",
+      "chapter": "life-processes",
+      "chapterName": "Life Processes",
+      "conceptName": "Photosynthesis",
+      "slug": "photosynthesis",
+      "filePath": "/app/visuals/science/life-processes/photosynthesis.html",
+      "sizeKB": 20.9,
+      "generatedAt": "2026-04-11T03:39:20.640Z",
+      "topicKey": "Life Processes"
+    },
+    "human-heart-and-blood-circulation": {
+      "subject": "science",
+      "chapter": "life-processes",
+      "chapterName": "Life Processes",
+      "conceptName": "Human Heart and Blood Circulation",
+      "slug": "human-heart-and-blood-circulation",
+      "filePath": "/app/visuals/science/life-processes/human-heart-and-blood-circulation.html",
+      "sizeKB": 21.2,
+      "generatedAt": "2026-04-11T03:41:07.899Z",
+      "topicKey": "Life Processes"
+    },
+    "respiration-and-excretion": {
+      "subject": "science",
+      "chapter": "life-processes",
+      "chapterName": "Life Processes",
+      "conceptName": "Respiration and Excretion",
+      "slug": "respiration-and-excretion",
+      "filePath": "/app/visuals/science/life-processes/respiration-and-excretion.html",
+      "sizeKB": 20.8,
+      "generatedAt": "2026-04-11T03:43:02.668Z",
+      "topicKey": "Life Processes"
+    },
+    "nervous-system": {
+      "subject": "science",
+      "chapter": "control-coordination",
+      "chapterName": "Control and Coordination",
+      "conceptName": "Nervous System",
+      "slug": "nervous-system",
+      "filePath": "/app/visuals/science/control-coordination/nervous-system.html",
+      "sizeKB": 19.8,
+      "generatedAt": "2026-04-11T03:44:42.250Z",
+      "topicKey": "Control and Coordination"
+    },
+    "types-of-asexual-reproduction": {
+      "subject": "science",
+      "chapter": "reproduction",
+      "chapterName": "How do Organisms Reproduce?",
+      "conceptName": "Types of Asexual Reproduction",
+      "slug": "types-of-asexual-reproduction",
+      "filePath": "/app/visuals/science/reproduction/types-of-asexual-reproduction.html",
+      "sizeKB": 21.2,
+      "generatedAt": "2026-04-11T03:50:24.074Z",
+      "topicKey": "How do Organisms Reproduce"
+    },
+    "human-reproductive-system": {
+      "subject": "science",
+      "chapter": "reproduction",
+      "chapterName": "How do Organisms Reproduce?",
+      "conceptName": "Human Reproductive System",
+      "slug": "human-reproductive-system",
+      "filePath": "/app/visuals/science/reproduction/human-reproductive-system.html",
+      "sizeKB": 20.5,
+      "generatedAt": "2026-04-11T03:52:20.040Z",
+      "topicKey": "How do Organisms Reproduce"
+    },
+    "flower-structure-and-pollination": {
+      "subject": "science",
+      "chapter": "reproduction",
+      "chapterName": "How do Organisms Reproduce?",
+      "conceptName": "Flower Structure and Pollination",
+      "slug": "flower-structure-and-pollination",
+      "filePath": "/app/visuals/science/reproduction/flower-structure-and-pollination.html",
+      "sizeKB": 20,
+      "generatedAt": "2026-04-11T03:54:11.154Z",
+      "topicKey": "How do Organisms Reproduce"
+    },
+    "mendels-laws-of-inheritance": {
+      "subject": "science",
+      "chapter": "heredity-evolution",
+      "chapterName": "Heredity and Evolution",
+      "conceptName": "Mendels Laws of Inheritance",
+      "slug": "mendels-laws-of-inheritance",
+      "filePath": "/app/visuals/science/heredity-evolution/mendels-laws-of-inheritance.html",
+      "sizeKB": 20.7,
+      "generatedAt": "2026-04-11T03:55:58.758Z",
+      "topicKey": "Heredity and Evolution"
+    },
+    "sex-determination": {
+      "subject": "science",
+      "chapter": "heredity-evolution",
+      "chapterName": "Heredity and Evolution",
+      "conceptName": "Sex Determination",
+      "slug": "sex-determination",
+      "filePath": "/app/visuals/science/heredity-evolution/sex-determination.html",
+      "sizeKB": 21.1,
+      "generatedAt": "2026-04-11T03:57:47.264Z",
+      "topicKey": "Heredity and Evolution"
+    },
+    "evolution-and-speciation": {
+      "subject": "science",
+      "chapter": "heredity-evolution",
+      "chapterName": "Heredity and Evolution",
+      "conceptName": "Evolution and Speciation",
+      "slug": "evolution-and-speciation",
+      "filePath": "/app/visuals/science/heredity-evolution/evolution-and-speciation.html",
+      "sizeKB": 21.3,
+      "generatedAt": "2026-04-11T03:59:43.911Z",
+      "topicKey": "Heredity and Evolution"
+    },
+    "structure-of-human-eye": {
+      "subject": "science",
+      "chapter": "human-eye",
+      "chapterName": "The Human Eye and the Colourful World",
+      "conceptName": "Structure of Human Eye",
+      "slug": "structure-of-human-eye",
+      "filePath": "/app/visuals/science/human-eye/structure-of-human-eye.html",
+      "sizeKB": 20.1,
+      "generatedAt": "2026-04-11T04:11:51.524Z",
+      "topicKey": "Human Eye and Colourful World"
+    },
+    "defects-of-vision-and-correction": {
+      "subject": "science",
+      "chapter": "human-eye",
+      "chapterName": "The Human Eye and the Colourful World",
+      "conceptName": "Defects of Vision and Correction",
+      "slug": "defects-of-vision-and-correction",
+      "filePath": "/app/visuals/science/human-eye/defects-of-vision-and-correction.html",
+      "sizeKB": 19.7,
+      "generatedAt": "2026-04-11T04:13:44.242Z",
+      "topicKey": "Human Eye and Colourful World"
+    },
+    "magnetic-field-lines": {
+      "subject": "science",
+      "chapter": "magnetic-effects",
+      "chapterName": "Magnetic Effects of Electric Current",
+      "conceptName": "Magnetic Field Lines",
+      "slug": "magnetic-field-lines",
+      "filePath": "/app/visuals/science/magnetic-effects/magnetic-field-lines.html",
+      "sizeKB": 20.9,
+      "generatedAt": "2026-04-11T04:27:50.432Z",
+      "topicKey": "Magnetic Effects of Electric Current"
+    },
+    "flemings-left-hand-rule": {
+      "subject": "science",
+      "chapter": "magnetic-effects",
+      "chapterName": "Magnetic Effects of Electric Current",
+      "conceptName": "Flemings Left Hand Rule",
+      "slug": "flemings-left-hand-rule",
+      "filePath": "/app/visuals/science/magnetic-effects/flemings-left-hand-rule.html",
+      "sizeKB": 21.1,
+      "generatedAt": "2026-04-11T04:31:42.586Z",
+      "topicKey": "Magnetic Effects of Electric Current"
+    },
+    "food-chain-and-food-web": {
+      "subject": "science",
+      "chapter": "environment",
+      "chapterName": "Our Environment",
+      "conceptName": "Food Chain and Food Web",
+      "slug": "food-chain-and-food-web",
+      "filePath": "/app/visuals/science/environment/food-chain-and-food-web.html",
+      "sizeKB": 20.9,
+      "generatedAt": "2026-04-11T04:35:13.764Z",
+      "topicKey": "Our Environment"
+    },
+    "ozone-layer-and-biodegradability": {
+      "subject": "science",
+      "chapter": "environment",
+      "chapterName": "Our Environment",
+      "conceptName": "Ozone Layer and Biodegradability",
+      "slug": "ozone-layer-and-biodegradability",
+      "filePath": "/app/visuals/science/environment/ozone-layer-and-biodegradability.html",
+      "sizeKB": 20.5,
+      "generatedAt": "2026-04-11T04:39:06.695Z",
+      "topicKey": "Our Environment"
+    },
+    "fundamental-theorem-of-arithmetic": {
+      "subject": "maths",
+      "chapter": "real-numbers",
+      "chapterName": "Real Numbers",
+      "conceptName": "Fundamental Theorem of Arithmetic",
+      "slug": "fundamental-theorem-of-arithmetic",
+      "filePath": "/app/visuals/maths/real-numbers/fundamental-theorem-of-arithmetic.html",
+      "sizeKB": 20.3,
+      "generatedAt": "2026-04-11T04:57:57.722Z",
+      "topicKey": "Real Numbers"
+    },
+    "basic-proportionality-theorem": {
+      "subject": "maths",
+      "chapter": "triangles",
+      "chapterName": "Triangles",
+      "conceptName": "Basic Proportionality Theorem",
+      "slug": "basic-proportionality-theorem",
+      "filePath": "/app/visuals/maths/triangles/basic-proportionality-theorem.html",
+      "sizeKB": 17.5,
+      "generatedAt": "2026-04-11T05:02:06.066Z",
+      "topicKey": "Triangles"
+    },
+    "trigonometric-ratios": {
+      "subject": "maths",
+      "chapter": "trigonometry",
+      "chapterName": "Introduction to Trigonometry",
+      "conceptName": "Trigonometric Ratios",
+      "slug": "trigonometric-ratios",
+      "filePath": "/app/visuals/maths/trigonometry/trigonometric-ratios.html",
+      "sizeKB": 18.5,
+      "generatedAt": "2026-04-11T05:08:49.968Z",
+      "topicKey": "Trigonometry"
+    },
+    "balancing-chemical-equations": {
+      "subject": "science",
+      "chapter": "chemical-reactions",
+      "chapterName": "Chemical Reactions and Equations",
+      "conceptName": "Balancing Chemical Equations",
+      "slug": "balancing-chemical-equations",
+      "filePath": "/app/visuals/science/chemical-reactions/balancing-chemical-equations.html",
+      "sizeKB": 24.1,
+      "generatedAt": "2026-04-11T05:19:28.516Z",
+      "topicKey": "Chemical Reactions and Equations"
+    },
+    "graphical-method": {
+      "subject": "maths",
+      "chapter": "linear-equations",
+      "chapterName": "Pair of Linear Equations in Two Variables",
+      "conceptName": "Graphical Method",
+      "slug": "graphical-method",
+      "filePath": "/app/visuals/maths/linear-equations/graphical-method.html",
+      "sizeKB": 19.8,
+      "generatedAt": "2026-04-11T05:23:42.426Z",
+      "topicKey": "Pair of Linear Equations"
+    },
+    "distance-formula": {
+      "subject": "maths",
+      "chapter": "coordinate-geometry",
+      "chapterName": "Coordinate Geometry",
+      "conceptName": "Distance Formula",
+      "slug": "distance-formula",
+      "filePath": "/app/visuals/maths/coordinate-geometry/distance-formula.html",
+      "sizeKB": 21.6,
+      "generatedAt": "2026-04-11T05:25:50.451Z",
+      "topicKey": "Coordinate Geometry"
+    },
+    "section-formula": {
+      "subject": "maths",
+      "chapter": "coordinate-geometry",
+      "chapterName": "Coordinate Geometry",
+      "conceptName": "Section Formula",
+      "slug": "section-formula",
+      "filePath": "/app/visuals/maths/coordinate-geometry/section-formula.html",
+      "sizeKB": 23.5,
+      "generatedAt": "2026-04-11T05:28:11.458Z",
+      "topicKey": "Coordinate Geometry"
+    },
+    "zeroes-of-a-polynomial": {
+      "subject": "maths",
+      "chapter": "polynomials",
+      "chapterName": "Polynomials",
+      "conceptName": "Zeroes of a Polynomial",
+      "slug": "zeroes-of-a-polynomial",
+      "filePath": "/app/visuals/maths/polynomials/zeroes-of-a-polynomial.html",
+      "sizeKB": 21,
+      "generatedAt": "2026-04-11T05:32:12.345Z",
+      "topicKey": "Polynomials"
+    },
+    "ap-definition-and-common-difference": {
+      "subject": "maths",
+      "chapter": "arithmetic-progression",
+      "chapterName": "Arithmetic Progressions",
+      "conceptName": "AP Definition and Common Difference",
+      "slug": "ap-definition-and-common-difference",
+      "filePath": "/app/visuals/maths/arithmetic-progression/ap-definition-and-common-difference.html",
+      "sizeKB": 20.6,
+      "generatedAt": "2026-04-11T05:44:22.309Z",
+      "topicKey": "Arithmetic Progression"
+    },
+    "combination-of-solids": {
+      "subject": "maths",
+      "chapter": "surface-areas-volumes",
+      "chapterName": "Surface Areas and Volumes",
+      "conceptName": "Combination of Solids",
+      "slug": "combination-of-solids",
+      "filePath": "/app/visuals/maths/surface-areas-volumes/combination-of-solids.html",
+      "sizeKB": 21.2,
+      "generatedAt": "2026-04-11T06:02:59.498Z",
+      "topicKey": "Surface Areas and Volumes"
+    },
+    "sector-and-segment": {
+      "subject": "maths",
+      "chapter": "areas-circles",
+      "chapterName": "Areas Related to Circles",
+      "conceptName": "Sector and Segment",
+      "slug": "sector-and-segment",
+      "filePath": "/app/visuals/maths/areas-circles/sector-and-segment.html",
+      "sizeKB": 22,
+      "generatedAt": "2026-04-11T06:05:51.949Z",
+      "topicKey": "Areas Related to Circles"
+    },
+    "coordinate-plane-plotter": {
+      "subject": "maths",
+      "chapter": "coordinate-geometry",
+      "chapterName": "Coordinate Geometry",
+      "conceptName": "Coordinate Plane Plotter",
+      "slug": "coordinate-plane-plotter",
+      "filePath": "/app/visuals/maths/coordinate-geometry/coordinate-plane-plotter.html",
+      "sizeKB": 21.3,
+      "generatedAt": "2026-04-11T06:14:54.940Z",
+      "topicKey": "Coordinate Geometry"
+    },
+    "ohms-law": {
+      "subject": "science",
+      "chapter": "electricity",
+      "chapterName": "Electricity",
+      "conceptName": "Ohms Law",
+      "slug": "ohms-law",
+      "filePath": "/app/visuals/science/electricity/ohms-law.html",
+      "sizeKB": 22.1,
+      "generatedAt": "2026-04-11T06:21:48.663Z",
+      "topicKey": "Electricity"
+    },
+    "mean-of-grouped-data": {
+      "subject": "maths",
+      "chapter": "statistics",
+      "chapterName": "Statistics",
+      "conceptName": "Mean of Grouped Data",
+      "slug": "mean-of-grouped-data",
+      "filePath": "/app/visuals/maths/statistics/mean-of-grouped-data.html",
+      "sizeKB": 22.5,
+      "generatedAt": "2026-04-11T06:45:06.709Z",
+      "topicKey": "Statistics"
+    },
+    "tangent-to-a-circle": {
+      "subject": "maths",
+      "chapter": "circles",
+      "chapterName": "Circles",
+      "conceptName": "Tangent to a Circle",
+      "slug": "tangent-to-a-circle",
+      "filePath": "/app/visuals/maths/circles/tangent-to-a-circle.html",
+      "sizeKB": 18.7,
+      "generatedAt": "2026-04-11T06:50:20.009Z",
+      "topicKey": "Circles"
+    },
+    "classical-probability": {
+      "subject": "maths",
+      "chapter": "probability",
+      "chapterName": "Probability",
+      "conceptName": "Classical Probability",
+      "slug": "classical-probability",
+      "filePath": "/app/visuals/maths/probability/classical-probability.html",
+      "sizeKB": 23.8,
+      "generatedAt": "2026-04-11T07:06:42.356Z",
+      "topicKey": "Probability"
+    },
+    "relationship-between-zeroes-and-coefficients": {
+      "subject": "maths",
+      "chapter": "polynomials",
+      "chapterName": "Polynomials",
+      "conceptName": "Relationship between Zeroes and Coefficients",
+      "slug": "relationship-between-zeroes-and-coefficients",
+      "filePath": "/app/visuals/maths/polynomials/relationship-between-zeroes-and-coefficients.html",
+      "sizeKB": 23.6,
+      "generatedAt": "2026-04-11T07:29:19.676Z",
+      "topicKey": "Polynomials"
+    },
+    "series-and-parallel-circuits": {
+      "subject": "science",
+      "chapter": "electricity",
+      "chapterName": "Electricity",
+      "conceptName": "Series and Parallel Circuits",
+      "slug": "series-and-parallel-circuits",
+      "filePath": "/app/visuals/science/electricity/series-and-parallel-circuits.html",
+      "sizeKB": 23.8,
+      "generatedAt": "2026-04-11T07:36:47.071Z",
+      "topicKey": "Electricity"
+    },
+    "hcf-and-lcm-using-prime-factorisation": {
+      "subject": "maths",
+      "chapter": "real-numbers",
+      "chapterName": "Real Numbers",
+      "conceptName": "HCF and LCM using Prime Factorisation",
+      "slug": "hcf-and-lcm-using-prime-factorisation",
+      "filePath": "/app/visuals/maths/real-numbers/hcf-and-lcm-using-prime-factorisation.html",
+      "sizeKB": 20.7,
+      "generatedAt": "2026-04-11T07:46:50.048Z",
+      "topicKey": "Real Numbers"
+    },
+    "pythagoras-theorem-visual-proof": {
+      "subject": "maths",
+      "chapter": "triangles",
+      "chapterName": "Triangles",
+      "conceptName": "Pythagoras Theorem Visual Proof",
+      "slug": "pythagoras-theorem-visual-proof",
+      "filePath": "/app/visuals/maths/triangles/pythagoras-theorem-visual-proof.html",
+      "sizeKB": 18.6,
+      "generatedAt": "2026-04-11T07:50:21.790Z",
+      "topicKey": "Triangles"
+    },
+    "nth-term-formula": {
+      "subject": "maths",
+      "chapter": "arithmetic-progression",
+      "chapterName": "Arithmetic Progressions",
+      "conceptName": "nth Term Formula",
+      "slug": "nth-term-formula",
+      "filePath": "/app/visuals/maths/arithmetic-progression/nth-term-formula.html",
+      "sizeKB": 21.9,
+      "generatedAt": "2026-04-11T07:54:47.980Z",
+      "topicKey": "Arithmetic Progression"
+    },
+    "sum-of-n-terms": {
+      "subject": "maths",
+      "chapter": "arithmetic-progression",
+      "chapterName": "Arithmetic Progressions",
+      "conceptName": "Sum of n Terms",
+      "slug": "sum-of-n-terms",
+      "filePath": "/app/visuals/maths/arithmetic-progression/sum-of-n-terms.html",
+      "sizeKB": 23.1,
+      "generatedAt": "2026-04-11T07:57:32.644Z",
+      "topicKey": "Arithmetic Progression"
+    },
+    "number-of-tangents-from-external-point": {
+      "subject": "maths",
+      "chapter": "circles",
+      "chapterName": "Circles",
+      "conceptName": "Number of Tangents from External Point",
+      "slug": "number-of-tangents-from-external-point",
+      "filePath": "/app/visuals/maths/circles/number-of-tangents-from-external-point.html",
+      "sizeKB": 24.7,
+      "generatedAt": "2026-04-11T08:14:22.171Z",
+      "topicKey": "Circles"
+    },
+    "conversion-of-solids": {
+      "subject": "maths",
+      "chapter": "surface-areas-volumes",
+      "chapterName": "Surface Areas and Volumes",
+      "conceptName": "Conversion of Solids",
+      "slug": "conversion-of-solids",
+      "filePath": "/app/visuals/maths/surface-areas-volumes/conversion-of-solids.html",
+      "sizeKB": 20.5,
+      "generatedAt": "2026-04-11T08:20:59.245Z",
+      "topicKey": "Surface Areas and Volumes"
+    },
+    "substitution-method": {
+      "subject": "maths",
+      "chapter": "linear-equations",
+      "chapterName": "Pair of Linear Equations in Two Variables",
+      "conceptName": "Substitution Method",
+      "slug": "substitution-method",
+      "filePath": "/app/visuals/maths/linear-equations/substitution-method.html",
+      "sizeKB": 23.1,
+      "generatedAt": "2026-04-11T08:27:41.011Z",
+      "topicKey": "Pair of Linear Equations"
+    },
+    "ap-number-line-visualization": {
+      "subject": "maths",
+      "chapter": "arithmetic-progression",
+      "chapterName": "Arithmetic Progressions",
+      "conceptName": "AP Number Line Visualization",
+      "slug": "ap-number-line-visualization",
+      "filePath": "/app/visuals/maths/arithmetic-progression/ap-number-line-visualization.html",
+      "sizeKB": 21,
+      "generatedAt": "2026-04-11T08:32:47.811Z",
+      "topicKey": "Arithmetic Progression"
+    },
+    "trigonometric-ratios-of-standard-angles": {
+      "subject": "maths",
+      "chapter": "trigonometry",
+      "chapterName": "Introduction to Trigonometry",
+      "conceptName": "Trigonometric Ratios of Standard Angles",
+      "slug": "trigonometric-ratios-of-standard-angles",
+      "filePath": "/app/visuals/maths/trigonometry/trigonometric-ratios-of-standard-angles.html",
+      "sizeKB": 23.1,
+      "generatedAt": "2026-04-11T08:37:33.298Z",
+      "topicKey": "Trigonometry"
+    },
+    "median-of-grouped-data": {
+      "subject": "maths",
+      "chapter": "statistics",
+      "chapterName": "Statistics",
+      "conceptName": "Median of Grouped Data",
+      "slug": "median-of-grouped-data",
+      "filePath": "/app/visuals/maths/statistics/median-of-grouped-data.html",
+      "sizeKB": 23.7,
+      "generatedAt": "2026-04-11T08:39:24.471Z",
+      "topicKey": "Statistics"
+    },
+    "complementary-events": {
+      "subject": "maths",
+      "chapter": "probability",
+      "chapterName": "Probability",
+      "conceptName": "Complementary Events",
+      "slug": "complementary-events",
+      "filePath": "/app/visuals/maths/probability/complementary-events.html",
+      "sizeKB": 22.1,
+      "generatedAt": "2026-04-11T08:41:20.985Z",
+      "topicKey": "Probability"
+    },
+    "areas-of-similar-triangles": {
+      "subject": "maths",
+      "chapter": "triangles",
+      "chapterName": "Triangles",
+      "conceptName": "Areas of Similar Triangles",
+      "slug": "areas-of-similar-triangles",
+      "filePath": "/app/visuals/maths/triangles/areas-of-similar-triangles.html",
+      "sizeKB": 20.7,
+      "generatedAt": "2026-04-11T08:53:30.595Z",
+      "topicKey": "Triangles"
+    },
+    "area-of-sector-formula": {
+      "subject": "maths",
+      "chapter": "areas-circles",
+      "chapterName": "Areas Related to Circles",
+      "conceptName": "Area of Sector Formula",
+      "slug": "area-of-sector-formula",
+      "filePath": "/app/visuals/maths/areas-circles/area-of-sector-formula.html",
+      "sizeKB": 19.9,
+      "generatedAt": "2026-04-11T08:58:31.210Z",
+      "topicKey": "Areas Related to Circles"
+    },
+    "frustum-of-a-cone": {
+      "subject": "maths",
+      "chapter": "surface-areas-volumes",
+      "chapterName": "Surface Areas and Volumes",
+      "conceptName": "Frustum of a Cone",
+      "slug": "frustum-of-a-cone",
+      "filePath": "/app/visuals/maths/surface-areas-volumes/frustum-of-a-cone.html",
+      "sizeKB": 22.9,
+      "generatedAt": "2026-04-11T09:00:39.638Z",
+      "topicKey": "Surface Areas and Volumes"
+    },
+    "mode-of-grouped-data": {
+      "subject": "maths",
+      "chapter": "statistics",
+      "chapterName": "Statistics",
+      "conceptName": "Mode of Grouped Data",
+      "slug": "mode-of-grouped-data",
+      "filePath": "/app/visuals/maths/statistics/mode-of-grouped-data.html",
+      "sizeKB": 19.5,
+      "generatedAt": "2026-04-11T09:10:24.587Z",
+      "topicKey": "Statistics"
+    },
+    "reactivity-series": {
+      "subject": "science",
+      "chapter": "metals-nonmetals",
+      "chapterName": "Metals and Non-Metals",
+      "conceptName": "Reactivity Series",
+      "slug": "reactivity-series",
+      "filePath": "/app/visuals/science/metals-nonmetals/reactivity-series.html",
+      "sizeKB": 20.7,
+      "generatedAt": "2026-04-11T09:14:03.679Z",
+      "topicKey": "Metals and Non-Metals"
+    },
+    "consistency-of-equations": {
+      "subject": "maths",
+      "chapter": "linear-equations",
+      "chapterName": "Pair of Linear Equations in Two Variables",
+      "conceptName": "Consistency of Equations",
+      "slug": "consistency-of-equations",
+      "filePath": "/app/visuals/maths/linear-equations/consistency-of-equations.html",
+      "sizeKB": 22.2,
+      "generatedAt": "2026-04-11T09:29:26.604Z",
+      "topicKey": "Pair of Linear Equations"
+    },
+    "standard-form-and-roots": {
+      "subject": "maths",
+      "chapter": "quadratic-equations",
+      "chapterName": "Quadratic Equations",
+      "conceptName": "Standard Form and Roots",
+      "slug": "standard-form-and-roots",
+      "filePath": "/app/visuals/maths/quadratic-equations/standard-form-and-roots.html",
+      "sizeKB": 20.6,
+      "generatedAt": "2026-04-11T09:41:00.939Z",
+      "topicKey": "Quadratic Equations"
+    },
+    "ph-scale": {
+      "subject": "science",
+      "chapter": "acids-bases-salts",
+      "chapterName": "Acids, Bases and Salts",
+      "conceptName": "pH Scale",
+      "slug": "ph-scale",
+      "filePath": "/app/visuals/science/acids-bases-salts/ph-scale.html",
+      "sizeKB": 22.6,
+      "generatedAt": "2026-04-11T09:44:46.735Z",
+      "topicKey": "Acids Bases and Salts"
+    },
+    "nutrition-in-humans": {
+      "subject": "science",
+      "chapter": "life-processes",
+      "chapterName": "Life Processes",
+      "conceptName": "Nutrition in Humans",
+      "slug": "nutrition-in-humans",
+      "filePath": "/app/visuals/science/life-processes/nutrition-in-humans.html",
+      "sizeKB": 22.3,
+      "generatedAt": "2026-04-11T09:53:10.023Z",
+      "topicKey": "Life Processes"
+    },
+    "trigonometric-identities": {
+      "subject": "maths",
+      "chapter": "trigonometry",
+      "chapterName": "Introduction to Trigonometry",
+      "conceptName": "Trigonometric Identities",
+      "slug": "trigonometric-identities",
+      "filePath": "/app/visuals/maths/trigonometry/trigonometric-identities.html",
+      "sizeKB": 20.5,
+      "generatedAt": "2026-04-11T10:06:40.392Z",
+      "topicKey": "Trigonometry"
+    },
+    "dice-and-cards-sample-space": {
+      "subject": "maths",
+      "chapter": "probability",
+      "chapterName": "Probability",
+      "conceptName": "Dice and Cards Sample Space",
+      "slug": "dice-and-cards-sample-space",
+      "filePath": "/app/visuals/maths/probability/dice-and-cards-sample-space.html",
+      "sizeKB": 23.3,
+      "generatedAt": "2026-04-11T10:14:00.973Z",
+      "topicKey": "Probability"
+    },
+    "graphical-meaning-of-zeroes": {
+      "subject": "maths",
+      "chapter": "polynomials",
+      "chapterName": "Polynomials",
+      "conceptName": "Graphical Meaning of Zeroes",
+      "slug": "graphical-meaning-of-zeroes",
+      "filePath": "/app/visuals/maths/polynomials/graphical-meaning-of-zeroes.html",
+      "sizeKB": 21.9,
+      "generatedAt": "2026-04-11T10:31:53.528Z",
+      "topicKey": "Polynomials"
+    },
+    "combined-figures-area": {
+      "subject": "maths",
+      "chapter": "areas-circles",
+      "chapterName": "Areas Related to Circles",
+      "conceptName": "Combined Figures Area",
+      "slug": "combined-figures-area",
+      "filePath": "/app/visuals/maths/areas-circles/combined-figures-area.html",
+      "sizeKB": 20.7,
+      "generatedAt": "2026-04-11T11:30:22.395Z",
+      "topicKey": "Areas Related to Circles"
+    },
+    "factorisation-method": {
+      "subject": "maths",
+      "chapter": "quadratic-equations",
+      "chapterName": "Quadratic Equations",
+      "conceptName": "Factorisation Method",
+      "slug": "factorisation-method",
+      "filePath": "/app/visuals/maths/quadratic-equations/factorisation-method.html",
+      "sizeKB": 22.6,
+      "generatedAt": "2026-04-11T11:40:20.979Z",
+      "topicKey": "Quadratic Equations"
+    },
+    "decimal-expansions": {
+      "subject": "maths",
+      "chapter": "real-numbers",
+      "chapterName": "Real Numbers",
+      "conceptName": "Decimal Expansions",
+      "slug": "decimal-expansions",
+      "filePath": "/app/visuals/maths/real-numbers/decimal-expansions.html",
+      "sizeKB": 19.4,
+      "generatedAt": "2026-04-11T11:43:42.345Z",
+      "topicKey": "Real Numbers"
+    },
+    "division-algorithm-for-polynomials": {
+      "subject": "maths",
+      "chapter": "polynomials",
+      "chapterName": "Polynomials",
+      "conceptName": "Division Algorithm for Polynomials",
+      "slug": "division-algorithm-for-polynomials",
+      "filePath": "/app/visuals/maths/polynomials/division-algorithm-for-polynomials.html",
+      "sizeKB": 21.6,
+      "generatedAt": "2026-04-11T11:49:18.851Z",
+      "topicKey": "Polynomials"
+    },
+    "tangent-properties": {
+      "subject": "maths",
+      "chapter": "circles",
+      "chapterName": "Circles",
+      "conceptName": "Tangent Properties",
+      "slug": "tangent-properties",
+      "filePath": "/app/visuals/maths/circles/tangent-properties.html",
+      "sizeKB": 23.3,
+      "generatedAt": "2026-04-11T12:11:13.083Z",
+      "topicKey": "Circles"
+    },
+    "nature-of-roots-using-discriminant": {
+      "subject": "maths",
+      "chapter": "quadratic-equations",
+      "chapterName": "Quadratic Equations",
+      "conceptName": "Nature of Roots using Discriminant",
+      "slug": "nature-of-roots-using-discriminant",
+      "filePath": "/app/visuals/maths/quadratic-equations/nature-of-roots-using-discriminant.html",
+      "sizeKB": 21.7,
+      "generatedAt": "2026-04-11T12:13:54.368Z",
+      "topicKey": "Quadratic Equations"
+    },
+    "ogive-curve": {
+      "subject": "maths",
+      "chapter": "statistics",
+      "chapterName": "statistics",
+      "conceptName": "ogive-curve",
+      "slug": "ogive-curve",
+      "filePath": "/app/visuals/maths/statistics/ogive-curve.html",
+      "sizeKB": 23.1,
+      "generatedAt": "2026-04-11T14:47:20.454Z",
+      "topicKey": "Statistics"
+    },
+    "acid-base-reactions": {
+      "subject": "science",
+      "chapter": "acids-bases-salts",
+      "chapterName": "acids-bases-salts",
+      "conceptName": "acid-base-reactions",
+      "slug": "acid-base-reactions",
+      "filePath": "/app/visuals/science/acids-bases-salts/acid-base-reactions.html",
+      "sizeKB": 20.1,
+      "generatedAt": "2026-04-11T14:47:20.464Z",
+      "topicKey": "Acids Bases and Salts"
+    },
+    "carbon-chain-structures": {
+      "subject": "science",
+      "chapter": "carbon-compounds",
+      "chapterName": "carbon-compounds",
+      "conceptName": "carbon-chain-structures",
+      "slug": "carbon-chain-structures",
+      "filePath": "/app/visuals/science/carbon-compounds/carbon-chain-structures.html",
+      "sizeKB": 19.8,
+      "generatedAt": "2026-04-11T14:47:20.465Z",
+      "topicKey": "Carbon and its Compounds"
+    },
+    "covalent-bonding-in-carbon": {
+      "subject": "science",
+      "chapter": "carbon-compounds",
+      "chapterName": "carbon-compounds",
+      "conceptName": "covalent-bonding-in-carbon",
+      "slug": "covalent-bonding-in-carbon",
+      "filePath": "/app/visuals/science/carbon-compounds/covalent-bonding-in-carbon.html",
+      "sizeKB": 15.8,
+      "generatedAt": "2026-04-11T14:47:20.465Z",
+      "topicKey": "Carbon and its Compounds"
+    },
+    "functional-groups": {
+      "subject": "science",
+      "chapter": "carbon-compounds",
+      "chapterName": "carbon-compounds",
+      "conceptName": "functional-groups",
+      "slug": "functional-groups",
+      "filePath": "/app/visuals/science/carbon-compounds/functional-groups.html",
+      "sizeKB": 19.9,
+      "generatedAt": "2026-04-11T14:47:20.465Z",
+      "topicKey": "Carbon and its Compounds"
+    },
+    "plant-hormones-and-tropisms": {
+      "subject": "science",
+      "chapter": "control-coordination",
+      "chapterName": "control-coordination",
+      "conceptName": "plant-hormones-and-tropisms",
+      "slug": "plant-hormones-and-tropisms",
+      "filePath": "/app/visuals/science/control-coordination/plant-hormones-and-tropisms.html",
+      "sizeKB": 21.1,
+      "generatedAt": "2026-04-11T14:47:20.466Z",
+      "topicKey": "Control and Coordination"
+    },
+    "reflex-arc": {
+      "subject": "science",
+      "chapter": "control-coordination",
+      "chapterName": "control-coordination",
+      "conceptName": "reflex-arc",
+      "slug": "reflex-arc",
+      "filePath": "/app/visuals/science/control-coordination/reflex-arc.html",
+      "sizeKB": 21.3,
+      "generatedAt": "2026-04-11T14:47:20.466Z",
+      "topicKey": "Control and Coordination"
+    },
+    "circuit-diagram-builder": {
+      "subject": "science",
+      "chapter": "electricity",
+      "chapterName": "electricity",
+      "conceptName": "circuit-diagram-builder",
+      "slug": "circuit-diagram-builder",
+      "filePath": "/app/visuals/science/electricity/circuit-diagram-builder.html",
+      "sizeKB": 17.4,
+      "generatedAt": "2026-04-11T14:47:20.467Z",
+      "topicKey": "Electricity"
+    },
+    "electric-power-and-energy": {
+      "subject": "science",
+      "chapter": "electricity",
+      "chapterName": "electricity",
+      "conceptName": "electric-power-and-energy",
+      "slug": "electric-power-and-energy",
+      "filePath": "/app/visuals/science/electricity/electric-power-and-energy.html",
+      "sizeKB": 17.8,
+      "generatedAt": "2026-04-11T14:47:20.467Z",
+      "topicKey": "Electricity"
+    },
+    "ecosystem-and-energy-flow": {
+      "subject": "science",
+      "chapter": "environment",
+      "chapterName": "environment",
+      "conceptName": "ecosystem-and-energy-flow",
+      "slug": "ecosystem-and-energy-flow",
+      "filePath": "/app/visuals/science/environment/ecosystem-and-energy-flow.html",
+      "sizeKB": 18.5,
+      "generatedAt": "2026-04-11T14:47:20.468Z",
+      "topicKey": "Our Environment"
+    },
+    "dispersion-of-light-and-rainbow": {
+      "subject": "science",
+      "chapter": "human-eye",
+      "chapterName": "human-eye",
+      "conceptName": "dispersion-of-light-and-rainbow",
+      "slug": "dispersion-of-light-and-rainbow",
+      "filePath": "/app/visuals/science/human-eye/dispersion-of-light-and-rainbow.html",
+      "sizeKB": 18.1,
+      "generatedAt": "2026-04-11T14:47:20.469Z",
+      "topicKey": "Human Eye and Colourful World"
+    },
+    "lens-formula-and-ray-diagrams": {
+      "subject": "science",
+      "chapter": "light",
+      "chapterName": "light",
+      "conceptName": "lens-formula-and-ray-diagrams",
+      "slug": "lens-formula-and-ray-diagrams",
+      "filePath": "/app/visuals/science/light/lens-formula-and-ray-diagrams.html",
+      "sizeKB": 11.4,
+      "generatedAt": "2026-04-11T14:47:20.470Z",
+      "topicKey": "Light Reflection and Refraction"
+    },
+    "mirror-formula-and-magnification": {
+      "subject": "science",
+      "chapter": "light",
+      "chapterName": "light",
+      "conceptName": "mirror-formula-and-magnification",
+      "slug": "mirror-formula-and-magnification",
+      "filePath": "/app/visuals/science/light/mirror-formula-and-magnification.html",
+      "sizeKB": 14.9,
+      "generatedAt": "2026-04-11T14:47:20.471Z",
+      "topicKey": "Light Reflection and Refraction"
+    },
+    "reflection-of-light": {
+      "subject": "science",
+      "chapter": "light",
+      "chapterName": "light",
+      "conceptName": "reflection-of-light",
+      "slug": "reflection-of-light",
+      "filePath": "/app/visuals/science/light/reflection-of-light.html",
+      "sizeKB": 22.9,
+      "generatedAt": "2026-04-11T14:47:20.471Z",
+      "topicKey": "Light Reflection and Refraction"
+    },
+    "refraction-of-light": {
+      "subject": "science",
+      "chapter": "light",
+      "chapterName": "light",
+      "conceptName": "refraction-of-light",
+      "slug": "refraction-of-light",
+      "filePath": "/app/visuals/science/light/refraction-of-light.html",
+      "sizeKB": 13.5,
+      "generatedAt": "2026-04-11T14:47:20.471Z",
+      "topicKey": "Light Reflection and Refraction"
+    },
+    "electric-motor-and-generator": {
+      "subject": "science",
+      "chapter": "magnetic-effects",
+      "chapterName": "magnetic-effects",
+      "conceptName": "electric-motor-and-generator",
+      "slug": "electric-motor-and-generator",
+      "filePath": "/app/visuals/science/magnetic-effects/electric-motor-and-generator.html",
+      "sizeKB": 19.9,
+      "generatedAt": "2026-04-11T14:47:20.472Z",
+      "topicKey": "Magnetic Effects of Electric Current"
+    },
+    "electromagnet-and-solenoid": {
+      "subject": "science",
+      "chapter": "magnetic-effects",
+      "chapterName": "magnetic-effects",
+      "conceptName": "electromagnet-and-solenoid",
+      "slug": "electromagnet-and-solenoid",
+      "filePath": "/app/visuals/science/magnetic-effects/electromagnet-and-solenoid.html",
+      "sizeKB": 18.2,
+      "generatedAt": "2026-04-11T14:47:20.472Z",
+      "topicKey": "Magnetic Effects of Electric Current"
+    },
+    "extraction-of-metals": {
+      "subject": "science",
+      "chapter": "metals-nonmetals",
+      "chapterName": "metals-nonmetals",
+      "conceptName": "extraction-of-metals",
+      "slug": "extraction-of-metals",
+      "filePath": "/app/visuals/science/metals-nonmetals/extraction-of-metals.html",
+      "sizeKB": 16.9,
+      "generatedAt": "2026-04-11T14:47:20.473Z",
+      "topicKey": "Metals and Non-Metals"
+    },
+    "pythagoras-theorem": {
+      "subject": "maths",
+      "chapter": "triangles",
+      "conceptName": "Pythagoras Theorem",
+      "slug": "pythagoras-theorem",
+      "filePath": "/app/visuals/maths/triangles/pythagoras-theorem.html",
+      "sizeBytes": 11995,
+      "generatedAt": "2026-04-14T10:03:30.606Z",
+      "topic": "Triangles",
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "aiGenerated": true
+    }
+  },
+  "topicKeys": {
+    "Real Numbers": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "Polynomials": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "Pair of Linear Equations": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "Quadratic Equations": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "Arithmetic Progression": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "Triangles": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "Coordinate Geometry": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "Trigonometry": [
+      "height-and-distance-problems",
+      "trigonometric-ratios",
+      "trigonometric-ratios-of-standard-angles",
+      "trigonometric-identities"
+    ],
+    "Circles": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "Areas Related to Circles": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "Surface Areas and Volumes": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "Statistics": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "Probability": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "Chemical Reactions and Equations": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "Acids Bases and Salts": [
+      "common-salt-and-its-products",
+      "ph-scale",
+      "acid-base-reactions"
+    ],
+    "Metals and Non-Metals": [
+      "physical-properties-of-metals",
+      "ionic-bonding",
+      "reactivity-series",
+      "extraction-of-metals"
+    ],
+    "Carbon and its Compounds": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "Life Processes": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "Control and Coordination": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "How do Organisms Reproduce": [
+      "types-of-asexual-reproduction",
+      "human-reproductive-system",
+      "flower-structure-and-pollination"
+    ],
+    "Heredity and Evolution": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "Light Reflection and Refraction": [
+      "lens-formula-and-ray-diagrams",
+      "mirror-formula-and-magnification",
+      "reflection-of-light",
+      "refraction-of-light"
+    ],
+    "Human Eye and Colourful World": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "Electricity": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "Magnetic Effects of Electric Current": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "Our Environment": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ]
+  },
+  "questionMappings": {
+    "ARC-E01": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E02": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E03": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E04": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E05": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E06": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E07": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E08": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E09": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E10": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E11": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E12": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E13": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E14": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E15": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E16": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E17": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E18": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E19": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-E20": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M01": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M02": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M03": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M04": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M05": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M06": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M07": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M08": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M09": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M10": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M11": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M12": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M13": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M14": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M15": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M16": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M17": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M18": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M19": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-M20": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H01": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H02": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H03": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H04": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H05": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H06": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H07": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H08": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H09": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H10": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H11": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H12": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H13": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H14": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "ARC-H15": [
+      "sector-and-segment",
+      "area-of-sector-formula",
+      "combined-figures-area"
+    ],
+    "AP-E01": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E02": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E03": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E04": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E05": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E06": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E07": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E08": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E09": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E10": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E11": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E12": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E13": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E14": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E15": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E16": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E17": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E18": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E19": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-E20": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M01": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M02": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M03": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M04": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M05": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M06": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M07": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M08": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M09": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M10": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M11": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M12": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M13": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M14": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M15": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M16": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M17": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M18": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M19": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-M20": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H01": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H02": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H03": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H04": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H05": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H06": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H07": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H08": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H09": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H10": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H11": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H12": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H13": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H14": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-H15": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "AP-AR05": [
+      "ap-definition-and-common-difference",
+      "nth-term-formula",
+      "sum-of-n-terms",
+      "ap-number-line-visualization"
+    ],
+    "CIR-E01": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E02": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E03": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E04": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E05": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E06": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E07": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E08": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E09": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E10": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E11": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E12": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E13": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E14": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E15": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E16": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E17": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E18": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E19": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-E20": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M01": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M02": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M03": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M04": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M05": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M06": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M07": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M08": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M09": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M10": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M11": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M12": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M13": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M14": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M15": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M16": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M17": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M18": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M19": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-M20": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H01": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H02": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H03": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H04": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H05": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H06": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H07": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H08": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H09": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H10": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H11": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H12": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H13": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H14": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CIR-H15": [
+      "tangent-to-a-circle",
+      "number-of-tangents-from-external-point",
+      "tangent-properties"
+    ],
+    "CG-E01": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E02": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E03": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E04": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E05": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E06": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E07": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E08": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E09": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E10": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E11": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E12": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E13": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E14": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E15": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E16": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E17": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E18": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E19": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-E20": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M01": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M02": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M03": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M04": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M05": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M06": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M07": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M08": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M09": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M10": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M11": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M12": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M13": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M14": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M15": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M16": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M17": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M18": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M19": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-M20": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H01": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H02": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H03": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H04": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H05": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H06": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H07": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H08": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H09": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H10": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H11": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H12": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H13": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H14": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "CG-H15": [
+      "area-of-triangle-using-coordinates",
+      "distance-formula",
+      "section-formula",
+      "coordinate-plane-plotter"
+    ],
+    "PLE-E01": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E02": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E03": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E04": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E05": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E06": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E07": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E08": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E09": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E10": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E11": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E12": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E13": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E14": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E15": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E16": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E17": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E18": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E19": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-E20": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M01": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M02": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M03": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M04": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M05": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M06": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M07": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M08": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M09": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M10": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M11": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M12": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M13": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M14": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M15": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M16": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M17": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M18": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M19": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-M20": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H01": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H02": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H03": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H04": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H05": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H06": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H07": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H08": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H09": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H10": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H11": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H12": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H13": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H14": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-H15": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "PLE-AR05": [
+      "elimination-method",
+      "cross-multiplication-method",
+      "graphical-method",
+      "substitution-method",
+      "consistency-of-equations"
+    ],
+    "POLY-E01": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E02": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E03": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E04": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E05": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E06": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E07": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E08": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E09": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E10": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E11": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E12": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E13": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E14": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E15": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E16": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E17": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E18": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E19": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-E20": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M01": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M02": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M03": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M04": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M05": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M06": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M07": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M08": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M09": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M10": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M11": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M12": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M13": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M14": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M15": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M16": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M17": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M18": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M19": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-M20": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H01": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H02": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H03": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H04": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H05": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H06": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H07": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H08": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H09": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H10": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H11": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H12": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H13": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H14": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-H15": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "POLY-AR05": [
+      "zeroes-of-a-polynomial",
+      "relationship-between-zeroes-and-coefficients",
+      "graphical-meaning-of-zeroes",
+      "division-algorithm-for-polynomials"
+    ],
+    "PROB-E01": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E02": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E03": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E04": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E05": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E06": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E07": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E08": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E09": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E10": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E11": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E12": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E13": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E14": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E15": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E16": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E17": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E18": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E19": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-E20": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M01": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M02": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M03": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M04": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M05": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M06": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M07": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M08": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M09": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M10": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M11": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M12": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M13": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M14": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M15": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M16": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M17": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M18": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M19": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-M20": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H01": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H02": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H03": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H04": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H05": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H06": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H07": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H08": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H09": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H10": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H11": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H12": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H13": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H14": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "PROB-H15": [
+      "classical-probability",
+      "complementary-events",
+      "dice-and-cards-sample-space"
+    ],
+    "QE-E01": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E02": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E03": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E04": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E05": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E06": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E07": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E08": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E09": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E10": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E11": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E12": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E13": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E14": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E15": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E16": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E17": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E18": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E19": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-E20": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M01": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M02": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M03": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M04": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M05": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M06": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M07": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M08": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M09": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M10": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M11": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M12": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M13": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M14": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M15": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M16": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M17": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M18": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M19": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-M20": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H01": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H02": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H03": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H04": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H05": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H06": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H07": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H08": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H09": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H10": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H11": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H12": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H13": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H14": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "QE-H15": [
+      "quadratic-formula",
+      "standard-form-and-roots",
+      "factorisation-method",
+      "nature-of-roots-using-discriminant"
+    ],
+    "RN-E01": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E02": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E03": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E04": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E05": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E06": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E07": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E08": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E09": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E10": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E11": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E12": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E13": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E14": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E15": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E16": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E17": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E18": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E19": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-E20": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M01": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M02": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M03": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M04": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M05": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M06": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M07": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M08": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M09": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M10": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M11": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M12": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M13": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M14": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M15": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M16": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M17": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M18": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M19": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-M20": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H01": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H02": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H03": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H04": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H05": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H06": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H07": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H08": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H09": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H10": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H11": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H12": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H13": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H14": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "RN-H15": [
+      "irrational-numbers-proof",
+      "fundamental-theorem-of-arithmetic",
+      "hcf-and-lcm-using-prime-factorisation",
+      "decimal-expansions"
+    ],
+    "STAT-E01": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E02": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E03": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E04": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E05": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E06": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E07": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E08": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E09": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E10": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E11": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E12": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E13": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E14": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E15": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E16": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E17": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E18": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E19": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-E20": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M01": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M02": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M03": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M04": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M05": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M06": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M07": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M08": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M09": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M10": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M11": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M12": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M13": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M14": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M15": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M16": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M17": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M18": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M19": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-M20": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H01": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H02": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H03": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H04": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H05": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H06": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H07": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H08": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H09": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H10": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H11": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H12": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H13": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H14": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "STAT-H15": [
+      "mean-of-grouped-data",
+      "median-of-grouped-data",
+      "mode-of-grouped-data",
+      "ogive-curve"
+    ],
+    "SAV-E01": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E02": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E03": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E04": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E05": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E06": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E07": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E08": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E09": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E10": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E11": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E12": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E13": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E14": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E15": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E16": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E17": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E18": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E19": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-E20": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M01": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M02": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M03": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M04": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M05": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M06": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M07": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M08": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M09": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M10": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M11": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M12": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M13": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M14": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M15": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M16": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M17": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M18": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M19": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-M20": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H01": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H02": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H03": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H04": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H05": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H06": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H07": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H08": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H09": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H10": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H11": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H12": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H13": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H14": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "SAV-H15": [
+      "combination-of-solids",
+      "conversion-of-solids",
+      "frustum-of-a-cone"
+    ],
+    "TRI2-E01": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E02": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E03": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E04": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E05": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E06": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E07": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E08": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E09": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E10": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E11": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-AR01": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-AR02": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-AR03": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M01": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M02": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M03": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M04": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M05": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M06": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-H01": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-H02": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-H03": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-H04": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E12": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-E13": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M07": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M08": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-M09": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-H05": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-H06": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-H07": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-CB01": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "TRI2-CB02": [
+      "similar-triangles-and-criteria",
+      "basic-proportionality-theorem",
+      "pythagoras-theorem-visual-proof",
+      "areas-of-similar-triangles"
+    ],
+    "CARB-E01": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E02": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E03": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E04": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E05": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E06": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E07": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E08": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E09": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E10": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E11": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E12": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E13": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E14": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-E15": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M01": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M02": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M03": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M04": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M05": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M06": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M07": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M08": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M09": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M10": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M11": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M12": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M13": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M14": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-M15": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H01": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H02": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H03": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H04": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H05": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H06": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H07": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H08": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H09": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CARB-H10": [
+      "homologous-series",
+      "carbon-chain-structures",
+      "covalent-bonding-in-carbon",
+      "functional-groups"
+    ],
+    "CR-E01": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E02": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E03": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E04": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E05": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E06": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E07": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E08": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E09": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E10": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E11": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E12": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E13": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E14": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-E15": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M01": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M02": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M03": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M04": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M05": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M06": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M07": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M08": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M09": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M10": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M11": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M12": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M13": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M14": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-M15": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H01": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H02": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H03": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H04": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H05": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H06": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H07": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H08": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H09": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-H10": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CR-AR05": [
+      "types-of-chemical-reactions",
+      "oxidation-and-reduction",
+      "corrosion-and-rancidity",
+      "balancing-chemical-equations"
+    ],
+    "CC-E01": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E02": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E03": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E04": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E05": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E06": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E07": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E08": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E09": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E10": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E11": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E12": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E13": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E14": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-E15": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M01": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M02": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M03": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M04": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M05": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M06": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M07": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M08": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M09": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M10": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M11": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M12": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M13": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M14": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-M15": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H01": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H02": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H03": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H04": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H05": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H06": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H07": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H08": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H09": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-H10": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "CC-AR05": [
+      "nervous-system",
+      "plant-hormones-and-tropisms",
+      "reflex-arc"
+    ],
+    "EL-E01": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E02": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E03": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E04": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E05": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E06": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E07": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E08": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E09": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E10": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E11": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E12": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E13": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E14": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-E15": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M01": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M02": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M03": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M04": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M05": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M06": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M07": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M08": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M09": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M10": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M11": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M12": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M13": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M14": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-M15": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H01": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H02": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H03": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H04": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H05": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H06": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H07": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H08": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H09": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-H10": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "EL-AR05": [
+      "ohms-law",
+      "series-and-parallel-circuits",
+      "circuit-diagram-builder",
+      "electric-power-and-energy"
+    ],
+    "HE-E01": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E02": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E03": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E04": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E05": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E06": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E07": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E08": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E09": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E10": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E11": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E12": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E13": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E14": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-E15": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M01": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M02": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M03": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M04": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M05": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M06": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M07": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M08": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M09": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M10": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M11": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M12": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M13": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M14": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-M15": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H01": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H02": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H03": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H04": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H05": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H06": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H07": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H08": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H09": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-H10": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HE-AR05": [
+      "mendels-laws-of-inheritance",
+      "sex-determination",
+      "evolution-and-speciation"
+    ],
+    "HEY-E01": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E02": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E03": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E04": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E05": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E06": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E07": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E08": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E09": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E10": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E11": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E12": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E13": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E14": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-E15": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M01": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M02": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M03": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M04": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M05": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M06": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M07": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M08": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M09": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M10": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M11": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M12": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M13": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M14": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-M15": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H01": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H02": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H03": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H04": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H05": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H06": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H07": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H08": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H09": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-H10": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "HEY-AR05": [
+      "structure-of-human-eye",
+      "defects-of-vision-and-correction",
+      "dispersion-of-light-and-rainbow"
+    ],
+    "LP-E01": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E02": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E03": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E04": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E05": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E06": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E07": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E08": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E09": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E10": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E11": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E12": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E13": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E14": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-E15": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M01": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M02": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M03": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M04": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M05": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M06": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M07": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M08": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M09": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M10": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M11": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M12": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M13": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M14": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-M15": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H01": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H02": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H03": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H04": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H05": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H06": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H07": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H08": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H09": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-H10": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "LP-AR05": [
+      "photosynthesis",
+      "human-heart-and-blood-circulation",
+      "respiration-and-excretion",
+      "nutrition-in-humans"
+    ],
+    "ME-E01": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E02": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E03": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E04": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E05": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E06": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E07": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E08": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E09": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E10": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E11": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E12": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E13": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E14": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-E15": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M01": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M02": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M03": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M04": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M05": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M06": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M07": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M08": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M09": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M10": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M11": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M12": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M13": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M14": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-M15": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H01": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H02": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H03": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H04": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H05": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H06": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H07": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H08": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H09": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-H10": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "ME-AR05": [
+      "magnetic-field-lines",
+      "flemings-left-hand-rule",
+      "electric-motor-and-generator",
+      "electromagnet-and-solenoid"
+    ],
+    "OE-E01": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E02": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E03": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E04": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E05": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E06": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E07": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E08": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E09": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E10": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E11": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E12": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E13": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E14": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-E15": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M01": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M02": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M03": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M04": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M05": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M06": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M07": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M08": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M09": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M10": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M11": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M12": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M13": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M14": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-M15": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H01": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H02": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H03": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H04": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H05": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H06": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H07": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H08": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H09": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-H10": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ],
+    "OE-AR05": [
+      "food-chain-and-food-web",
+      "ozone-layer-and-biodegradability",
+      "ecosystem-and-energy-flow"
+    ]
+  }
+}

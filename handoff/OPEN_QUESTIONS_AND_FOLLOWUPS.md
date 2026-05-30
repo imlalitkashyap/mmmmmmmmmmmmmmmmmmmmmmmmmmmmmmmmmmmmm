@@ -1,0 +1,1342 @@
+## 2026-05-26 — Post-PR #150 + #151 (PYQ 2024 Maths re-run + permanent tagging/filter/step-marks fix)
+
+### CLOSED — ISSUE-001 Practice type filters broken (PR #151)
+Symptoms (pre-fix):
+  - Competency chip returned 0 questions
+  - Proof chip returned only 2 questions out of 70+ proof items in bank
+Root causes:
+  - `isCompetencyBased` not forwarded in CanonicalQuestion → PracticeQuestion mapping
+  - Proof predicate matched `fmt.includes("proof")` but format strings are
+    "Long"/"Short" since PR #112 (field value "Proof" was retired)
+Fix (PR #151):
+  - Added `isCompetencyBased: (q as { isCompetencyBased?: boolean }).isCompetencyBased`
+    to the mapping in practiceQuestionBuilder.ts:268
+  - Broadened Proof predicate at L2 and L3: PRF IDs + `prove that` / `show that` /
+    `derive ` anchored text + subtopic regex (proof|identit|tangent.propert|
+    geometric.proof) + Long/Short + Analysing + Section C/D safety net
+  - Added Section A + Remembering override (3 sites) so recall questions
+    never qualify as Competency
+  - L2 soft fallback removed — honest empty state when no questions match
+
+### CLOSED — ISSUE-002 Step marks hidden for canonical bank questions (PR #151)
+Symptom: "Step marks are hidden because this solution is a guide" banner
+showed for all multi-step bank questions, hiding per-step CBSE marks.
+Root cause: hasUnsafeWrittenStepMarks fired whenever step marks didn't sum
+to the question total, including for valid bank questions.
+Fix (PR #151): Added `isCanonicalBankQuestion` boolean
+(id present + not "ai-" prefix + solutionSteps non-empty + marks > 1) and
+short-circuited hasUnsafeWrittenStepMarks to false for canonical questions.
+AI question safety net preserved (still fires for AI questions with mismatched step marks).
+
+### RESOLVED — ISSUE-003 Mojibake in NCERT/Exemplar files
+Probe scan (PR #151 session) of all *.ncert.ts + *.exemplar.ts files in
+maths/ and science/ returned **0 mojibake hits**. Files were already clean
+(likely fixed by a prior PR before this session). No action needed.
+
+### NEW OPEN — ISSUE-006 Hindi PYQ garbled question in bank (P0 — must fix before launch)
+Symptom (from PR #151 smoke test on Vercel preview): one PYQ question
+renders garbled Devanagari script transliterated to ASCII patterns
+(`OgHo$`, `_mZ`, `H$m`, `bE 2 sin`).
+Root cause: Hindi-medium PYQ paper extracted without language detection;
+Devanagari mojibake'd to ASCII.
+Priority: P0 — renders broken text to students
+Fix (next small PR — combine with ISSUE-007):
+  - Branch: fix/remove-hindi-garbled-pyq
+  - Search command:
+    Select-String -Recurse -Path "lazytopper\src\data\questionBanks\class10" `
+      -Include "*.ts" -Pattern "OgHo|_mZ|H\$m|bE 2 sin"
+  - Identify question ID, remove from source pack file
+
+### NEW OPEN — ISSUE-007 Proof filter catches Section A conceptual questions (P0)
+Symptom (from PR #151 smoke test): "In a proof, from which side do you start?"
+(a Section A recall MCQ about proof technique) appears in Proof filter results.
+Root cause: PR #151's broadened Proof predicate matches subtopic keywords
+("proof"/"identit"/"tangent.propert") even when the question itself is a
+Section A recall MCQ ABOUT proofs, not a proof exercise.
+Priority: P0 — pollutes Proof filter with recall questions
+Fix (one line each in two files — combine with ISSUE-006 in same small PR):
+  Add at TOP of Proof branch in practiceQuestionBuilder.ts (~line 485) and
+  PracticePage.tsx (~line 290):
+    const qSection = String((q as { section?: unknown }).section ?? "");
+    if (qSection === "A") return false;
+Branch: fix/remove-hindi-garbled-pyq (combined PR)
+
+### NEW OPEN — ISSUE-008 VSA-format doctrine decision (P1)
+96 questions in the bank use `format: "VSA"`:
+  - 90 in Section B + 2 marks
+  - 6 in Section A + 1 mark
+These aren't covered by the 7 section×format migration rules in PR #151.
+"VSA" (Very Short Answer) is a legitimate CBSE format but doesn't map cleanly
+to the current filter chips. Decisions needed:
+  - Should VSA questions appear under "Short" in filter chips, or as a separate chip?
+  - Should A+VSA+1mk be retagged to A+MCQ+1mk + force options? (only if options exist)
+Defer until post-launch UX review.
+
+### Session learnings (carry forward)
+
+- **Smoke test on Vercel preview is mandatory** for filter/UI changes before merge.
+  Several violations only surfaced in real usage that audits missed.
+- **Section A excluded from Proof predicate**: conceptual questions about a
+  technique should never match the technique's own filter.
+- **Pack builder group-default section assignment** is the root cause of
+  wrong-section questions, not filter code.
+- **Hindi-medium PYQ files** can contain garbled Devanagari script —
+  extraction scripts must detect and skip non-English content.
+- **stash → rebase → pop** is the correct sequence when base advances during agent work.
+- **Section×format migration** (Option B Rule 7) is repeatable for future audits;
+  script at C:\Users\Chetan\OneDrive\Desktop\diff\fix_section_format_migration.mjs
+
+### Decisions recorded this session
+
+1. **Filter system redesign (next sprint)**: 2-layer default/advanced
+   ("Competency" → "Application & Scenario", Section labels → Mark labels,
+   Difficulty moves to advanced panel, Source filter added,
+   Section A excluded from Proof)
+
+2. **Pack quality strategy (launch)**: Option B — remove structural outliers
+   for launch (Section D + Remembering recall questions, Section A + Short
+   without MCQ options), regenerate from stricter prompts post-launch
+
+3. **Academic calendar alignment (confirmed)**: Launch first week of June 2026.
+   Primary use case at launch: chapter-by-chapter practice + worksheet generation.
+   Filter complexity not needed until September (PT1 season). Full timed mock +
+   advanced filter system needed before October (half-yearly).
+
+4. **Tagging doctrine for future content**:
+   `isCompetencyBased: true` ONLY if real-world context OR AR/Case format OR
+   Analysing+ Bloom — NOT just "Bloom ≥ Applying".
+   Proof filter: Section A questions NEVER qualify regardless of subtopic.
+   Section assignment: must be per-question editorial judgment, not group default.
+
+---
+
+## 2026-05-25 — Post-PR #137 (P4-S PYQ Science 111 Qs; **P4 phase complete: 214 board PYQs**)
+
+### RESOLVED — P4-S PYQ Science extraction (PR #137)
+13 new `science/{topic}.pyq.ts` files + canonicalQuestionBank.ts registration.
+111 verbatim CBSE 2022-23 board questions across 9 text-extractable QPs
+(31/2/x, 31/4/x, 31/5/x) + 4 matching MS files (X_086_31_x_MS_UNSIGNED_ALL SETS,
+each covering all 3 sets — split by Paper Code: 31/x/y marker). Section A=37 /
+B=23 / C=29 / D=15 / E=7; competency 85.8% avg (range 56-100%); engine
+isPYQQuestion() recognises 111/111 via `pyqYear: "2023"` path. Authentic
+2,587 → 2,698; spreads 189 → 202; bank 5,415 → 5,526.
+
+### RESOLVED — P4 PYQ phase complete (PR #135 + PR #137)
+**214 verbatim CBSE 2022-23 board PYQs across all 26 retained Class 10
+topicKeys** (13 Maths + 13 Science). All 214 engine-recognised as PYQ via
+populated `pyqYear` path. Authentic progress: 2,484 → 2,698 = **60.0% of
+4,500-Q retirement threshold**.
+
+### LOCKED — Pipeline scripts reusable for P4 continuation
+P4-M (`p4_*.py`) and P4-S (`p4s_*.py`) pipeline scripts kept in `diff\`.
+Reusable for P4 continuation years (2023-24, 2024-25, 2025-26). Key adaptations
+locked in P4-S that carry forward:
+  - MS "ALL SETS" bundle splitting by Paper Code marker
+  - MCQ answer fallback (look up option value from QP when MS gives only letter)
+  - Science page footer (`H N H`) stripping
+  - Deleted-topic filter coverage (Periodic Classification, Evolution, Sources
+    of Energy, Mgmt Natural Resources, Motor/EMI/Generator)
+
+### LOCKED — Permanent PYQ Science source decisions (do not re-evaluate)
+P4-S session probed and PERMANENTLY documented:
+  - **2022-23 Science USED**: 9 QPs extracted (31/2/x, 31/4/x, 31/5/x)
+  - **2022-23 Science skipped — require OCR**: 31/1/1, 31/1/2, 31/1/3, 31/6/1,
+    31/6/2, 31/6/3 (scanned image-only PDFs, 0 chars).
+  - **Within-paper losses (unavoidable without OCR)**: ~60 questions with
+    Hindi-only body, ~50 truncated bodies, 3 broken-option MCQs.
+
+### NEW — `final MS` folder unlocks P4 continuation (HIGH priority, multiple years)
+Path: `C:\Users\Chetan\OneDrive\Desktop\diff\cbse-papers\gdrive\PYQs\MS\final MS`
+Contains: official CBSE marking schemes for 2022-2026 (all years).
+Unlocks P4 continuation passes for years previously stalled on missing MS.
+
+  - **2023-24 Maths** (13 QPs) + **Science** (7 QPs) — ~230 Qs potential
+    Fresh branches: `content/p4-pyq-maths-2024`, `content/p4-pyq-science-2024`
+    pyqYear: "2024"
+  - **2024-25 Maths** (9 QPs) + **Science** (9 QPs) — ~200 Qs potential
+    Fresh branches: `content/p4-pyq-maths-2025`, `content/p4-pyq-science-2025`
+    pyqYear: "2025"
+  - **2025-26 Maths** (23 QPs) + **Science** (13 QPs) — ~300 Qs potential
+    Fresh branches: `content/p4-pyq-maths-2026`, `content/p4-pyq-science-2026`
+    pyqYear: "2026"
+
+After typical filter rate (~30-40%): **300-400 more verbatim PYQs estimated**.
+Pre-req: probe `final MS` folder first to verify file naming convention and
+QP→MS pairing (may differ from 2022-23 series).
+
+### OPEN — K2H-8f-c add `isPYQ?: boolean` to CanonicalQuestion type (LOW, **next active**)
+Adds `isPYQ?: boolean` to `predictionTypes.ts`. Small PR (one line in the type
++ one-line backfill script setting `isPYQ: true` on all 214 P4-M + P4-S
+questions). Once landed, engine isPYQQuestion() recognises PYQs via BOTH the
+field AND the pyqYear path (redundant but explicit). Not blocking content
+extraction (engine already recognises 214/214 via pyqYear).
+
+### OPEN — K2H-8f UI wire-up (LOW-MEDIUM, **next active**)
+Branch `fix/k2h-8f-ui-wire`. File: `practiceQuestionBuilder.ts`. Add
+`pyqOnly?: boolean` to builder argument type, pass through to engine's
+`generatePracticeSet({ ..., pyqOnly })`. Engine accepts since PR #133; bridge
+currently doesn't pass it. Required before PYQ filter chip is end-to-end
+usable in practice surface.
+
+## 2026-05-25 — Post-PR #135 (P4-M PYQ Maths 103 Qs)
+
+### RESOLVED — P4-M PYQ Maths extraction (PR #135)
+13 new `maths/{topic}.pyq.ts` files + canonicalQuestionBank.ts registration.
+103 verbatim CBSE 2022-23 board questions across 9 text-extractable QPs
+(30/2/x, 30/4/x, 30/5/x) + matching MS 041_30-x-x marking schemes.
+Section A=48 / B=15 / C=22 / D=15 / E=3; competency 100%; engine isPYQQuestion()
+recognises 103/103 via `pyqYear: "2023"` path. Authentic 2,484 → 2,587;
+spreads 176 → 189; bank 5,281 → 5,415.
+
+### LOCKED — `isPYQ` field omission via pyqYear path (P4-M doctrine, also for P4-S)
+P4-M instruction Section 3 said "isPYQ: true on ALL". The `CanonicalQuestion`
+type in `predictionTypes.ts` does NOT include `isPYQ?: boolean` yet, and that
+file is globally forbidden per CLAUDE.md §4. Resolution locked: **omit `isPYQ`
+field entirely; populate `pyqYear: "2023"` (or appropriate year) instead**.
+PR #133's `isPYQQuestion(q)` helper recognises both paths — 103/103 verified.
+**Apply this approach to P4-S Science extraction too.** Once K2H-8f-c follow-up
+adds `isPYQ: true` to the type, a one-line script can backfill it across all
+P4-M + P4-S files. Don't fight the type system.
+
+### LOCKED — Permanent PYQ Maths source decisions (do not re-evaluate)
+P4-M session probed and PERMANENTLY documented these source-availability facts:
+  - **2022-23 Maths used**: 9/16 QPs extracted (30/2/x, 30/4/x, 30/5/x).
+  - **2022-23 Maths skipped — require OCR**: 30/1/x, 30/6/x, 30-B-5 (scanned
+    image-only PDFs; pymupdf returns 0 chars).
+  - **2023-24 Maths deferred — MS download needed**: `24 math 1/2/3.pdf` series
+    exists locally but no matching MS on disk. Download MS from cbse.gov.in,
+    then resume as P4-M continuation.
+  - **Within-paper losses (unavoidable without OCR)**: 48 questions where pymupdf
+    returned only Hindi-script body; 41 questions with math-symbol-heavy truncated
+    bodies; 18 MCQs with broken option sets (duplicates from lost minus signs).
+    Total 107 of 342 raw question instances skipped to preserve anti-fabrication.
+
+### OPEN — P4-S PYQ Science extraction (HIGH, **next active task**)
+Fresh branch `content/p4-pyq-science`. Sources: `31_x_x.pdf` Science QPs +
+`X_086_31_x_MS` marking schemes (confirmed on disk in
+`...\CBSE Previous papers\2022-2023\SCIENCE\`). ~150-200 Qs expected after
+similar quality filters. ID prefix `PYQ-S-2023-{TOPIC}-{NNN}`. File naming
+`science/{topic-slug}.pyq.ts`. Pipeline scripts in `diff\` are reusable:
+swap Maths topic classifier for Science; update ID prefix and topic-short
+table in `p4_generate_ts.py`; probe FIRST to identify scanned-PDF skips.
+Same doctrine as P4-M (pyqYear via isPYQQuestion; pyqSet "1"/"2"/"3";
+Section E one-row case-based; anti-fabrication; broken-MCQ filter; skip
+deleted topics — Periodic Classification, Evolution, Sources of Energy,
+Management of Natural Resources, Motor/EMI/Generator).
+
+### OPEN — 2023-24 Maths MS download then P4-M continuation (LOW)
+Manual step: download missing 2023-24 Maths marking schemes from cbse.gov.in.
+Once on disk, extract another ~50-100 Qs from the `24 math 1/2/3.pdf` series
+as P4-M continuation (separate fresh branch).
+
+### OPEN — K2H-8f-c add `isPYQ?: boolean` to CanonicalQuestion type
+Adds `isPYQ?: boolean` to `predictionTypes.ts`. Small PR (one line). Unblocks
+setting `isPYQ: true` on P4-M + P4-S files via one-line backfill script. Not
+blocking content extraction (engine already recognises via pyqYear).
+
+## 2026-05-25 — Post-PR #132 + #133 (P3 Science chapter-wise; K2H-8f PYQ engine fix)
+
+### RESOLVED — P3 Science chapter-wise extraction (PR #132)
+13 new `science/{topic}.chapterwise.ts` files + canonicalQuestionBank.ts
+registration. 552 questions (252 MCQ from cbjescco + 300 PYQ-style from
+cbjesccq). Sources: www.cbse.online / rava.org.in. All 13 retained Class 10
+Science topics covered; ch05/14/16 skipped per 2026-27 doctrine. ID prefixes
+SCO-S-*/SCQ-S-*. Authentic 1,932 → 2,484; spreads 163 → 176; bank 4,729 → 5,281.
+
+### RESOLVED — K2H-8f PYQ engine filter (PR #133)
+Engine-layer hard pyqOnly filter landed; `isPYQQuestion(q)` helper honours
+both explicit `isPYQ: true` and populated `pyqYear`. 435 pyqYear-tagged
+questions now correctly returned. Test matrix 125 → **134/134 PASS**.
+**P4 PYQ extraction unblocked at engine layer.**
+
+### LOCKED — MCQ competency doctrine (CBSE 2026-27)
+PR #132 locks this: MCQ defaults to `isCompetencyBased: true` because option
+discrimination requires concept application above pure recall (CBSE 2026-27
+doctrine). Pure-recall MCQs starting with Define/Name the/List the/Recall/
+Match the stay false. Use for all future MCQ extractions.
+
+### LOCKED — Permanent source decisions (recorded in CURRENT_STATE.md)
+P3 session probed and PERMANENTLY SKIPPED these sources (anti-fabrication
+or quality blockers). Future sessions should NOT re-evaluate:
+  - Meridian (no marking-scheme PDFs)
+  - NODIA (MS hosted externally on URL)
+  - cbjemacq (Sinhala glyph corruption confirmed by probe)
+  - Maths Basic 430-x-x (out-of-Standard scope)
+  - Chapterwise SOL Aakash (scanned, needs OCR — deferred phase)
+  - Old\ folder (superseded duplicates)
+
+### OPEN — K2H-8f UI wiring follow-ups (MEDIUM, 3 small PRs)
+PR #133 fixed the engine layer; three UI-side connections remain. Each
+independent — can ship separately or bundled.
+  a. Wire `pyqOnly` through `practiceQuestionBuilder.ts` (UI-engine bridge)
+  b. Fix engine-to-UI mapping that strips `pyqYear`/`isPYQ` fields
+  c. Add `isPYQ?: boolean` to `CanonicalQuestion` in `predictionTypes.ts`
+Until these land, the engine filter works but the UI chip can't reach it
+cleanly. Not blocking P4 content extraction.
+
+### RESOLVED — P4-M PYQ Maths extraction (now PR #135 — see above)
+Was OPEN; closed by PR #135 (2026-05-25). 103 verbatim Qs extracted from
+9 text-extractable QPs. See top of this file for details and P4-M source
+decisions locked.
+
+### OPEN — P4-S PYQ Science extraction — see top of this file
+Now the next active task. Same doctrine as P4-M (pyqYear via isPYQQuestion).
+
+### OPEN — Pre-launch quick wins (carry-over from PR #130 cycle)
+Still queued, unchanged:
+  1. strategyHint Hint button in PracticeQuestionCard (Small)
+  2. "Show visual" wiring fix in TopicHub right rail (~20 lines)
+  3. Formula sheet tab on TopicHub for 14 seeded topics (Medium)
+  4. API gateway fix — vercel.json /api/* rewrite + Railway deploy (High)
+
+### OPEN — Maths chapter-wise (LOW priority, future phase)
+`cbjemaco` series (MCQ-only, clean per earlier probe) available but would
+add mostly Section A density. Defer unless B/C/D/E coverage from P4 PYQs
+proves insufficient.
+
+### OPEN — Chemistry `$` arrow rendering in chapter-wise files (LOW, cleanup)
+PR #132 caveat: pymupdf renders `→` as `$` in cbjescco/cbjesccq source
+(e.g. `Cu(s) + 2AgNO3(aq) $ Cu(NO3)2(aq) + 2Ag(s)`). Content verbatim from
+PDF — anti-fabrication preserved. Optional future cleanup pass could
+substitute `$` → `→` where safe, but risks corrupting valid `$` uses.
+
+### OPEN — REQUIRES-FIGURE backlog (LOW, post-launch resolution)
+~135 cumulative questions tagged (PRs #126 + #128 + #130 + #132). Plan
+unchanged: Option B (placeholder images) at launch; Option A (SVG renders)
+post-launch. PR #132 added ~70 to the backlog from chapter-wise heuristic.
+
+### OPEN — AR (Assertion-Reasoning) density gap (MEDIUM, UNBLOCKED)
+P2 APQ + P3 Science chapter-wise complete; AR density pass unblocked.
+Target: 2-3 AR per topic for Maths + Science. Source: existing CBSE PDFs
+with AR coverage not yet extracted.
+
+### OPEN — Our Environment density (LOW, healthy now)
+48 Qs in bank: PR #128 seeded 4 + PR #130 added 4 + PR #132 added 40
+chapter-wise. Density now reasonable; no urgent extraction needed.
+
+### OPEN — TopicHub seeded coverage backfill (MEDIUM, content)
+11/25 TopicHub topics still on sample-preview. Pre-launch content work.
+
+### OPEN — Branch fix-up incident lesson (LOW, process)
+PR #132 session had a silent mid-session branch switch (P3 commit landed
+on wrong branch initially, recovered with `git branch -f`). Cause unclear
+(possibly VSCode auto-switch). Lesson: verify `git branch --show-current`
+before each commit when multiple branches are in flight.
+
+### OPEN — pyqSet format inconsistency (LOW, P5 cleanup)
+Unchanged. Some AR files use full CBSE set codes (e.g., "30/1/1"). P4 PYQ
+extraction should use the same convention; cleanup pass deferred to P5.
+
+### OPEN — .claude/ folder not in .gitignore (LOW)
+Unchanged. Untracked `.claude/` shows in every `git status`.
+
+### OPEN — Clerk pk_live production key (unknown status)
+Unchanged. No production Clerk instance configured.
+
+---
+
+## 2026-05-25 — Post-PR #130 (P2 APQ Science-PQ2; P2 APQ COMPLETE) open items
+
+### RESOLVED — P2 APQ Science-PQ2 extraction (PR #130)
+13 Science topic files APPENDED with Science-PQ2 (+49 Qs). 10 OR-pairs as
+separate rows; 13 REQUIRES-FIGURE tags. Section breakdown A=20 B=8 C=9 D=6 E=6;
+competency 81.6%. No new files; canonicalQuestionBank.ts untouched. Authentic
+count 1,883 → 1,932. Bank total (engine-confirmed) 4,729.
+
+### RESOLVED — P2 APQ phase COMPLETE
+PRs #119 + #126 + #128 + #130 together extract **284 authentic Qs across 5
+official CBSE practice papers** (SQP, PQ1, PQ2, PQ_2022, Science-PQ, Science-PQ2).
+All 13 retained Maths topicKeys and all 13 retained Science topicKeys now have
+APQ content.
+
+### RESOLVED — content/additional-pq-sqp-2024 branch DELETED (remote + local)
+Branch had been squash-merged 4 times (PRs #119, #126, #128, #130), each cycle
+requiring a `--force-with-lease` push after rebase onto the new base. Branch
+deleted permanently. **Doctrine update applied:** future extraction phases use a
+fresh branch name per phase (e.g. `content/p3-meridian`, `content/p4-cbjemaco`).
+This eliminates the force-push requirement permanently.
+
+### RECORDED — Tutor / content audit findings (read-only report)
+Report: `diff\report-tutor-content-audit-2026-05-24.md`. Key findings now
+recorded as new product-PR follow-ups (below).
+
+### OPEN — strategyHint never rendered on any surface (LOW, quick win — promoted)
+75 question banks contain authored `strategyHint` content (including all 65
+REQUIRES-FIGURE descriptions). No UI surface displays them. Add a "Hint" toggle
+in `PracticeQuestionCard` (or equivalent) that reveals `q.strategyHint` when
+present. Small product PR.
+
+### OPEN — "Show visual" button broken in TopicHub right rail (LOW, quick win)
+Button currently a no-op or routes incorrectly. Wire to the existing visualiser
+surface for the active topic. ≈20 lines product PR.
+
+### OPEN — No formula sheet surface (MEDIUM, quick win)
+14 topics have seeded formula data in archetypes/predictions but no UI renders
+it. Add a "Formulas" tab beside Notes/Practice on TopicHub for those 14 topics.
+Medium product PR.
+
+### OPEN — API gateway gap in vercel.json (HIGH, production blocker)
+No `/api/*` rewrite in `vercel.json`. AI features return 404 in production. Fix
+requires Vercel rewrite + Railway deploy of the backend. High-effort product PR.
+
+### OPEN — P3 Meridian extraction (HIGH, next content task)
+~475 Qs across Meridian worksheets + Maths QB (both on disk in gdrive copy).
+**New fresh branch:** `content/p3-meridian` (no reuse — per branch-management
+doctrine update above). First step: pymupdf cid probe on Meridian PDFs
+(3rd-party publisher; cid behaviour not yet tested). Split across 2 agents
+(Maths topics / Science topics). ID prefixes: `MRD-*`, `MQB-*`. Same OR-pair +
+REQUIRES-FIGURE doctrine as P2 APQ.
+
+### OPEN — TopicHub seeded coverage backfill (MEDIUM, content)
+11/25 TopicHub topics still on sample-preview (1 additional topic seeded since
+PR #128 noted 12). Pre-launch content work.
+
+### OPEN — REQUIRES-FIGURE backlog (LOW, post-launch resolution)
+~65 cumulative APQ questions (PR #126 + #128 + #130) tagged REQUIRES-FIGURE.
+Plan: Option B (placeholder images) at launch; Option A (SVG renders)
+post-launch.
+
+### OPEN — Our Environment density (LOW, future extraction)
+8 Qs in bank (PR #128 seeded 4 + PR #130 added 4 more). Approaching reasonable
+density; future extractions should add more.
+
+### OPEN — AR (Assertion-Reasoning) density gap (MEDIUM, now UNBLOCKED)
+P2 APQ phase complete, so the dedicated `.assertionReasoning.ts` extraction
+pass is unblocked. Target: 2-3 AR per topic for both Maths and Science.
+
+### OPEN — Content + product deliberation (MEDIUM, pre-launch planning)
+Continued from PR #128 cycle: Notes per chapter, Formula sheets (now partially
+addressed by quick-win above), Proof library, Tutor drawer audit
+(MentorSolveDrawer / ConceptTeachDrawer / TutorDrawerV2). Pre-launch decisions
+required.
+
+### OPEN — K2H-8f PYQ engine filter (MEDIUM, pre-condition for P5)
+Unchanged. `practiceSetGenerator.ts` does not bias pool toward `pyqYear`-tagged
+questions; PYQ filter returns 0 results when `pyqOnly===true`. Must fix before
+P5 PYQ extraction.
+
+### OPEN — pyqSet format inconsistency (LOW, P5 cleanup)
+Unchanged. Some AR files use full CBSE set codes (e.g., "30/1/1"). Normalise
+during P5 cleanup pass.
+
+### OPEN — .claude/ folder not in .gitignore (LOW)
+Unchanged. Untracked `.claude/` shows in every `git status`.
+
+### OPEN — Clerk pk_live production key (unknown status)
+Unchanged. No production Clerk instance configured.
+
+---
+
+## 2026-05-25 — Post-PR #128 (P2 APQ continuation) open items
+
+### RESOLVED — P2 APQ continuation (Maths PQ_2022 + Science-PQ) (PR #128)
+13 Maths topic files updated with PQ_2022 (+44 Qs). 13 new Science topic files
+created from Science-PQ (+46 Qs). All 13 retained Science topicKeys now
+have APQ content. Authentic count 1,793 → 1,883.
+
+### RESOLVED — Our Environment had 0 questions in question bank (PR #128)
+Carry-over since PR #122 noted Our Environment was registered in topics.ts
+but had no bank content. PR #128 added 4 Our Environment questions (3 Section
+A + 1 Section B) from Science-PQ. Topic is now seeded; future passes can add
+more density.
+
+### CONFIRMED — B/C/D/E density doctrine works (PR #128)
+PR #126 (PQ1+PQ2) had B=10, C=12, D=8, E=6 = 36 non-A questions. PR #128
+applied the BOTH-OR-variants rule and got B=15, C=15, D=10, E=6 = 46 non-A
+questions for similar paper volume. ~28% improvement. Doctrine working —
+apply to all future extractions.
+
+### OPEN — Science-PQ2 deferred (HIGH, next session)
+P2 APQ finale paper. ~39 Qs + OR variants ≈ 45-50 Qs. Will APPEND to the 13
+existing Science topic files (per "one file per topic, combined across papers"
+spec). Same branch `content/additional-pq-sqp-2024`, rebase first onto
+028d51d3... Text pre-extracted to `diff/_apq_text/`. Agent instruction file
+`LazyTopper_Agent_P2_APQ_SciencePQ2_Instruction.md` ready; SHA placeholder
+needs updating to current base before upload.
+
+### OPEN — Content + product deliberation (MEDIUM, pre-launch planning)
+New deliberation opened in PR #128 cycle — these are pre-launch product
+decisions, not content extractions:
+  - Notes per chapter (beyond exam tips) — no current surface
+  - Formula sheets per topic — data exists in archetypes, no render surface
+  - Proof library — proofs exist in P0/P0.5 packs, no dedicated surface
+  - Tutor drawer audit — MentorSolveDrawer / ConceptTeachDrawer /
+    TutorDrawerV2 don't receive student attempt data; decide keep / repurpose
+    / remove before launch
+Schedule planning session before next product PR.
+
+### OPEN — REQUIRES-FIGURE backlog (LOW, post-launch resolution)
+~52 cumulative APQ questions (PR #126 + #128) tagged REQUIRES-FIGURE in
+strategyHint. Plan: Option B (placeholder images) at launch; Option A (SVG
+renders) post-launch.
+
+### OPEN — Our Environment density (LOW, future extraction)
+4 Qs is a starting density. Future extractions should add more. Sources
+available: NCERT Ch 13 (renamed from Ch 15), Exemplar, future PYQs.
+
+### OPEN — AR (Assertion-Reasoning) density gap (MEDIUM, post-P2-APQ)
+Unchanged. AR coverage still thin across both Maths and Science. Dedicated
+`.assertionReasoning.ts` extraction pass scheduled after P2 APQ completes
+(Science-PQ2). Target: 2-3 AR per topic.
+
+### OPEN — TopicHub SEEDED 13/25 only (MEDIUM, content authoring)
+Unchanged. 12 topicKeys with bank content do not yet have curated TopicHub
+pages. Pre-launch decision required.
+
+### OPEN — strategyHint not rendered on any surface (LOW, quick win)
+Unchanged. Many questions have valuable strategyHints (especially REQUIRES-
+FIGURE descriptions and CBSE step-marking guidance) but no UI surface renders
+them. Quick UI win pre-launch.
+
+### OPEN — K2H-8f PYQ engine filter (MEDIUM, pre-condition for P5)
+Unchanged. `practiceSetGenerator.ts` does not bias pool toward `pyqYear`-tagged
+questions; PYQ filter returns 0 results when `pyqOnly===true`. Must fix
+before P5 PYQ extraction.
+
+### OPEN — pyqSet format inconsistency (LOW, P5 cleanup)
+Unchanged. Some AR files use full CBSE set codes (e.g., "30/1/1") rather
+than short form. Normalise during P5 cleanup pass.
+
+### OPEN — .claude/ folder not in .gitignore (LOW)
+Unchanged. Untracked .claude/ shows in every `git status`.
+
+### OPEN — Clerk pk_live production key (unknown status)
+Unchanged. No production Clerk instance configured.
+
+### OPEN — API gateway / vercel rewrite for /api/* (no branch in progress)
+Unchanged. AI features return 404 in production.
+
+---
+
+## 2026-05-25 — Post-PR #126 (P2 APQ Maths PQ1+PQ2) open items
+
+### RESOLVED — P2 APQ Maths PQ1+PQ2 extraction (PR #126)
+13 new `.additionalPQ.ts` files (one per Maths topic) created with 76 questions
+combined from Mathematics-PQ1.pdf + Mathematics-PQ2.pdf. All 13 retained Maths
+topicKeys covered. Anti-fabrication maintained; isPYQ false on all 76; pyqSet
+omitted; Section E case-based as one row marks=4. Authentic count 1,717 → 1,793.
+
+### LOCKED — Pack retirement threshold REVISED (4,500 from 6,000)
+New decision in PR #126 cycle. Rationale: 5,000+ authentic is sufficient for
+CBSE Class 10 prep. At 4,500 authentic, retire all AI packs (~2,815 Qs). Bank
+becomes 100% authentic + 100% routable. No OCR phase needed.
+Current progress: 1,793 / 4,500 = 39.8%.
+
+### LOCKED — REQUIRES-FIGURE doctrine (PR #126)
+Questions referencing PDF diagrams/tables/graphs that don't render in text
+tag with `strategyHint: "REQUIRES-FIGURE: [description]"`. ~22 questions in
+PR #126 carry this tag. Resolution path: Option B (placeholder image) at
+launch, Option A (SVG render) post-launch.
+
+### OPEN — REQUIRES-FIGURE backlog (LOW, post-launch resolution)
+~22 Maths APQ questions in PR #126 + likely many more in upcoming Science APQ
+extraction. Plan: enumerate post-launch, batch-resolve via either placeholder
+images (faster) or SVG renders (higher quality). Track in a dedicated
+follow-up issue when count grows.
+
+### OPEN — B/C/D/E density gap (MEDIUM, doctrine-blocking)
+Section A (MCQ/AR) over-represented across all extractions to date. PR #126
+showed 40:36 A:non-A split. Future extractions MUST extract BOTH OR variants
+for B/C/D/E sections to double non-MCQ density. Bake into all future
+extraction agent instructions starting with P2 APQ continuation
+(PQ_2022 + Science).
+
+### OPEN — AR (Assertion-Reasoning) density gap (MEDIUM, post-P2-APQ)
+AR coverage thin across all extractions. Dedicated `.assertionReasoning.ts`
+extraction pass scheduled after P2 APQ completes. Target: 2-3 AR questions
+per topic for both Maths and Science. Source: NCERT/Exemplar/APQ/SQP PDFs
+with AR coverage we haven't extracted yet.
+
+### OPEN — Our Environment has 0 questions in the question bank (LOW, needs extraction)
+Unchanged since PR #124. Our Environment chapter is in scope (Unit V, 5 marks);
+topicKey `our-environment` is registered in topics.ts; but question bank has
+0 questions tagged to this topicKey. Needs future content extraction covering
+food chains, trophic levels, ecosystem interactions, pollution, waste management.
+
+### OPEN — K2H-8f PYQ engine filter (MEDIUM, pre-condition for P5)
+Unchanged. `practiceSetGenerator.ts` does not bias pool toward `pyqYear`-tagged
+questions; PYQ filter returns 0 results when `pyqOnly===true`. Must fix before
+P5 PYQ extraction. Branch: `fix/pyq-engine-bias` | Mode: Medium.
+
+### OPEN — pyqSet format inconsistency (LOW, carry forward)
+Unchanged. Some AR files use full CBSE set codes (e.g. "30/1/1") in pyqSet
+rather than the short form ("1"|"2"|"3"). Non-blocking — field is string |
+undefined. Normalise during P5 cleanup pass.
+
+### OPEN — .claude/ folder not in .gitignore (LOW)
+Unchanged. Untracked .claude/ shows in every `git status`. Add to .gitignore
+in a future docs-only PR. Do NOT stage it for any commit.
+
+### OPEN — Clerk pk_live production key (unknown status)
+Unchanged. No production Clerk instance configured. Pre-requisite for public launch.
+
+### OPEN — API gateway / vercel rewrite for /api/* (no branch in progress)
+Unchanged. AI features return 404 in production because vercel.json has no
+/api/* rewrite.
+
+---
+
+## 2026-05-24 — Post syllabusGuard 2026-27 doctrine fix (PR #124) open items
+
+### RESOLVED — syllabusGuard incorrectly banned Our Environment subtopics (PR #124)
+14 Our Environment ecology strings (Our Environment, Ecosystem, Food Chain,
+Food Web, Biodegradable, Non-Biodegradable, Ozone Depletion, Ozone Layer,
+Biological Magnification, Energy Flow, Trophic Levels, Trophic Level, Waste
+Management, Environmental Problems) removed from Science banned list. Our
+Environment is RETAINED in 2026-27 (Unit V, 5 marks, ecology scope).
+
+### RESOLVED — syllabusGuard incorrectly banned Contraception/STDs (PR #124)
+12 reproductive-health strings (Reproductive Health, Contraception, Family
+Planning, STI, STDs, Sexually Transmitted Infections/Diseases, Barrier
+Contraception, Contraception Methods, Reasons for Contraception,
+Contraceptive Methods, Birth Control Methods) removed from Science banned
+list. Reproductive health is RETAINED in 2026-27 (Ch 8 board scope).
+
+### RESOLVED — 18 reproduction questions wrongly removed in PR #121 (PR #124)
+All 18 questions restored from git history at pre-PR #121 commit `0222917e`.
+Subtopics retagged to 2026-27-compliant values:
+  - "Safe Sex and HIV/AIDS" for STD/HIV/safe-sex content
+  - "Family Planning" for contraception/family-planning content
+  - "Reproductive Health" for general reproductive-health content
+
+### RESOLVED — Motor/Generator/EMI not tracked in archetypes (PR #124)
+New `SCIENCE_DELETED_CHAPTERS_2026_27.formativeOnlyTopics` array added with
+["Electric Motor", "Electromagnetic Induction", "Electric Generator"]. These
+topics are taught in 2026-27 but not assessed in the year-end board exam
+(Science_SecP1_2026-27.pdf Note for Teachers). Tracked in the prediction
+engine; NOT banned in question bank (preserves the 36 formative practice
+questions in magneticEffects.exemplar/pack1/pack2).
+
+### RESOLVED — Sources of Energy doctrine cleanup (PR #124)
+Sources of Energy was previously matched only as a subtopic-keyword fallback
+under Our Environment. PR #124 promoted it to a proper `deletedTopics` entry
+in cbseHistoricalArchetypes (Ch 14 is fully deleted from board scope). The
+subtopic-keyword fallback was retained as a belt-and-suspenders measure for
+any legacy questions still tagged with topic="Our Environment".
+
+### OPEN — Our Environment has 0 questions in the question bank (LOW, needs extraction)
+Our Environment chapter is in scope (Unit V, 5 marks), the topicKey
+`our-environment` is registered in topics.ts with weight 4, but the question
+bank currently has 0 questions tagged to this topicKey. Needs future content
+extraction (NCERT Ch 13 of the new numbering, or Ch 15 of legacy numbering)
+covering food chains, trophic levels, ecosystem interactions, pollution, and
+waste management.
+
+### OPEN — K2H-8f PYQ engine filter (MEDIUM, pre-condition for P5)
+Unchanged. `practiceSetGenerator.ts` does not bias pool toward `pyqYear`-tagged
+questions; PYQ filter returns 0 results when `pyqOnly===true`. Must fix before
+P5 PYQ extraction. Branch: `fix/pyq-engine-bias` | Mode: Medium.
+
+### OPEN — pyqSet format inconsistency (LOW, carry forward)
+Unchanged. Some AR files use full CBSE set codes (e.g. "30/1/1") in pyqSet
+rather than the short form ("1"|"2"|"3"). Non-blocking — field is string |
+undefined. Normalise during P5 cleanup pass.
+
+### OPEN — .claude/ folder not in .gitignore (LOW)
+Unchanged. Untracked .claude/ shows in every `git status`. Add to .gitignore
+in a future docs-only PR. Do NOT stage it for any commit.
+
+### OPEN — Clerk pk_live production key (unknown status)
+Unchanged. No production Clerk instance configured. Pre-requisite for public
+launch.
+
+### OPEN — API gateway / vercel rewrite for /api/* (no branch in progress)
+Unchanged. AI features return 404 in production because vercel.json has no
+/api/* rewrite.
+
+---
+
+## 2026-05-24 — Post-PR #121 open items
+
+### RESOLVED — Reproduction bank syllabusGuard violations (PR #121)
+The long-running V1 validation failure carried across PRs #117, #119, #120 is now fixed.
+Removed 18 questions across the 3 reproduction banks (4 exemplar + 3 ncert + 11 pack2)
+covering deleted Ch8 sub-topics (Reproductive Health, Contraception, STDs).
+
+### RESOLVED — syllabusGuard compound-variant gap (PR #121)
+3 questions used compound subtopics ("Barrier Contraception", "Contraception Methods",
+"Reasons for Contraception") that slipped past the exact-match guard despite being
+entirely about banned topics. Guard extended with these 5 strings (3 actual + 2 defensive
+forward-looking variants: "Contraceptive Methods", "Birth Control Methods").
+
+### RESOLVED — Reproduction bank regression coverage (PR #121)
+35-test regression suite added at `scripts/src/reproductionBankGuard.test.ts`
+(banned variants flagged + retained subtopics clean + substring safety +
+multi-banned counted + repo-file regression lock). Wired into both `test:reproduction`
+standalone and `test:matrix:all` (now 3 test files, 74 tests total).
+
+### OPEN — ops/ acceptance test: Our Environment chapter assertion (MEDIUM, carry forward)
+Unchanged since PR #117. `lazytopper/scripts/ops/cbse_registry_2026_27_acceptance.mjs`
+(lines 26-30 EXCLUDED_CHAPTER_TITLES; lines 208-218 our_environment_chapter_present_in_scope
+assertion) and `lazytopper/scripts/ops/science_deleted_zeroing_acceptance.ts` (lines 226-249
+"food chains under Our Environment NOT zeroed") still contradict the doctrine that
+Our Environment is fully deleted per CBSE 2025-26. Now the highest-priority follow-up.
+
+### OPEN — K2H-8f PYQ engine filter (MEDIUM, pre-condition for P5)
+Unchanged. `practiceSetGenerator.ts` does not bias pool toward `pyqYear`-tagged questions;
+PYQ filter returns 0 results when `pyqOnly===true`. Must fix before P5 PYQ extraction.
+Branch: `fix/pyq-engine-bias` | Mode: Medium.
+
+### OPEN — pyqSet format inconsistency (LOW, carry forward)
+Unchanged. Some AR files use full CBSE set codes (e.g. "30/1/1") in pyqSet rather than
+the short form ("1"|"2"|"3"). Non-blocking — field is string | undefined. Normalise
+during P5 cleanup pass.
+
+### OPEN — .claude/ folder not in .gitignore (LOW)
+Unchanged. Untracked .claude/ shows in every `git status`. Add to .gitignore in a future
+docs-only PR. Do NOT stage it for any commit.
+
+### OPEN — Clerk pk_live production key (unknown status)
+No production Clerk instance configured. Pre-requisite for public launch.
+
+### OPEN — API gateway / vercel rewrite for /api/* (no branch in progress)
+AI features return 404 in production because vercel.json has no /api/* rewrite.
+
+---
+
+## 2026-05-23 — Post-PR #114 open items
+
+### OPEN — Mojibake in P0.5 case-based + circles proof files (HIGH priority, UI render broken)
+Files affected:
+  lazytopper/src/data/questionBanks/class10/maths/maths.caseBased.ts
+  lazytopper/src/data/questionBanks/class10/science/science.caseBased.ts
+  lazytopper/src/data/questionBanks/class10/maths/circles.proof.ts
+Symptom: UTF-8 multibyte sequences rendered as Latin-1 garbage in questionText,
+solutionSteps, answer, finalAnswer, explanation, strategyHint. Examples:
+`â–³` (should be `△`), `âˆ¥` (`∥`), `âˆš` (`√`), `Â²` (`²`), `Î©` (`Ω`),
+`â‚‚` (`₂`), `â†’` (`→`), `Â°` (`°`), `âˆ ` (`∠`), `â‚¹` (`₹`).
+Origin: inherited from diff/ source pack files; not introduced by P0.5 merge script.
+Action: PRE-P1 byte-level replacement pass. Branch `content/fix-p05-symbol-restoration`,
+Low mode, data-only, ~30 min. Must merge BEFORE P1-M (Practise Papers extraction will
+produce the same class of garbage if the recipe isn't established first).
+Reference: NEXT_ACTION.md has the full replacement table.
+
+### OPEN — pyqSet format inconsistency (LOW priority, carries forward from PR #112)
+Still applies. The P0.5 case-based + circles proof files also use full CBSE set codes
+(e.g. "30/1/1") in pyqSet rather than the short form ("1"|"2"|"3") that will be used
+in P5 PYQ extraction. Non-blocking — field is string | undefined. Normalise during P5
+cleanup pass across:
+  triangles.assertionReasoning.ts, trigonometry.assertionReasoning.ts (P0)
+  triangles.proof.ts, trigonometry.proof.ts (P0)
+  science.assertionReasoning.ts (P0)
+  maths.caseBased.ts, science.caseBased.ts, circles.proof.ts (P0.5)
+
+### OPEN — K2H-8f PYQ engine filter (MEDIUM priority, pre-condition for P5)
+Unchanged from post-PR #112. practiceSetGenerator.ts does not bias pool toward
+pyqYear-tagged questions; PYQ filter returns 0 results when pyqOnly===true.
+Must fix before P5 PYQ extraction. Branch: fix/pyq-engine-bias | Mode: Medium.
+
+### OPEN — .claude/ folder not in .gitignore (LOW priority)
+Unchanged. Add to .gitignore in a future docs-only PR. Do NOT stage it for any commit.
+
+### RESOLVED — P0.5 pack registration (PR #114)
+21 questions registered from 3 diff/ pack files:
+  maths.caseBased.ts: 6 Section E case sets (4 marks each; merged from 18 split sub-rows)
+  science.caseBased.ts: 5 Section E case sets (4 marks each; merged from 15 split sub-rows)
+  circles.proof.ts: 10 (5 Section C Short 3-mark + 5 Section D Long 5-mark)
+topicKey normalisation complete (8 keys across 3 files).
+"format": "Proof" → "Short"/"Long" applied to circles.proof.ts only (case-based files
+use format="Case-Based" which is valid).
+Mid-flight V2 blocker (33 mark/section mismatches) resolved via Option 2 restructure:
+each split 3-row case set merged into one 4-mark Section E row. Owner-directed.
+All 6 validations PASS. Merged as PR #114.
+Authentic total: 1,609 → 1,630.
+
+---
+
+## 2026-05-23 — Post-PR #112 open items
+
+### OPEN — P0.5 probe pending (LOW priority, quick win)
+Three diff/ pack files not yet probed or registered:
+  maths_case_based_pack.ts (~23.8 KB)
+  science_case_based_pack.ts (~24.8 KB)
+  circles_proof_pack.ts (~18.5 KB)
+Expected pattern: same topicKey title-case issue as P0. Same fix.
+Expected yield: ~30-80 questions (Section E case-based + circles proofs).
+Action: Low mode agent, branch content/register-diff-packs-p05.
+
+### OPEN — K2H-8f PYQ engine filter (MEDIUM priority, pre-condition for P5)
+practiceSetGenerator.ts does not bias pool toward pyqYear-tagged questions.
+PYQ filter returns 0 results when pyqOnly===true.
+Must fix before P5 PYQ extraction — otherwise PYQ questions won't surface
+via the PYQ filter even after extraction.
+Branch: fix/pyq-engine-bias | Mode: Medium
+
+### OPEN — pyqSet format inconsistency (LOW priority, cleanup)
+AR files registered in PR #112 use full CBSE set codes ("30/1/1") in pyqSet
+rather than the short form ("1"|"2"|"3") that will be used in P5 PYQ extraction.
+Non-blocking — field is string | undefined. Normalise during P5 cleanup pass.
+Files: triangles.assertionReasoning.ts, trigonometry.assertionReasoning.ts
+
+### OPEN — .claude/ folder not in .gitignore (LOW priority)
+The .claude/ IDE state folder is untracked (shows in git status).
+Add to .gitignore in a future docs-only PR.
+Do NOT stage it for any content commit.
+
+### RESOLVED — Pass 1C gdrive unprobed folders
+All 6 unprobed gdrive subfolders assessed. Key findings:
+  Science/Chapter-wise/: ~1,422 net new Qs — added as P4b to extraction queue
+  cbse-papers/PYQ/: 26 READY papers, ~784 net new Qs
+  Science/NCERT Examplers 2020/: 100% duplicate — permanently skip
+  misc/: English literature only — permanently skip
+  Maths/PYQs/: all Basic — permanently skip
+  Sample+Preboard: ~199 PDF-extractable Qs — added as P6
+
+### RESOLVED — P0 pack registration (PR #112)
+62 questions registered from 4 diff/ pack files.
+topicKey normalisation complete.
+"format": "Proof" schema issue found and fixed (→ "Short"/"Long").
+All 6 validations PASS. Merged as PR #112.
+
+## 2026-05-23 — Post-PR #109 open items
+
+### OPEN — Pack quality audit required (HIGH)
+~2,470 existing pack1/pack2/pack3 questions are AI-generated without
+source PDF verification. quality-assessment-report.md (in diff folder)
+has full details. Decision needed: keep/fix/replace strategy.
+
+### OPEN — PYQ extraction pending
+87 text-extractable CBSE papers available (2023/2024/2025).
+extraction-report.md documents 220 Triangles+Trig questions already
+extracted with symbol stripping issues.
+Separate sessions needed: Maths PYQ + Science PYQ.
+
+### OPEN — assertion_reason_pack.ts not yet registered
+File exists at C:\Users\Chetan\OneDrive\Desktop\diff\assertion_reason_pack.ts
+Needs schema validation and canonicalQuestionBank.ts registration.
+
+### OPEN — K2H-8f PYQ filter engine fix
+practiceSetGenerator.ts does not bias pool toward pyqYear questions.
+PYQ filter returns 0 results. Fix after PYQ extraction completes.
+
+### RESOLVED — Maths ch1-14 NCERT+Exemplar extraction
+643 questions across 26 files. All wired into engine. PR #109 merged.
+
+### RESOLVED — PR #108 deletionGuard test fix
+3 broken assertions fixed. All 29 tests passing.
+
+---
+
+## 2026-05-22 — PR #106 follow-ups
+
+### OPEN — Spot-check Science ch8-12 question accuracy
+
+Verify 10-15 random questions especially:
+- Electricity numericals (`electricity.ncert.ts`, `electricity.exemplar.ts`) — solutionSteps accuracy, units, sign convention
+- Heredity Punnett squares (`heredity.ncert.ts`, `heredity.exemplar.ts`) — genotype/phenotype ratios
+- `light.exemplar.ts` against `jeep110.pdf` (fabrication incident — re-extracted from correct PDF, but extra eyeball wise)
+Priority: **Medium**
+
+### OPEN — PR numbering correction
+
+Handoff previously recorded Science ch8-12 as PR #104.
+Actual GitHub PR numbers: **#106** (content) and **#105** (handoff docs).
+Priority: **Low** (documentation only)
+
+### RESOLVED — Science ch8-12 engine extraction
+
+296 questions extracted, wired, and engine-reachability verified.
+PRs #105 (docs) and #106 (content) merged. Base SHA: `dfbf725a362b11a4113ec63f4ecebbaa792848a3`.
+
+---
+
+## 2026-05-22 — PR #104 follow-ups
+
+### OPEN — Spot-check Science ch8-12 question accuracy
+
+Owner should verify 10-15 random questions especially:
+- Electricity numericals (`electricity.ncert.ts`, `electricity.exemplar.ts`) — solutionSteps accuracy, units, sign convention
+- Heredity Punnett squares (`heredity.ncert.ts`, `heredity.exemplar.ts`) — genotype/phenotype ratios
+- `light.exemplar.ts` against `jeep110.pdf` (fabrication incident — original agent generated 27 questions from training data before mislabelled source was caught; file deleted and re-extracted from correct PDF, but extra eyeball is wise)
+Priority: **Medium** (pre-merge)
+
+### RESOLVED — Science ch8-12 engine extraction
+
+296 questions extracted across 10 files and wired into `canonicalQuestionBank`. All 5 topicMatches() routing simulations pass against actual topics.ts slugs. Engine reachability live-import test: 296/296 PASS.
+
+### RESOLVED — Ch 13 "Our Environment" inclusion question
+
+Confirmed deleted from CBSE 2026-27. Not extracted. Existing legacy `ourEnvironment.pack1.ts` / `.pack2.ts` retained but not added to.
+
+### RESOLVED — Slug mapping in original Ch8-13 prompt
+
+Original prompt proposed `heredity-and-evolution` and a shared `light-reflection-and-refraction-incl-human-eye-prism` slug for Ch9+Ch10. Neither exists in `topics.ts`. Per Rule 2 (use topics.ts verbatim), all new files use the actual canonical slugs: `heredity`, `light-reflection-and-refraction`, `human-eye-and-colourful-world`, `electricity`, `magnetic-effects-of-electric-current`. Engine routes correctly.
+
+---
+
+## 2026-05-22 — PR #101 + #102 follow-ups
+
+### OPEN — `deletionGuard.test.ts` needs updating
+
+3 assertions in `scripts/src/deletionGuard.test.ts` (lines 110-130) now fail after PR #102 populated `MATHS_DELETED_CHAPTERS_2026_27`. Fix in next small PR before any `pnpm test` run.
+Priority: **High** (blocks clean CI)
+
+### OPEN — CI not using pnpm (syllabusGuard never runs in CI)
+
+Both GH Actions workflows use npm; root `preinstall` rejects npm. `syllabusGuard` only runs on manual `pnpm build` locally.
+Fix: update workflow yml to use pnpm setup + `pnpm build`.
+Priority: **Medium** (post-launch)
+
+### RESOLVED — Clerk OAuth 404 on Vercel preview deployments
+
+Fixed by PR #101. `forceRedirectUrl` now uses full absolute URL with BASE_PATH prefix. Verified working on Vercel after merge.
+
+### RESOLVED — 608 Science ch1-7 questions invisible to engine
+
+Fixed by PR #102. All 608 questions now wired into the canonical bank.
+
+### RESOLVED — topicKey mismatch for Control & Coordination and Reproduction
+
+Fixed by PR #102. Both files retagged to canonical `topics.ts` slugs.
+
+### RESOLVED — Maths syllabus guard missing Constructions chapter
+
+Fixed by PR #102. `syllabusGuard.ts` and `cbseHistoricalArchetypes.ts` both updated and now in sync.
+
+---
+
+## 2026-05-22 — PR #100 follow-ups (post engine wiring + topicKey fixes + syllabus guard patch)
+
+### OPEN — Maths question bank empty (no NCERT/Exemplar extraction yet)
+
+All 13 Maths topics have only pack1/pack2/pack3 questions. NCERT + Exemplar extraction pending (`content/question-bank-expansion-03`).
+Priority: **High** (pre-launch content depth)
+
+---
+
+## 2026-05-17 - PR #82 Login polish follow-ups and PR-K2H-6 next stage
+
+Status:
+Active follow-ups after PR-K2H-5 / PR #82 merge.
+
+Observation:
+PR #82 passed validation and owner Vercel preview QA for the production Login gate. Login now better aligns with the frozen landing and Lovable/topic-focus-lite LoginGate visual/composition direction while preserving real Clerk SignIn, reason-aware prompts, redirect priority, safe redirects, no guest CTA, and no app shell/sidebar/bottom nav.
+
+Action:
+- Production launch still requires Clerk production instance / `pk_live` env configuration. Do not treat `unsafe_disableDevelopmentModeWarnings` as a substitute for production Clerk configuration.
+- Before public launch, capture a Vercel/production Login screenshot with production Clerk config.
+- External Google/Clerk continuation screens remain outside app UI control and should not be described as fixed by app UI polish.
+- PR-K2H-6 is the recommended next implementation stage: Home/cockpit learning order + Continue repair.
+- K2H-6 should make Home/browse cockpit order match Exam Trends -> Practice -> Worksheets -> Check & Improve.
+- K2H-6 should repair "Continue where you left off" so it never routes to TopicHub "Topic not found"; if the topic is not curated, hide the continue card or route safely to Practice Hub / Exam Trends with honest state.
+- Do not touch landing, Login, pricing, Practice internals, HPQ, or TopicHub content unless a future K2H-6 prompt explicitly scopes it.
+- Do not start PR-K2H-6 until this docs-only handoff update is merged.
+- Future product prompts must use `base/approved-thru-437 @ 11aac1bc8bce67e6b2d67e540b4295491c0b78e0`.
+
+Parked PRs:
+- PR #69 solution provenance / student notices remains open draft and must not be mixed.
+- PR #17 diagnostic categories remains open draft preservation-only and must not be mixed.
+- Old mobile PRs #1/#2 remain outside the desktop K2H lane unless separately audited.
+
+Operating model:
+- Codex should be used for code edits, local validation, screenshots, source diff/report only.
+- Owner will use VS Code PowerShell for commit, push, and PR creation/update unless explicitly overridden.
+- GPT remains prompt writer, source/PR auditor, and merge recommender.
+
+## 2026-05-16 - PR #80 follow-ups after frozen landing merge
+
+Status:
+Active follow-ups after PR-K2H-4 / PR #80 merge.
+
+Observation:
+PR #80 passed QA and implemented the frozen landing page plus Explore-first `/browse` entry. Landing should not be redesigned casually. The next highest-priority visible gap is Login visual parity / auth gate polish.
+
+Action:
+- Login visual parity / auth gate polish is the recommended next implementation PR. It must keep real Clerk auth, no guest mode, reason/redirect handling, safe redirects, Explore/sign-in funnel behavior, and improve visual match to the calm split login prototype. Do not alter payment/pricing/practice/HPQ in the same PR.
+- Clerk friction / auth strategy remains an open product question. Observed flow can include LazyTopper login -> Google account chooser -> Clerk consent/continuation screen -> product. Short-term: polish Login around Clerk. Long-term: evaluate whether Clerk should remain or whether direct Firebase/Google/phone OTP is better for launch. Do not remove Clerk without a dedicated auth architecture PR.
+- Home/cockpit card order follow-up remains. Owner noted logical learning order should be Exam Trends -> Practice -> Worksheets -> Check & Improve. Sidebar already better reflects the learning order. Home cards may still need reordering in DesktopHome in a future PR. Do not mix with Login PR unless explicitly approved.
+- Pricing visual redesign remains pending. Pricing is functionally safer after PR #78 but visually not aligned with final product grammar.
+- Continue where you left off route repair remains pending. It can still route to TopicHub "Topic not found." Future small PR may hide the card when saved topic is not curated, route to Practice Hub/Exam Trends, or map to safe topic slug.
+- `/profile` direct-reference cleanup remains pending. PR #78 protects `/profile` via redirect/login handling, but future route-hardening can replace direct `/profile` references with `/me` where appropriate.
+- Payment gateway / GPay / UPI QR / Razorpay/Cashfree is deferred and must be server/admin verified. Normal client UI must never mark premium directly.
+
+Landing doctrine after PR #80:
+- Public landing is frozen.
+- One primary CTA only: Explore.
+- No Start free trial on landing.
+- No Explore as Guest on landing.
+- Explore opens browse mode for product inspection only; it must not create a fake guest learner.
+- Real actions remain action-gated through auth/trial gate where already implemented.
+
+## 2026-05-16 - PR #78 QA follow-ups and frozen landing target
+
+Status:
+Active follow-ups after PR-K2H-3 / PR #78 merge.
+
+Observation:
+PR #78 passed QA with follow-up. Login/auth/session behavior is safer and functionally correct, but visual and route/content polish remains.
+
+Action:
+- Login visual parity remains a follow-up. The right-side Clerk/auth panel should be polished while preserving real Clerk auth, reason/redirect behavior, split layout, and no guest CTA.
+- Pricing visual redesign remains a follow-up. Pricing is honest but not yet aligned with final LazyTopper product/landing design grammar.
+- Home "Continue where you left off" can route to TopicHub "Topic not found"; hide the card when the saved topic is not curated, route to Practice Hub/Exam Trends, or map to a safe topic slug.
+- Remaining direct `/profile` references can be cleaned later; PR #78 protects them through `/profile` -> `/me` redirect.
+- Payment gateway is parked. Future payment activation must be server/admin verified; client UI must never mark premium directly.
+
+Historical frozen landing page target before PR #80:
+- Superseded by PR #80 implementation. Current doctrine is one primary CTA text `Explore`, CTA below the four cards and above Mistake Intelligence, no Start free trial, no Explore as Guest, and no casual redesign unless owner explicitly reopens landing design.
+- No left sidebar on landing.
+- One primary CTA only: Explore LazyTopper. Historical note: PR #80 final CTA text is `Explore`.
+- Top-right secondary CTA: Sign in.
+- Hero headline: Study smarter for CBSE Class 10.
+- Visual storyboard over wall of text.
+- Product loop shown visually: Exam Trends -> Practice -> Check & Improve -> Mistake Intelligence -> Me / Progress.
+- Mistake Intelligence is the emotional/product centerpiece.
+- Me / Progress is shown as the connected dashboard.
+- Final composition uses layout/style/color/CTA/sign-in treatment from final option and card content/story richness from option 7.
+- Landing must stay in sync with overall LazyTopper design grammar: deep navy, soft white, green accent, elegant cards, calm premium CBSE Class 10 study cockpit.
+
+## 2026-05-13 - PR #75 merged; post-K2H-1 follow-ups
+
+Status:
+Active follow-ups after PR-K2H-1 / PR #75 merge.
+
+Observation:
+PR #75 hardened Practice checked-evidence states and allowed trusted wrong MCQ attempts to feed existing mistake-history evidence for eligible signed-in non-local-session learners. It did not add a broad durable attempt-log model, advanced Practice filters, route/context repairs, sign-in/trial enforcement audit, Mock detail finalisation, or HPQ quality repair.
+
+Action:
+- Durable answer-attempt model for correct and wrong MCQ attempts.
+- Advanced Practice filters: Section A/B/C/D/E, marks, type/family, competency, difficulty, count.
+- HPQ -> Build mock -> Back should return to HPQ, not old Exam Trends.
+- TopicHub Board Essentials -> Practise this should open context-aware Practice for that exact concept/focus, not generic topic Practice.
+- Sign-in/trial enforcement pass across learning surfaces so Firestore-backed Me / Progress and Mistake Intelligence can work reliably.
+- Verify generated step-solution cache / `step_solutions` behavior on deployed environment.
+- Mock Level-3 detail finalisation.
+- HPQ question-bank / solution / diagram / structured-option quality.
+
+Data-honesty rules:
+- MCQ click is a real answer attempt.
+- Wrong trusted MCQ can feed Mistake Intelligence as objective-question mistake evidence.
+- Correct MCQ durable attempt history remains deferred until a broader attempt-log model exists.
+- Show Steps is model answer / CBSE-style marking guide, not grading of the student's actual work.
+- Check my answer is actual answer checking and richer evidence.
+- No fake progress, mastery, score, weak areas, or Mistake Intelligence should be introduced.
+
+PR #69 / K2D warning:
+PR #69 / K2D remains separate. Do not merge blindly. Do not absorb into K2H without explicit audit and owner approval.
+
+## 2026-05-12 - PR #73 K2H follow-up seed; superseded by PR #75
+
+Status:
+Historical follow-up seed. Current active implementation after PR #75 / PR-K2H-1 is PR-K2H-2 route/context repair.
+
+Observation:
+PR #75 / PR-K2H-1 is merged. Next active implementation is PR-K2H-2 route/context repair. PR #75 completed the first checked-evidence hardening slice, but durable Practice evidence, routing, filtering, sign-in/trial, step-solution, Mock, and HPQ quality follow-ups remain.
+
+Action:
+- PR-K2H-2 route/context repair:
+  - HPQ Build Mock back navigation should return to HPQ, not old Exam Trends.
+  - TopicHub Board Essentials -> Practise this should open context-aware Practice for that exact concept/focus, not generic topic Practice.
+- Durable MCQ answer-attempt model for correct and wrong attempts.
+- Advanced Practice filters: Section A/B/C/D/E, marks, type/family, competency, difficulty, count.
+- Sign-in/trial enforcement pass across learning surfaces.
+- Verify generated step-solution cache / `step_solutions` behavior on deployed environment.
+- Mock Level-3 detail finalisation.
+- HPQ question-bank / solution / diagram / structured-option quality.
+
+## 2026-05-08 - PR #72 final GPT audit pending
+
+Status:
+Active before PR #72 review/merge.
+
+Observation:
+PR #72 has Vercel preview evidence and manual authenticated HPQ QA recorded, but final GPT owner audit of the GitHub diff and scope is still pending.
+
+Action:
+Owner should audit PR #72 diff, validation, QA evidence, and changed-file scope before marking ready for review or merge.
+
+## 2026-05-08 - PR #72 HPQ Browser QA auth/paywall blocked; manual QA substituted
+
+Status:
+Recorded QA limitation.
+
+Observation:
+Browser Agent verified Practice visual grammar, but HPQ / Exam Trends Browser QA was blocked by the Premium Feature interstitial in guest state. Browser Agent cannot complete magic-link authenticated QA. Product owner manually verified HPQ on the Vercel preview while signed in / trial-unlocked.
+
+Action:
+Treat HPQ Browser QA as inconclusive due to auth/paywall limitation, not as product failure. Preserve manual QA evidence in handoff and proceed to final GPT audit.
+
+## 2026-05-08 - Practice Level-3 detail finalisation after PR #72
+
+Status:
+Next implementation stage after PR #72 merge.
+
+Observation:
+PR #72 handles broad Practice + HPQ visual grammar alignment. Practice still needs a detail pass focused on execution/detail states, CTA hierarchy, question interaction, option interactivity if needed, source/return behavior, responsive polish, and honest unavailable states.
+
+Action:
+Start Practice detail finalisation after PR #72 is merged and base advancement is verified.
+
+## 2026-05-08 - Mock pages Level-3 detail finalisation after Practice details
+
+Status:
+Post-Practice follow-up.
+
+Observation:
+Mock builder / mock attempt / mock review pages need Level-3 desktop grammar and clear lifecycle wording.
+
+Action:
+Run Mock page detail finalisation after Practice detail stage. Do not claim mock performance feeds Mistake Intelligence until real graded mock evidence exists.
+
+## 2026-05-08 - HPQ question / solution quality later
+
+Status:
+Deferred until after Practice and Mock detail stages unless the product owner reprioritises.
+
+Observation:
+Manual authenticated QA found remaining HPQ question, solution, diagram, and completeness issues. These are content/data/quality issues, not PR #72 visual grammar issues.
+
+Action:
+Sequence this as audit report first, then data-only structured options normalization, then solution/diagram/cache quality repair.
+
+## 2026-05-08 - PR #72 Vercel / Browser QA state
+
+Status:
+Active follow-up before PR #72 merge.
+
+Observation:
+PR #72 has a Vercel preview at `https://lazytopper-production-desktop-ja96piv2q.vercel.app/app/`. Browser Agent verified Practice visual grammar but could not complete HPQ / Exam Trends QA because guest state hit the Premium Feature interstitial. Product owner manually verified authenticated HPQ on preview.
+
+Action:
+Proceed to final GPT owner audit. Do not claim PR #72 is merge-ready until that audit passes.
+
+## 2026-05-08 - Science / Maths HPQ MCQ structured options normalization
+
+Status:
+Future data-only PR.
+
+Observation:
+Codex read-only Science audit found 29 Science MCQ / AssertionReason items. Structured `options` / `aROptions` exist for 14, and `correctOption` exists for 14. Missing structured option examples include `mnm-hpq-101`, `lp-hpq-101`, `sci-cre-hpq-1`, `sci-abs-hpq-1`, `2026-MNM-01b`, and `sci-light-hpq-1`.
+
+Action:
+Create a separate data-only normalization PR for Science and Maths MCQ / Assertion-Reason structured options. Do not invent options in UI and do not modify grading/checking APIs.
+
+## 2026-05-08 - Local gateway and env requirements for HPQ step-solution QA
+
+Status:
+Document for future QA.
+
+Observation:
+Frontend Vite proxies `/api` to `API_SERVER_PORT`, using `8080` locally. If `dev:gateway` is not running, `/api/step-solution` fails with `ECONNREFUSED`. Running `npx --yes pnpm@10.23.0 run dev:gateway` with `PORT=8080` starts the LazyTopper AI server. Without `DATABASE_URL` and provider API keys, cache/generation may be limited or stubbed.
+
+Action:
+Future local QA for HPQ solution logic must start both frontend and backend gateway and must not treat missing local env as production proof.
+
+## 2026-05-08 - Mock grading to Mistake Intelligence and Me / Progress
+
+Status:
+Future product work.
+
+Observation:
+PR #72 keeps Add to mock as basket/planning-only. Actual written-and-graded mocks should eventually feed Mistake Intelligence and Me / Progress through real saved grading evidence.
+
+Action:
+Plan a later evidence-path PR for mock grading output to Mistake Intelligence and Me / Progress. Do not claim this in PR #72.
+
+## 2026-05-08 - PR #69 / K2D remains separate
+
+Status:
+Still draft/open/not merged unless live GitHub verification later says otherwise.
+
+Observation:
+PR #69 / K2D remains separate from PR #72 and must not be merged blindly. PR #72 must not cherry-pick or absorb K2D code unless explicitly approved.
+
+Action:
+Verify live GitHub state before acting on PR #69. Rebase/update and audit separately if it is revived.
+
+## 2026-05-06T00:00:00Z - K2D normalization after K2C
+
+Status:
+K2D is the next stage after post-K2C handoff repair and Vercel-Codex setup.
+
+Observation:
+K2D = Missing solution AI fallback. It must distinguish generated AI solution from stored verified solution. It must not claim official CBSE answer unless verified.
+
+Action:
+Do not start K2D until Vercel setup is complete and /app/ deployment is verified on base d9d0d5df1e9de45df4e555b186903070e7b0e873.
+# LazyTopper Open Questions and Follow-ups
+
+This file tracks unresolved items so they do not get buried in session logs.
+
+Newest items should be added at the top with UTC timestamp.
+
+## 2026-05-07 Ã¢— Practice and HPQ Level-3 design grammar alignment
+
+Status:
+Active follow-up before desktop graduation sign-off.
+
+Observation:
+During manual 7-day trial QA, Practice and HPQ old-format pages were confirmed functional but visually outdated. They do not echo the Level-3 / desktop design grammar of the overall LazyTopper site. While functionally correct, this visual/design parity gap is a key item for pre-graduation review.
+
+Action:
+Plan a future scoped PR (likely PR-K2F or equivalent) to align Practice and HPQ surfaces with the upgraded Level-3 desktop design grammar. Do not block trial entitlement. Add to implementation roadmap for post-K2E stage.
+
+## 2026-05-07 Ã¢— Browser Agent cannot complete magic-link auth without inbox access
+
+Status:
+Permanent QA caution for trial entitlement testing.
+
+Observation:
+Browser Agent could not automate the magic-link email login flow because it lacks access to the email inbox. This blocked Browser Agent from completing full trial entitlement QA for trial/expired/premium states. Manual human QA substituted successfully after signing in with a real magic link.
+
+Action:
+For future Browser Agent trial entitlement testing, either: (1) set up a passwordless or test-account-based QA flow for Browser Agent, or (2) document that manual QA is required for magic-link-gated trial testing.
+
+## Active follow-ups after K1B / K1C / handoff setup
+
+### K1B Practice query polish
+
+Status:
+Follow-up only.
+
+Observation:
+Browser QA reported that one K1B query route may sometimes require one click on the Trigonometry chip before the context bar reflects Trigonometry.
+
+Action:
+Re-check later during route/context hardening. Do not block K2A.
+
+### /app/me shell consistency
+
+Status:
+Follow-up only.
+
+Observation:
+K1C QA noted /app/me sometimes rendered without DesktopShell when directly loaded, while still honest and usable.
+
+Action:
+Track for later shell-route consistency pass. Do not block K2A.
+
+### Codespaces Browser Agent access
+
+Status:
+Permanent QA caution.
+
+Observation:
+Browser Agent can sometimes access Codespaces previews, but can also fail due to certificate, forwarding, port, login, or safe-browsing issues.
+
+Action:
+Prefer deployed public preview for Browser Agent. Use manual human QA for Codespaces-only URLs when needed.
+
+### Revised Level 3 improvement prototype
+
+Status:
+No canonical finalized prototype.
+
+Observation:
+The revised Level 3 improvement prototype could not be finalized. Some experimental prototypes were discarded or considered non-canonical.
+
+Action:
+For K2 onward, use product-native specs and QA gates. Use Level 1/2 references for visual grammar and historical Level 3 for behaviour inspiration only.
+
+### AI fallback solution
+
+Status:
+Future PR-K2D.
+
+Observation:
+A student should not feel a solution availability gap. If stored solution is missing, product should generate a board-style solution through AI, matching the stored solution format.
+
+Action:
+Do not implement in K2A. Plan as a separate later PR.
+
+### Tutor and examiner quality polish
+
+Status:
+Future K6.
+
+Observation:
+Product should be useful from student, tutor, and CBSE board examiner lenses.
+
+Action:
+Add tutor/examiner wording and quality checks later, after real worksheet/check/progress paths are grounded.
+---
+
+## PR-K2H-6 Continue Repair Decision — Option B
+
+Owner-approved decision: use Option B for the K2H-6 “Continue where you left off” repair.
+
+Saved worksheet memory:
+- CTA label: `Continue worksheet plan`
+- Route: `/practice/worksheets`
+- Preserve `source=home` and `returnTo=/`
+
+Grade + subject memory only:
+- CTA label: `Resume with Exam Trends`
+- Route: `/exam-trends?subject=<subject>`
+- Preserve `source=home` and `returnTo=/`
+
+Profile-only memory:
+- Do not show a Continue CTA.
+
+No broad grade/subject-only memory should route to TopicHub.
+TopicHub should only be used for resume in a future PR if there is a verified curated topic key or safe topic mapping.
+
+Home primary cards should be ordered:
+`Exam Trends -> Practice -> Worksheets -> Check & Improve`
+
+Likely K2H-6 product scope:
+- `lazytopper/src/pages/desktop/DesktopHome.tsx`
+- `lazytopper/src/lib/desktop/landingMemory.ts`
+
+Read-only inspect:
+- `lazytopper/src/App.tsx`
+- `lazytopper/src/pages/desktop/DesktopTopicHubPage.tsx`
+- `lazytopper/src/lib/desktop/topics.ts`
+
+K2H-6 non-goals:
+- Do not touch landing, Login, pricing, Practice internals, HPQ, Mock, TopicHub content, docs/handoff, package/server/env/data in the product PR unless explicitly rescoped.
+- Do not redesign Home.
+- Do not create fake memory, fake topic history, fake attempts, or fake personalization.
+- Do not change `/browse` behavior unless source audit proves it is necessary.
+- Do not route to old `/trends/:grade/:subject`.
+- Do not hard-code `/app` routes in source.
+
+---
+
+## Post-PR #85 / PR-K2H-6 handoff update
+
+PR #85 / PR-K2H-6 — Home cockpit order + safe Continue repair is merged.
+
+Current checkpoint:
+- Active integration branch: `base/approved-thru-437`
+- Previous base before PR #85: `c5515abf5cf616137391dc02f5e673ecc098baac`
+- PR #85 head SHA: `f490a59bb97857e6be484fa288872eb625d69fd6`
+- PR #85 merge commit / new base: `a0e540a837cebe21ffdb8537b9da241537f42fd9`
+
+What PR #85 changed:
+- Reordered Home cockpit primary cards to: `Exam Trends -> Practice -> Worksheets -> Check & Improve`
+- Implemented K2H-6 Option B for Continue/resume behavior:
+  - saved worksheet memory -> `Continue worksheet plan` -> `/practice/worksheets`
+  - grade + subject memory -> `Resume with Exam Trends` -> `/exam-trends?subject=<subject>`
+  - profile-only memory -> no Continue CTA
+- Removed broad grade/subject memory routing to TopicHub to avoid TopicHub "Topic not found" risk.
+- Preserved `/browse` behavior, no guest mode, no fake memory, and no fake personalization.
+
+Files changed by PR #85:
+- `lazytopper/src/lib/desktop/landingMemory.ts`
+- `lazytopper/src/pages/desktop/DesktopHome.tsx`
+
+Validation and QA:
+- TypeScript passed.
+- Production build passed with `NODE_ENV=production` and `BASE_PATH=/app/`.
+- Production verifier passed: `8 passed, 0 failed`.
+- `git diff --check` passed.
+- Local `/app/browse` visual QA passed.
+- Vercel `/app/browse` visual QA passed.
+- Confirmed card order: `Exam Trends -> Practice -> Worksheets -> Check & Improve`.
+- Local `/api/cbse-exam-date?class=10` proxy error remains a non-blocking local backend issue unrelated to PR #85.
+
+Next recommended product stage:
+- Pricing visual redesign, no payment gateway yet.
+
+Pricing next-stage doctrine:
+- Redesign Pricing so it visually matches the frozen landing, Login, and desktop cockpit grammar.
+- Keep pricing honest: manual activation/payment not automated yet.
+- Do not add fake checkout.
+- Do not add fake premium unlock.
+- Do not mark premium from normal client UI.
+- Do not implement payment gateway in the visual redesign PR.
+- Payment gateway / UPI / manual activation remains a later launch-readiness stage requiring server/admin verification.
+
+Future implementation prompts must start from:
+`base/approved-thru-437 @ a0e540a837cebe21ffdb8537b9da241537f42fd9`
